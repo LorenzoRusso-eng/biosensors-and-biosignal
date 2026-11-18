@@ -1,0 +1,957 @@
+{
+  "version": 1,
+  "date": "2026-11-17",
+  "scope": "All distributed MATLAB .m files under data/Recordings/Processing",
+  "method": "Static source reading, source inventory and report coverage checks; no signal audit or classification",
+  "matlab_checkcode": {
+    "startup_attempted": true,
+    "release": "R2026a",
+    "status": "not_executed",
+    "reason": "Startup stopped with MathWorks services error 5202 after using a writable local preference folder",
+    "project_scripts_executed": false
+  },
+  "totals": {
+    "files": 41,
+    "bytes": 363035,
+    "lines": 9338,
+    "filename_function_mismatches": 5
+  },
+  "files": [
+    {
+      "path": "data/Recordings/Processing/classifydata.m",
+      "bytes": 8546,
+      "lines": 206,
+      "sha256": "0979aa52913707bd75b2b397381acb1b6aa646d8b3a1197323ae01204ef7a745",
+      "kind": "function",
+      "primary_function": "classifydata",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "classifydata",
+          "line": 1
+        },
+        {
+          "name": "FeatureZerocrossings",
+          "line": 160
+        },
+        {
+          "name": "FeatureMean",
+          "line": 168
+        },
+        {
+          "name": "FeatureMax",
+          "line": 173
+        },
+        {
+          "name": "FeatureSlope",
+          "line": 178
+        },
+        {
+          "name": "FeatureRMS",
+          "line": 186
+        },
+        {
+          "name": "FeatureVar",
+          "line": 191
+        },
+        {
+          "name": "FeatureMel",
+          "line": 196
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M03"
+    },
+    {
+      "path": "data/Recordings/Processing/classifydata_bp2.m",
+      "bytes": 4995,
+      "lines": 149,
+      "sha256": "a1611077f0bd66ca151f05d22eddcc94c2aae2b00097db18093cf027dd92bd06",
+      "kind": "function",
+      "primary_function": "classifydata_bp2",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "classifydata_bp2",
+          "line": 1
+        },
+        {
+          "name": "FeatureZerocrossings",
+          "line": 85
+        },
+        {
+          "name": "FeatureMean",
+          "line": 93
+        },
+        {
+          "name": "FeatureMax",
+          "line": 98
+        },
+        {
+          "name": "FeatureSlope",
+          "line": 103
+        },
+        {
+          "name": "FeatureRMS",
+          "line": 111
+        },
+        {
+          "name": "FeatureVar",
+          "line": 116
+        },
+        {
+          "name": "FeatureMel",
+          "line": 121
+        },
+        {
+          "name": "RejectOutliers",
+          "line": 133
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M05"
+    },
+    {
+      "path": "data/Recordings/Processing/classifydata_emg.m",
+      "bytes": 5645,
+      "lines": 154,
+      "sha256": "b55a1c1c0bee7c22dae12095b7e7a6e9b484d39d6bf0fb917047ee895b963011",
+      "kind": "function",
+      "primary_function": "classifydata",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "classifydata",
+          "line": 1
+        },
+        {
+          "name": "FeatureZerocrossings",
+          "line": 108
+        },
+        {
+          "name": "FeatureMean",
+          "line": 116
+        },
+        {
+          "name": "FeatureMax",
+          "line": 121
+        },
+        {
+          "name": "FeatureSlope",
+          "line": 126
+        },
+        {
+          "name": "FeatureRMS",
+          "line": 134
+        },
+        {
+          "name": "FeatureVar",
+          "line": 139
+        },
+        {
+          "name": "FeatureMel",
+          "line": 144
+        }
+      ],
+      "filename_function_mismatch": true,
+      "report_section": "M04"
+    },
+    {
+      "path": "data/Recordings/Processing/classifydata_emg_eeg.m",
+      "bytes": 5176,
+      "lines": 145,
+      "sha256": "54b2e0df56321a4d73c283fb2791393c49e1c033b21ddf4ccc48bb4624116644",
+      "kind": "function",
+      "primary_function": "classifydata",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "classifydata",
+          "line": 1
+        },
+        {
+          "name": "FeatureMean",
+          "line": 123
+        },
+        {
+          "name": "FeatureMax",
+          "line": 128
+        },
+        {
+          "name": "FeatureSlope",
+          "line": 133
+        },
+        {
+          "name": "FeatureVar",
+          "line": 142
+        }
+      ],
+      "filename_function_mismatch": true,
+      "report_section": "M06"
+    },
+    {
+      "path": "data/Recordings/Processing/cohensKappa.m",
+      "bytes": 417,
+      "lines": 10,
+      "sha256": "b855c704776b8ebf9c7c2deda89779581bd9eeb616dfa01ff40d5ae97b2fe137",
+      "kind": "function",
+      "primary_function": "cohensKappa",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "cohensKappa",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M11"
+    },
+    {
+      "path": "data/Recordings/Processing/combine_data2.m",
+      "bytes": 25899,
+      "lines": 830,
+      "sha256": "07ae5d47dfb514926d311fc4ba65682f2a580b27b26c5d93c099bb9b01a1cab4",
+      "kind": "script",
+      "primary_function": null,
+      "primary_function_line": null,
+      "function_declarations": [],
+      "filename_function_mismatch": false,
+      "report_section": "M02"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS.m",
+      "bytes": 1646,
+      "lines": 61,
+      "sha256": "931b2a4ffff15c59c610c2284368920629099aa1806184bf1c91a5b99ea15333",
+      "kind": "script",
+      "primary_function": null,
+      "primary_function_line": null,
+      "function_declarations": [],
+      "filename_function_mismatch": false,
+      "report_section": "M14"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_merge.m",
+      "bytes": 3943,
+      "lines": 111,
+      "sha256": "0de4eb9b4aa33c43d51baeadcf9f43e82e9e47aef2c87d75337db1f8d4397701",
+      "kind": "function",
+      "primary_function": "band_merge",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "band_merge",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M29"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_selection.m",
+      "bytes": 6586,
+      "lines": 194,
+      "sha256": "64439fc35de280d5006c7eb66c9cb62efa3d3035452f5f1a0ce4cdecc213bc06",
+      "kind": "function",
+      "primary_function": "band_selection",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "band_selection",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M28"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/bootts.m",
+      "bytes": 3660,
+      "lines": 101,
+      "sha256": "8032ca01db4665cc0254098ef98e09bb76ff82de543f148debc64fc3062ceafd",
+      "kind": "function",
+      "primary_function": "bootts",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "bootts",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M20"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcAveVar.m",
+      "bytes": 6418,
+      "lines": 187,
+      "sha256": "474c014176bc67c2cb1a91c0ba9922a1ba1a1d8f6dcf9d11d5f131b0c30f59e2",
+      "kind": "function",
+      "primary_function": "calcAveVar",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "calcAveVar",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M21"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcCombiMap.m",
+      "bytes": 8251,
+      "lines": 183,
+      "sha256": "e803d9e9804c3da3a38278071a21c400307d2e2d8bc4bccf3f91b7a5f15703d9",
+      "kind": "function",
+      "primary_function": "calcCombiMap",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "calcCombiMap",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M22"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMap.m",
+      "bytes": 12283,
+      "lines": 305,
+      "sha256": "718d300e83370717bb836ebf670732eea725bd4997ad82ea9d430bbd8e9e6040",
+      "kind": "function",
+      "primary_function": "calcErdsMap",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "calcErdsMap",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M15"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBP.m",
+      "bytes": 13593,
+      "lines": 287,
+      "sha256": "aee058ceb1d8845ba0949d3c633cad6fcd92f3b0e3d079de321b233e6fb80a8a",
+      "kind": "function",
+      "primary_function": "calcErdsMapBP",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "calcErdsMapBP",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M16"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m",
+      "bytes": 14351,
+      "lines": 291,
+      "sha256": "6ddd07ca226b18c256c62d14729495ba35e6959e459930c7e140f8297c572a32",
+      "kind": "function",
+      "primary_function": "calcErdsMapBP",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "calcErdsMapBP",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": true,
+      "report_section": "M17"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapFFT.m",
+      "bytes": 12686,
+      "lines": 270,
+      "sha256": "cf14dec6086db4d8469b9f90a1878712a4aa32cbf65d7ef0de9a83d9491ec8a0",
+      "kind": "function",
+      "primary_function": "calcErdsMapFFT",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "calcErdsMapFFT",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M18"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getErds.m",
+      "bytes": 4109,
+      "lines": 137,
+      "sha256": "198585722e3a8495b14349b23bf5127d068667e6d01eb58268e85808bf9a712b",
+      "kind": "function",
+      "primary_function": "getErds",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "getErds",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M19"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getMontage.m",
+      "bytes": 8456,
+      "lines": 236,
+      "sha256": "7ba374e33e4865f6b432fa3005beae39a5abb3b4ed40d245804cdc7f084f0a88",
+      "kind": "function",
+      "primary_function": "getMontage",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "getMontage",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M31"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotAveVar.m",
+      "bytes": 8765,
+      "lines": 219,
+      "sha256": "de69fc24f6e6dbfc21e5f4f833f9de010b05fe64bca890ed74f70235b397cfa6",
+      "kind": "function",
+      "primary_function": "plotAveVar",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "plotAveVar",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M26"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotCombiMap.m",
+      "bytes": 12008,
+      "lines": 299,
+      "sha256": "e9326f8b0a0cdfa35687d622a601a4860c615aecbda46581c2469b9fcc6da30c",
+      "kind": "function",
+      "primary_function": "plotCombiMap",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "plotCombiMap",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M27"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsDiff.m",
+      "bytes": 16533,
+      "lines": 423,
+      "sha256": "f56d200b27f454dddd7b78286692c3c3f00dd834332edc94fc5db5b1628d79d2",
+      "kind": "function",
+      "primary_function": "plotErdsMap",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "plotErdsMap",
+          "line": 1
+        },
+        {
+          "name": "check_size",
+          "line": 370
+        },
+        {
+          "name": "check_value",
+          "line": 389
+        },
+        {
+          "name": "check_string",
+          "line": 408
+        }
+      ],
+      "filename_function_mismatch": true,
+      "report_section": "M25"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap.m",
+      "bytes": 13149,
+      "lines": 343,
+      "sha256": "fb1f0626ac6ab10eccb70d983c80254d8443686d12ac3e17e6cac0245345c574",
+      "kind": "function",
+      "primary_function": "plotErdsMap",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "plotErdsMap",
+          "line": 1
+        },
+        {
+          "name": "cleanup",
+          "line": 313
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M23"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap2.m",
+      "bytes": 9816,
+      "lines": 262,
+      "sha256": "5c9ee3b5a5bd831eab54d1b90644ae2a7403780afa49d9d1b2c1e7f73e89b217",
+      "kind": "function",
+      "primary_function": "plotErdsMap",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "plotErdsMap",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": true,
+      "report_section": "M24"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/prepareData.m",
+      "bytes": 2277,
+      "lines": 48,
+      "sha256": "32dcb1789659b08b3aa335a6abdb944333f08a35c966ea19939c040571721bd6",
+      "kind": "script",
+      "primary_function": null,
+      "primary_function_line": null,
+      "function_declarations": [],
+      "filename_function_mismatch": false,
+      "report_section": "M35"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS.m",
+      "bytes": 4176,
+      "lines": 129,
+      "sha256": "bfae5bc2e19372fd4816249b83c373a946c4c454edb6c2531e74188ec4872d6d",
+      "kind": "script",
+      "primary_function": null,
+      "primary_function_line": null,
+      "function_declarations": [],
+      "filename_function_mismatch": false,
+      "report_section": "M36"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS_new.m",
+      "bytes": 5329,
+      "lines": 146,
+      "sha256": "606912b1114a52f97a00cc172726fbc46d16d4d26efcf29588cfccf836ee4972",
+      "kind": "script",
+      "primary_function": null,
+      "primary_function_line": null,
+      "function_declarations": [],
+      "filename_function_mismatch": false,
+      "report_section": "M37"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/select_artifacts.m",
+      "bytes": 2441,
+      "lines": 58,
+      "sha256": "d1999ceb847337cf7b7be87e3b3a2e2d52274160ab74fa26af60b08a470b0eb4",
+      "kind": "function",
+      "primary_function": "select_artifacts",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "select_artifacts",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M34"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/showErdsBands.m",
+      "bytes": 610,
+      "lines": 14,
+      "sha256": "812db678475c26c1a293fad8a6932989305eab4050ef173df71e844fbc6d4d6d",
+      "kind": "function",
+      "primary_function": "showErdsBands",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "showErdsBands",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M30"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/sort_events.m",
+      "bytes": 1454,
+      "lines": 39,
+      "sha256": "eed6122ce33c149c4b7be7a93981eb647a0bf7e6ce6628ce443c9697e276a852",
+      "kind": "function",
+      "primary_function": "sort_events",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "sort_events",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M33"
+    },
+    {
+      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/trigg.m",
+      "bytes": 2367,
+      "lines": 70,
+      "sha256": "4ee9b6db62b03b1b40cca5f2b1c2a4fb75aecd463b49e5bc6975a682522f12c1",
+      "kind": "function",
+      "primary_function": "trigg",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "trigg",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M32"
+    },
+    {
+      "path": "data/Recordings/Processing/gtec_pipeline_eeg.m",
+      "bytes": 19754,
+      "lines": 622,
+      "sha256": "833f03ee81bfcbb88637947cc24d6e2a85bf7505b60b86b0c6c4f6a8006b59b0",
+      "kind": "script",
+      "primary_function": null,
+      "primary_function_line": null,
+      "function_declarations": [
+        {
+          "name": "CalcSpectrum",
+          "line": 608
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M01"
+    },
+    {
+      "path": "data/Recordings/Processing/lda_predict.m",
+      "bytes": 1340,
+      "lines": 36,
+      "sha256": "68542af40fe1fc1416c420608271d0b7aa9040602456f9e88dd247a3f1c90ed4",
+      "kind": "function",
+      "primary_function": "lda_predict",
+      "primary_function_line": 14,
+      "function_declarations": [
+        {
+          "name": "lda_predict",
+          "line": 14
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M09"
+    },
+    {
+      "path": "data/Recordings/Processing/lda_train.m",
+      "bytes": 3799,
+      "lines": 112,
+      "sha256": "614b3be6d8346e7a06477f217e9ee092fb976ab98548e6b7610d00fcd4ea10d1",
+      "kind": "function",
+      "primary_function": "lda_train",
+      "primary_function_line": 25,
+      "function_declarations": [
+        {
+          "name": "lda_train",
+          "line": 25
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M07"
+    },
+    {
+      "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf.m",
+      "bytes": 37193,
+      "lines": 799,
+      "sha256": "31bd2d32e6516308a0c61daafad8021628de28f7229190e8d84549bfe912557c",
+      "kind": "function",
+      "primary_function": "load_xdf",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "load_xdf",
+          "line": 1
+        },
+        {
+          "name": "read_varlen_int",
+          "line": 519
+        },
+        {
+          "name": "close_file",
+          "line": 538
+        },
+        {
+          "name": "parse_xml_struct",
+          "line": 546
+        },
+        {
+          "name": "parseChildNodes",
+          "line": 555
+        },
+        {
+          "name": "getNodeData",
+          "line": 592
+        },
+        {
+          "name": "robust_fit",
+          "line": 611
+        },
+        {
+          "name": "hlp_superimposedata",
+          "line": 650
+        },
+        {
+          "name": "merge",
+          "line": 678
+        },
+        {
+          "name": "grow_cell",
+          "line": 793
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M13"
+    },
+    {
+      "path": "data/Recordings/Processing/pop_prop_extended.m",
+      "bytes": 32040,
+      "lines": 754,
+      "sha256": "ee157d8c893a4263833783307c21910947b4eb4af9b35c172de16e228ef9e54b",
+      "kind": "function",
+      "primary_function": "pop_prop_extended",
+      "primary_function_line": 3,
+      "function_declarations": [
+        {
+          "name": "pop_prop_extended",
+          "line": 3
+        },
+        {
+          "name": "get_era_limits",
+          "line": 603
+        },
+        {
+          "name": "orderofmag",
+          "line": 625
+        },
+        {
+          "name": "inputdlg3",
+          "line": 709
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M39"
+    },
+    {
+      "path": "data/Recordings/Processing/pop_viewprops.m",
+      "bytes": 24857,
+      "lines": 627,
+      "sha256": "bd321681be589c45edfd771719fc9f52e6a6752b8afcdfbde0b531476b046ad8",
+      "kind": "function",
+      "primary_function": "pop_viewprops",
+      "primary_function_line": 44,
+      "function_declarations": [
+        {
+          "name": "pop_viewprops",
+          "line": 44
+        },
+        {
+          "name": "inputdlg3",
+          "line": 312
+        },
+        {
+          "name": "hlp_tostring",
+          "line": 357
+        },
+        {
+          "name": "serializevalue",
+          "line": 413
+        },
+        {
+          "name": "serializestring",
+          "line": 442
+        },
+        {
+          "name": "serializematrix",
+          "line": 458
+        },
+        {
+          "name": "serializecell",
+          "line": 494
+        },
+        {
+          "name": "serializeexpression",
+          "line": 517
+        },
+        {
+          "name": "serializedataset",
+          "line": 536
+        },
+        {
+          "name": "serializestruct",
+          "line": 541
+        },
+        {
+          "name": "serializeobject",
+          "line": 564
+        },
+        {
+          "name": "serializefunction",
+          "line": 570
+        },
+        {
+          "name": "trim_value",
+          "line": 579
+        },
+        {
+          "name": "get_function_symbol",
+          "line": 588
+        },
+        {
+          "name": "is_symbolic_lambda",
+          "line": 608
+        },
+        {
+          "name": "is_impure_expression",
+          "line": 613
+        },
+        {
+          "name": "is_dataset",
+          "line": 618
+        },
+        {
+          "name": "has_canonical_representation",
+          "line": 623
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M38"
+    },
+    {
+      "path": "data/Recordings/Processing/QIS.m",
+      "bytes": 4240,
+      "lines": 78,
+      "sha256": "a44947f0d9c87ecd7b2e71fab005e7ce48663e74ad97c3db130ff7049a8cc40c",
+      "kind": "function",
+      "primary_function": "QIS",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "QIS",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M08"
+    },
+    {
+      "path": "data/Recordings/Processing/remove50.m",
+      "bytes": 277,
+      "lines": 8,
+      "sha256": "2f02722aa4566b2defc848834dacf417e8e498ceb19399ee0f778ac88c6bef13",
+      "kind": "function",
+      "primary_function": "remove50",
+      "primary_function_line": 1,
+      "function_declarations": [
+        {
+          "name": "remove50",
+          "line": 1
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M12"
+    },
+    {
+      "path": "data/Recordings/Processing/scrollplot.m",
+      "bytes": 10374,
+      "lines": 316,
+      "sha256": "c212de77415871e0b293db98238739b41a70d2e74e1a32795fab1fe11ba03897",
+      "kind": "function",
+      "primary_function": "scrollplot",
+      "primary_function_line": 3,
+      "function_declarations": [
+        {
+          "name": "scrollplot",
+          "line": 3
+        },
+        {
+          "name": "update_plot",
+          "line": 121
+        },
+        {
+          "name": "set_xtick",
+          "line": 178
+        },
+        {
+          "name": "insert_zero_ticks",
+          "line": 204
+        },
+        {
+          "name": "mark_event",
+          "line": 232
+        },
+        {
+          "name": "hide_extras",
+          "line": 253
+        },
+        {
+          "name": "on_key",
+          "line": 277
+        },
+        {
+          "name": "update_scroll",
+          "line": 307
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M40"
+    },
+    {
+      "path": "data/Recordings/Processing/statsOfMeasure.m",
+      "bytes": 491,
+      "lines": 20,
+      "sha256": "36656fe98d7025aea06f862068182c3174b2855d0beba070359debcf036c9098",
+      "kind": "function",
+      "primary_function": "statsOfMeasure",
+      "primary_function_line": 2,
+      "function_declarations": [
+        {
+          "name": "statsOfMeasure",
+          "line": 2
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M10"
+    },
+    {
+      "path": "data/Recordings/Processing/subtightplot.m",
+      "bytes": 3085,
+      "lines": 59,
+      "sha256": "9e4d4d5ddc0903cf5f96ff618fbf4029d199c8f9bf1f1771ef461abc6db9fb32",
+      "kind": "function",
+      "primary_function": "subtightplot",
+      "primary_function_line": 2,
+      "function_declarations": [
+        {
+          "name": "subtightplot",
+          "line": 2
+        }
+      ],
+      "filename_function_mismatch": false,
+      "report_section": "M41"
+    }
+  ]
+}

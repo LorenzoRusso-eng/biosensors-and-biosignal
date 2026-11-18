@@ -1,0 +1,1 @@
+block 1 remove first 15min from analysis

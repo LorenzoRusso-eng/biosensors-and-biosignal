@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "page": "sources/consegna-esame.md",
+      "ingested": "2026-11-17",
+      "files": [
+        {
+          "path": "docs/Exam_B&B_2026.pdf",
+          "sha256": "dc610fe0fb7abb8071ae6d094c6dd9bd09d7548a40a0eeb4d6eeccb3d33b0c0a"
+        }
+      ]
+    },
+    {
+      "page": "sources/audit-dati.md",
+      "ingested": "2026-11-17",
+      "files": [
+        {
+          "path": "reports/data_report.md",
+          "sha256": "1eec2b6f4241e38a31af123dd6240235f0225f00900e6f4b4246de40e5d37de1"
+        },
+        {
+          "path": "reports/data_inventory.json",
+          "sha256": "933cc5c3ce2e236662fbca2f54af9824d988f020eb88d6e8cc37796a35449dd5"
+        },
+        {
+          "path": "scripts/audit_data.py",
+          "sha256": "2473e04eac224620687d4a57d3c712a91d991df9809d4c00e61a544309fa7eaf"
+        }
+      ]
+    },
+    {
+      "page": "sources/note-dataset.md",
+      "ingested": "2026-11-17",
+      "files": [
+        {
+          "path": "data/Recordings/readme.md",
+          "sha256": "6441d31b503e661b98396b9f5405dec194816d69934c652ebcaee35661265766"
+        },
+        {
+          "path": "data/Recordings/Sub0/readme.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "data/Recordings/Processing/Anleitung.md",
+          "sha256": "8f08fd32844d60f3c5c94a6907795bf7dde4b65a95a8d33d37be07d0db603604"
+        },
+        {
+          "path": "data/Recordings/Sub2/Anleitung.md",
+          "sha256": "72b2c029c362c44e8b3feaa93d590249a650f97eab6c17237951948cd31fc7d4"
+        },
+        {
+          "path": "data/Recordings/Sub3/Anleitung.md",
+          "sha256": "79fcd14a2c6cb2ff3e3db6c0122c0de5ee5ee6a566383a8632635d570c9f2eee"
+        },
+        {
+          "path": "data/Recordings/Sub4/Anleitung.md",
+          "sha256": "807b30c1350a57f61bdd3fa1c7722a2245a817c064df15ec835e4ff41852a0a4"
+        }
+      ]
+    },
+    {
+      "page": "sources/codice-matlab.md",
+      "ingested": "2026-11-17",
+      "files": [
+        {
+          "path": "data/Recordings/Processing/classifydata.m",
+          "sha256": "0979aa52913707bd75b2b397381acb1b6aa646d8b3a1197323ae01204ef7a745"
+        },
+        {
+          "path": "data/Recordings/Processing/classifydata_bp2.m",
+          "sha256": "a1611077f0bd66ca151f05d22eddcc94c2aae2b00097db18093cf027dd92bd06"
+        },
+        {
+          "path": "data/Recordings/Processing/classifydata_emg.m",
+          "sha256": "b55a1c1c0bee7c22dae12095b7e7a6e9b484d39d6bf0fb917047ee895b963011"
+        },
+        {
+          "path": "data/Recordings/Processing/classifydata_emg_eeg.m",
+          "sha256": "54b2e0df56321a4d73c283fb2791393c49e1c033b21ddf4ccc48bb4624116644"
+        },
+        {
+          "path": "data/Recordings/Processing/cohensKappa.m",
+          "sha256": "b855c704776b8ebf9c7c2deda89779581bd9eeb616dfa01ff40d5ae97b2fe137"
+        },
+        {
+          "path": "data/Recordings/Processing/combine_data2.m",
+          "sha256": "07ae5d47dfb514926d311fc4ba65682f2a580b27b26c5d93c099bb9b01a1cab4"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS.m",
+          "sha256": "931b2a4ffff15c59c610c2284368920629099aa1806184bf1c91a5b99ea15333"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_merge.m",
+          "sha256": "0de4eb9b4aa33c43d51baeadcf9f43e82e9e47aef2c87d75337db1f8d4397701"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_selection.m",
+          "sha256": "64439fc35de280d5006c7eb66c9cb62efa3d3035452f5f1a0ce4cdecc213bc06"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/bootts.m",
+          "sha256": "8032ca01db4665cc0254098ef98e09bb76ff82de543f148debc64fc3062ceafd"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcAveVar.m",
+          "sha256": "474c014176bc67c2cb1a91c0ba9922a1ba1a1d8f6dcf9d11d5f131b0c30f59e2"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcCombiMap.m",
+          "sha256": "e803d9e9804c3da3a38278071a21c400307d2e2d8bc4bccf3f91b7a5f15703d9"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMap.m",
+          "sha256": "718d300e83370717bb836ebf670732eea725bd4997ad82ea9d430bbd8e9e6040"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBP.m",
+          "sha256": "aee058ceb1d8845ba0949d3c633cad6fcd92f3b0e3d079de321b233e6fb80a8a"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m",
+          "sha256": "6ddd07ca226b18c256c62d14729495ba35e6959e459930c7e140f8297c572a32"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapFFT.m",
+          "sha256": "cf14dec6086db4d8469b9f90a1878712a4aa32cbf65d7ef0de9a83d9491ec8a0"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getErds.m",
+          "sha256": "198585722e3a8495b14349b23bf5127d068667e6d01eb58268e85808bf9a712b"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getMontage.m",
+          "sha256": "7ba374e33e4865f6b432fa3005beae39a5abb3b4ed40d245804cdc7f084f0a88"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotAveVar.m",
+          "sha256": "de69fc24f6e6dbfc21e5f4f833f9de010b05fe64bca890ed74f70235b397cfa6"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotCombiMap.m",
+          "sha256": "e9326f8b0a0cdfa35687d622a601a4860c615aecbda46581c2469b9fcc6da30c"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsDiff.m",
+          "sha256": "f56d200b27f454dddd7b78286692c3c3f00dd834332edc94fc5db5b1628d79d2"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap.m",
+          "sha256": "fb1f0626ac6ab10eccb70d983c80254d8443686d12ac3e17e6cac0245345c574"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap2.m",
+          "sha256": "5c9ee3b5a5bd831eab54d1b90644ae2a7403780afa49d9d1b2c1e7f73e89b217"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/prepareData.m",
+          "sha256": "32dcb1789659b08b3aa335a6abdb944333f08a35c966ea19939c040571721bd6"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS.m",
+          "sha256": "bfae5bc2e19372fd4816249b83c373a946c4c454edb6c2531e74188ec4872d6d"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS_new.m",
+          "sha256": "606912b1114a52f97a00cc172726fbc46d16d4d26efcf29588cfccf836ee4972"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/select_artifacts.m",
+          "sha256": "d1999ceb847337cf7b7be87e3b3a2e2d52274160ab74fa26af60b08a470b0eb4"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/showErdsBands.m",
+          "sha256": "812db678475c26c1a293fad8a6932989305eab4050ef173df71e844fbc6d4d6d"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/sort_events.m",
+          "sha256": "eed6122ce33c149c4b7be7a93981eb647a0bf7e6ce6628ce443c9697e276a852"
+        },
+        {
+          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/trigg.m",
+          "sha256": "4ee9b6db62b03b1b40cca5f2b1c2a4fb75aecd463b49e5bc6975a682522f12c1"
+        },
+        {
+          "path": "data/Recordings/Processing/gtec_pipeline_eeg.m",
+          "sha256": "833f03ee81bfcbb88637947cc24d6e2a85bf7505b60b86b0c6c4f6a8006b59b0"
+        },
+        {
+          "path": "data/Recordings/Processing/lda_predict.m",
+          "sha256": "68542af40fe1fc1416c420608271d0b7aa9040602456f9e88dd247a3f1c90ed4"
+        },
+        {
+          "path": "data/Recordings/Processing/lda_train.m",
+          "sha256": "614b3be6d8346e7a06477f217e9ee092fb976ab98548e6b7610d00fcd4ea10d1"
+        },
+        {
+          "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf.m",
+          "sha256": "31bd2d32e6516308a0c61daafad8021628de28f7229190e8d84549bfe912557c"
+        },
+        {
+          "path": "data/Recordings/Processing/pop_prop_extended.m",
+          "sha256": "ee157d8c893a4263833783307c21910947b4eb4af9b35c172de16e228ef9e54b"
+        },
+        {
+          "path": "data/Recordings/Processing/pop_viewprops.m",
+          "sha256": "bd321681be589c45edfd771719fc9f52e6a6752b8afcdfbde0b531476b046ad8"
+        },
+        {
+          "path": "data/Recordings/Processing/QIS.m",
+          "sha256": "a44947f0d9c87ecd7b2e71fab005e7ce48663e74ad97c3db130ff7049a8cc40c"
+        },
+        {
+          "path": "data/Recordings/Processing/remove50.m",
+          "sha256": "2f02722aa4566b2defc848834dacf417e8e498ceb19399ee0f778ac88c6bef13"
+        },
+        {
+          "path": "data/Recordings/Processing/scrollplot.m",
+          "sha256": "c212de77415871e0b293db98238739b41a70d2e74e1a32795fab1fe11ba03897"
+        },
+        {
+          "path": "data/Recordings/Processing/statsOfMeasure.m",
+          "sha256": "36656fe98d7025aea06f862068182c3174b2855d0beba070359debcf036c9098"
+        },
+        {
+          "path": "data/Recordings/Processing/subtightplot.m",
+          "sha256": "9e4d4d5ddc0903cf5f96ff618fbf4029d199c8f9bf1f1771ef461abc6db9fb32"
+        },
+        {
+          "path": "reports/report_codice_matlab.md",
+          "sha256": "6c87ca2a2e2fdd413443ea47272e25cef4e6412445d18fd59d3290467934b40c"
+        },
+        {
+          "path": "reports/matlab_code_inventory.json",
+          "sha256": "60294ebed27fbbe5cacd79a5f847b174f762721abecb3b66e8722d74afdbaed2"
+        }
+      ]
+    },
+    {
+      "page": "sources/modello-llm-wiki.md",
+      "ingested": "2026-11-17",
+      "files": [
+        {
+          "path": "llm-wiki.md",
+          "sha256": "dc3efe98ae62f23dd08acad13aba2e95287beb20b6bec2f4af0423557fe37401"
+        }
+      ]
+    },
+    {
+      "page": "sources/progetto-python.md",
+      "ingested": "2026-11-18",
+      "files": [
+        {
+          "path": "main.py",
+          "sha256": "dd15baaa28787c4e17ed8952640ce39452682c5ed8714ff557b21a631e3cbcdc"
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "539331c82c7e5c7be636c94c0ab544e272630811944db33dac2a86fa40444388"
+        },
+        {
+          "path": ".python-version",
+          "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+        },
+        {
+          "path": "uv.lock",
+          "sha256": "07d684d669eade5e3aaa43c794a612cd93b6426fb34a11d16d89ab220ecb5956"
+        },
+        {
+          "path": "README.md",
+          "sha256": "bc6023c17d4bdcc7d3e2c80f04f6607aa6897f4b75693694e190a12c5483f629"
+        },
+        {
+          "path": "preprocessing/main.py",
+          "sha256": "b269769a5a4d4ebb4a2d4430340fbf68f7c09b2199dd6ee41dd3f121a287340a"
+        },
+        {
+          "path": "classification/main.py",
+          "sha256": "6aa985e59afcf61d38bfb5e005b3c8bbf6e7883e4a65cf091b39e291b2b4e5e2"
+        },
+        {
+          "path": "classification/features.py",
+          "sha256": "d836ed577e9e923dc036ffb8bcedd6a7559bad0972aa2f6eb6e5b2f6f3b92073"
+        },
+        {
+          "path": "classification/slda.py",
+          "sha256": "ca0ba6517d40f74b61398342bb6d1de2f06b0b4e7d2659e53a366a3bdac8b6e9"
+        },
+        {
+          "path": "classification/plots.py",
+          "sha256": "9eef6e708fe1e9accabbae55127cbe5431afdfa535cf177523d89a3334e5c83f"
+        }
+      ]
+    }
+  ]
+}
