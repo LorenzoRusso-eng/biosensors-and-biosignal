@@ -8,8 +8,10 @@ status: active
 
 Base di conoscenza del progetto sulla classificazione di cinque fonemi da EEG
 e fEMG. Prima compilazione: 17 novembre 2026, a partire dalle fonti locali e
-dall'audit del 12 novembre. Dal 18 novembre sono disponibili i due script per
-riprodurre la baseline del problema a partire dagli XDF.
+dall'audit del 12 novembre. La [classificazione Python](sources/progetto-python.md)
+legge i MAT di Sub1–Sub9, conserva gli assi canali × campioni × trial e riprende
+le formule dei classificatori MATLAB.
+Gli `.npz` documentano l'esecuzione storica.
 
 Inizia dalla [sintesi](overview.md), poi consulta lo
 [stato del progetto](project/stato-e-roadmap.md) e le
@@ -36,7 +38,7 @@ la copertura e gli hash; l'esame completo ha aggiunto le questioni Q09-Q11.
 | [Note del dataset](sources/note-dataset.md) | Indicazioni originali su Sub0, Sub2, Sub3, Sub4 e script principale. |
 | [Codice MATLAB](sources/codice-matlab.md) | Esame statico dei 41 file, report dettagliato, scelte e ostacoli alla riproduzione. |
 | [Modello LLM Wiki](sources/modello-llm-wiki.md) | Origine dell'architettura della wiki e adattamenti al progetto. |
-| [Progetto Python](sources/progetto-python.md) | Preprocessing, classificazione, figure, ambiente e comandi di avvio. |
+| [Progetto Python](sources/progetto-python.md) | Caricamento MAT, corrispondenza delle feature, figure e ambiente. |
 
 ## Concetti e metodo
 
@@ -44,7 +46,7 @@ la copertura e gli hash; l'esame completo ha aggiunto le questioni Q09-Q11.
 | --- | --- |
 | [Protocollo e segnali](concepts/protocollo-e-segnali.md) | Classi, stream, canali, frequenze e dizionario delle variabili MAT. |
 | [Preprocessing e feature](concepts/preprocessing-e-feature.md) | Pipeline descritta, differenze del codice e vincoli dei dati già elaborati. |
-| [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, regola di onset della consegna, anomalie e prerequisiti per la fusione. |
+| [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, ritardi cue/onset ricavati dai MAT, copertura comune e maschere fEMG. |
 | [Validazione e reporting](concepts/validazione.md) | Cinque fold, metriche, confronti e separazione training/test. |
 
 ## Gestione del progetto
@@ -53,7 +55,7 @@ la copertura e gli hash; l'esame completo ha aggiunto le questioni Q09-Q11.
 | --- | --- |
 | [Stato e roadmap](project/stato-e-roadmap.md) | Funzionalità presenti e sequenza proposta per i prossimi sviluppi. |
 | [Questioni aperte](project/questioni-aperte.md) | Contraddizioni, lacune e criteri per considerarle risolte. |
-| [Decisioni](project/decisioni.md) | Scelte adottate per la wiki e scelte scientifiche ancora da concordare. |
+| [Decisioni](project/decisioni.md) | Scelte per la wiki, rimozione del preprocessing Python e decisioni scientifiche aperte. |
 
 ## Manutenzione
 

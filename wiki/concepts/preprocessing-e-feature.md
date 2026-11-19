@@ -7,21 +7,23 @@ status: active
 # Preprocessing e feature
 
 Questa pagina mette in relazione la pipeline descritta dalla consegna, le
-rappresentazioni disponibili e la sua riproduzione Python dagli XDF.
+rappresentazioni disponibili e le epoche della baseline Python storica.
 [Stato della riproduzione](../project/stato-e-roadmap.md).
 
-## Implementazione Python dei §§6–7
+## Provenienza e uso delle epoche Python
 
-Il primo script produce epoche con riferimento al cue oppure all'onset fEMG.
-Il preprocessing include Butterworth, notch, ricampionamento EEG a 256 Hz,
-ICA Picard in modalità extended Infomax con ICLabel, envelope fEMG RMS di 100 ms, screening e
-normalizzazione. L'EEG è trattato in volt alla lettura e in µV allo screening.
-[Script](../../preprocessing/main.py), [evidenza sulle unità](protocollo-e-segnali.md).
+Il preprocessing storico ha prodotto epoche con riferimento al cue o all'onset
+fEMG. Ha applicato Butterworth, notch, ricampionamento EEG a 256 Hz, ICA Picard
+in modalità extended Infomax con ICLabel, envelope fEMG RMS di 100 ms, screening
+e normalizzazione. Ha trattato l'EEG in volt alla lettura e in µV allo screening.
+[Provenienza delle epoche](../../README.md#provenienza-delle-epoche-python),
+[evidenza sulle unità](protocollo-e-segnali.md).
 
-Il secondo script usa MRCP a 16 Hz, media/massimo/slope/varianza fEMG e
-bandpower assoluta a cinque bande secondo la tabella 7.1 (gamma fino a 70 Hz).
-I parametri scelti per completare la descrizione sono documentati con i comandi
-di avvio. [Feature Python](../../classification/features.py), [scelte](../../README.md#riprodurre-la-baseline-del-problema).
+La classificazione storica sugli `.npz` usava la tabella 7.1 per le bande,
+passa-banda sull'epoca, slope per secondo e varianza con divisore N.
+La classificazione corrente legge i MAT e adotta le formule dei sorgenti
+MATLAB. [Formule e scelte](../../README.md#scelte-della-classificazione-e-delle-figure),
+[codice](../../classification/features.py).
 
 ## Pipeline di riferimento
 
@@ -75,9 +77,22 @@ GND e la soglia ±100 nelle unità memorizzate, interpretate dal codice come µV
 - **Early fusion:** concatenazione delle feature fEMG e bandpower EEG, senza
   MRCP nella baseline della consegna.
 
-La tabella 7.1 della consegna e la baseline Python usano theta 4-7 e alpha
-8-12 Hz. Le funzioni MATLAB lette usano 4-8 e 8-13 Hz, con gamma 30-70 Hz.
-[Q06](../project/questioni-aperte.md).
+La tabella 7.1 della consegna usa theta 4–7 e alpha 8–12 Hz. Il porting usa
+le bande MATLAB 0,5–4, 4–8, 8–13, 13–30 e 30–70 Hz. La potenza per canale
+si ottiene dal periodogramma monolatero di Hamming, con DFT lunga quanto la
+finestra, integrazione per rettangoli sui bin più vicini e `log10`.
+La varianza fEMG usa il divisore `N−1`, dove `N` include entrambi gli estremi
+di `n-win:n`. Le finestre si ritagliano sul secondo asse delle epoche
+`canali × campioni × trial`. Nella matrice di feature MRCP, ogni trial ha i
+canali di ciascun campione nell'ordine di `permute(X,[3 1 2]); X(:,:)`.
+[Q06](../project/questioni-aperte.md), [feature](../../classification/features.py),
+[MathWorks, `bandpower`](https://www.mathworks.com/help/signal/ref/bandpower.html).
+
+Il caricatore usa `MATclass_envrm` e le etichette `mark` per l'fEMG singolo e
+la fusione. `combine_data2.m` usa `MATclass_env`, selezione e riscalatura
+prima di invocare il classificatore. L'equivalenza delle feature è quindi
+definita a parità di epoche, ampiezze, campioni e ordine in ingresso.
+[Mappa delle funzioni](../../README.md#scelte-della-classificazione-e-delle-figure).
 
 ## Vincoli dei dati già elaborati
 

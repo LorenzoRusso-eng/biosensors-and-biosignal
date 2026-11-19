@@ -12,13 +12,17 @@ d'esame. [Consegna](../sources/consegna-esame.md).
 
 ## Baseline Python
 
-La replica del §7 usa cinque fold stratificati per soggetto, con seme 42
-configurabile, finestre di 0,5 e 1 s e standardizzazione stimata sul training
-del fold. I punteggi a `tmax` riusano i fold con cui si seleziona la finestra
-e descrivono i massimi della scansione. La sLDA regolarizza la covarianza
+La classificazione dai MAT usa cinque fold stratificati per soggetto, con
+seme 42 configurabile, finestre di 0,5 e 1 s e standardizzazione stimata sul
+training del fold. Per EEG-BP valuta le finestre con estremo fissato da
+`classifydata_bp2.m`. Per le modalità con scansione, i punteggi a `tmax`
+riusano i fold con cui si seleziona la finestra e descrivono i massimi della
+scansione. La sLDA regolarizza la covarianza
 pooled entro classe verso l'identità scalata con coefficiente 0,1. Le
 modalità singole usano i rispettivi trial accettati e la fusione usa la
-loro intersezione. [Implementazione](../../classification/slda.py),
+loro intersezione. La colonna `time_reference` descrive lo zero temporale
+dei picchi. Il riepilogo aggrega i tempi solo su riferimenti omogenei.
+[Implementazione](../../classification/slda.py),
 [configurazione delle figure](../../README.md#scelte-della-classificazione-e-delle-figure).
 
 ## Requisiti documentati

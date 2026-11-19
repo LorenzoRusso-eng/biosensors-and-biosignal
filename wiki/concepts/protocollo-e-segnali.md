@@ -51,9 +51,11 @@ CAR, la correlazione mediana fra XDF e MAT è 0,94 su Cz, 0,89 su P7 e 0,92
 su Oz. Il rapporto mediano fra deviazioni standard MAT/XDF sui tre canali è
 rispettivamente 943.000, 907.000 e 958.000. La scala e la concordanza indicano
 che i campioni XDF sono in volt, a fronte dell'etichetta `microvolts` negli
-header. La pipeline applica il fattore `10⁶` all'uscita dell'ICA per salvare
-le epoche e applicare ±100 in µV. Il confronto è una verifica di scala su
-Sub5. [Blocco XDF](../../data/Recordings/Sub5/block1.xdf), [MAT EEG](../../data/Recordings/Sub5/EEGextracted2.mat), [codice Python](../../preprocessing/main.py).
+header. Per generare gli `.npz`, il preprocessing ha applicato il fattore
+`10⁶` all'uscita dell'ICA e la soglia di ±100 µV. Il confronto è una verifica
+di scala su Sub5. [Blocco XDF](../../data/Recordings/Sub5/block1.xdf),
+[MAT EEG](../../data/Recordings/Sub5/EEGextracted2.mat),
+[provenienza delle epoche Python](../../README.md#provenienza-delle-epoche-python).
 
 Il canale EEG 32 è GND e non va trattato automaticamente come canale corticale.
 L'associazione degli otto canali EMG ai muscoli viene dall'ordine nel codice,
@@ -77,8 +79,8 @@ Frequenze e unità si ricavano da codice e documentazione. [Verifica](../log.md)
 | `MATclassmrcp_mo` | 64 × 113 × N | MRCP allineato all'inizio del movimento. |
 | `MATclassmrcp_mo_car` | 64 × 113 × N | MRCP allineato all'inizio del movimento e con riferimento CAR. |
 | `markers` (EEG) | 1 × N | Codici dei fonemi nell'ordine delle epoche allineate al cue. |
-| `MATclass_env` | 8 × 9.601 × N | Inviluppo RMS EMG normalizzato, a 2.400 Hz, da −2 a +2 s rispetto al cue. |
-| `MATclass_envrm` | 8 × 9.601 × R | Inviluppo dopo l'esclusione dei trial con picchi anomali. Il codice normalizza separatamente i trial restanti. |
+| `MATclass_env` | 8 × 9.601 × N | Inviluppo RMS EMG normalizzato, a 2.400 Hz, da −2 a +2 s rispetto allo zero nativo. Il confronto con gli XDF identifica l'onset per Sub1 e Sub3–Sub9. Per Sub2 il riferimento è indeterminato. |
+| `MATclass_envrm` | 8 × 9.601 × R | Stesse finestre di `env` dopo l'esclusione dei trial con picchi anomali, con normalizzazione separata. |
 | `markers` (EMG) | 1 × M | Codici del set prima delle esclusioni. In sette file M supera di 150 il numero di epoche di `MATclass_env`. |
 | `mark` (EMG) | 1 × R | Codici dei fonemi nell'ordine delle epoche di `MATclass_envrm`. |
 
@@ -91,6 +93,9 @@ trial dopo la normalizzazione. Le ampiezze degli inviluppi sono adimensionali.
 Sub2 dispone delle sole varianti EEG allineate al cue. Le tre varianti
 `_mo` di Sub4 corrispondono alle epoche EEG 151–300. Per il riscontro e
 le eccezioni dei vettori EMG vedi [allineamento](allineamento-trial.md).
+Il confronto con gli XDF documenta il riferimento fEMG effettivo. Il ramo
+attivo di `gtec_pipeline_eeg.m` estrae al cue e la riga alternativa
+commentata estrae all'onset. [Verifica sugli originali](allineamento-trial.md#coppie-nella-classificazione-dai-mat).
 
 ## Fonti
 
@@ -99,4 +104,4 @@ le eccezioni dei vettori EMG vedi [allineamento](allineamento-trial.md).
 - [Codice MATLAB](../sources/codice-matlab.md): `phonemes`, frequenze e `muscle`.
 - [Script di estrazione](../../data/Recordings/Processing/gtec_pipeline_eeg.m): righe 67–114, CAR, filtro e ricampionamento MRCP. Righe 116–177 e 206–217, epoche, outlier e normalizzazione.
 - [Note](../sources/note-dataset.md): misura di prova Sub0.
-- [Preprocessing Python](../../preprocessing/main.py): `clean_eeg` e soglia in `screen_epochs`.
+- [Provenienza delle epoche Python](../../README.md#provenienza-delle-epoche-python) per scala e soglia EEG.

@@ -6,6 +6,21 @@ Questo è il progetto Python del corso Biosensors and Biosignal.
 Mantieni le modifiche focalizzate sulla richiesta e aggiorna il README quando
 cambiano i comandi di avvio o la struttura del progetto.
 
+## Stile di implementazione
+
+- Scrivi in Python per uso interno. Mantieni il codice semplice e lineare,
+  con un flusso facile da seguire e da eseguire subito.
+- Progetta per il solo caso d'uso previsto. Per ora evita validazioni difensive
+  e protezioni pensate per altri modi di usare il codice.
+- Usa funzioni e moduli quando migliorano la leggibilità. Quando implementi
+  preprocessing e classificazione, usa una cartella per ciascuna fase con il
+  proprio `main.py`. Dividi in moduli soprattutto la classificazione e tieni
+  il preprocessing nel suo `main.py` finché è sufficiente.
+- Per la replica della baseline, segui per ora solo la descrizione del problema
+  per la sequenza di preprocessing, la classificazione e i grafici. Affronta
+  le tracce d'esame quando te lo chiede l'utente.
+- Documenta le scelte che la descrizione del problema lascia aperte.
+
 ## Ambiente e dipendenze
 
 - Usa `uv` per gestire ambiente, dipendenze ed esecuzione.

@@ -11,11 +11,12 @@ status: active
 | Componente | Stato |
 | --- | --- |
 | Ambiente | Python 3.12 e `uv`, dipendenze della pipeline in `pyproject.toml` e `uv.lock`. |
-| Avvio | `main.py` controlla l'ambiente. I due script della baseline sono `preprocessing/main.py` e `classification/main.py`. |
+| Avvio | `main.py` controlla l'ambiente. `classification/main.py` legge i MAT in `data/Recordings/SubN/`. |
 | Originali | Consegna PDF, registrazioni XDF, MAT e codice MATLAB disponibili nelle cartelle esistenti. |
 | Audit | Script e snapshot del 12 novembre disponibili; non rieseguiti per creare la wiki. |
 | Conoscenza | Wiki inizializzata con schede fonte, concetti, lacune e decisioni; manutenzione descritta nello schema. |
-| Baseline Python | Riproduzione dei §§6–7 eseguita dagli XDF sui dieci soggetti con cue e su Sub5 con onset. |
+| Classificazione Python | Feature portate dai sorgenti MATLAB sulle epoche Sub1–Sub9, con verifica delle coppie e dell'onset per la fusione su Sub5, Sub6, Sub8 e Sub9. |
+| Risultati storici | Prima esecuzione dagli XDF su dieci soggetti con cue e Sub5 con onset. Gli output dei MAT hanno una cartella dedicata. |
 
 Questa tabella sintetizza [README](../../README.md),
 [configurazione](../../pyproject.toml), [entry point](../../main.py) e

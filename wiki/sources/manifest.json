@@ -257,7 +257,7 @@
         },
         {
           "path": "pyproject.toml",
-          "sha256": "539331c82c7e5c7be636c94c0ab544e272630811944db33dac2a86fa40444388"
+          "sha256": "9aa042a96a464b1dbe1d5fba6c6a7cceed309216a651911f1d627dc19d52026d"
         },
         {
           "path": ".python-version",
@@ -265,31 +265,39 @@
         },
         {
           "path": "uv.lock",
-          "sha256": "07d684d669eade5e3aaa43c794a612cd93b6426fb34a11d16d89ab220ecb5956"
+          "sha256": "5c9630cebe59ad3e4742b4aaaee7a5dfd14d507d7093d584af7e3f96a4cd3c90"
         },
         {
           "path": "README.md",
-          "sha256": "bc6023c17d4bdcc7d3e2c80f04f6607aa6897f4b75693694e190a12c5483f629"
-        },
-        {
-          "path": "preprocessing/main.py",
-          "sha256": "b269769a5a4d4ebb4a2d4430340fbf68f7c09b2199dd6ee41dd3f121a287340a"
+          "sha256": "5d8a3398a4ab1eb91b71f239b276c0d70e4c6bceeac8820973fbac8f425eeb1c"
         },
         {
           "path": "classification/main.py",
-          "sha256": "6aa985e59afcf61d38bfb5e005b3c8bbf6e7883e4a65cf091b39e291b2b4e5e2"
+          "sha256": "f20cbdb59f8adf3f9b4c5ee42f3df7d5724ab7e22ceef062b6be7a9d6f53dc26"
         },
         {
           "path": "classification/features.py",
-          "sha256": "d836ed577e9e923dc036ffb8bcedd6a7559bad0972aa2f6eb6e5b2f6f3b92073"
+          "sha256": "000804108dd316b117d07866fa4301965c3cef9ca4c0894f79e1435051a7b71b"
         },
         {
           "path": "classification/slda.py",
-          "sha256": "ca0ba6517d40f74b61398342bb6d1de2f06b0b4e7d2659e53a366a3bdac8b6e9"
+          "sha256": "6863218eb98ba7761b19692d97d8dff2fd09a0ca01d80ac4aa4e3c42664fa807"
         },
         {
           "path": "classification/plots.py",
-          "sha256": "9eef6e708fe1e9accabbae55127cbe5431afdfa535cf177523d89a3334e5c83f"
+          "sha256": "dc9dd67251a69e720c7f2770abd280f2075e570e5b145bbed470a81632141cf7"
+        },
+        {
+          "path": "classification/mat_data.py",
+          "sha256": "166aa40bc15a137b7f0bf009d880f068dd84955ff0b5423f85e3e5e4237d4d19"
+        },
+        {
+          "path": "tests/test_mat_classification.py",
+          "sha256": "8dfd6cfefca7f2e89ad61c4ab4192710f3c346f38789515d2cb496d451da95e8"
+        },
+        {
+          "path": "data/Recordings/Processing/locs.ced",
+          "sha256": "eac747bc01eaf49b2aa58787f026683967fc160b828aca571b79541a13a03cde"
         }
       ]
     }

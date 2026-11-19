@@ -38,11 +38,11 @@ Etichette con lo stesso fonema non dimostrano che EEG ed EMG descrivano lo stess
 evento. Sub2, Sub3 e Sub4 richiedono controlli specifici; i vettori EMG
 sovradimensionati non vanno corretti tagliandoli senza evidenza.
 
-La replica Python dei §§6–7 parte dagli XDF e conserva l'identità del trial
-fino alla fusione. `preprocessing/main.py` genera le epoche e
-`classification/main.py` produce tabelle e figure della baseline.
-[Comandi e scelte](../README.md#riprodurre-la-baseline-del-problema),
-[stato](project/stato-e-roadmap.md).
+La prima esecuzione Python aveva usato epoche estratte dagli XDF.
+`classification/main.py` ora legge le epoche MATLAB. Per Sub5, Sub6, Sub8 e
+Sub9 sono stati verificati l'ordine dei trial e il riferimento all'onset
+dell'inviluppo fEMG. [Comandi e scelte](../README.md#riprodurre-la-baseline-del-problema),
+[allineamento](concepts/allineamento-trial.md), [stato](project/stato-e-roadmap.md).
 
 ## Come usare questa wiki
 

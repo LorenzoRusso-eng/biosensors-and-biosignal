@@ -63,6 +63,28 @@ esattamente sui 64 canali. L'ordine è quello delle epoche 151–300 per
 tutte e tre le varianti. La verifica riguarda le epoche EEG nello stesso
 file. [MAT EEG di Sub4](../../data/Recordings/Sub4/EEGextracted2.mat).
 
+**Recupero del ritardo dai MAT (18 novembre 2026).** Gli header dei 18 MAT
+EEG e fEMG di Sub1–Sub9 contengono epoche ed etichette. I timestamp dei cue e
+gli offset per trial non sono salvati. Per recuperare l'offset si cerca nella
+versione cue lo stesso campione che si trova a 0 s nella versione
+`MATclasseeg_mo`, quindi si confronta l'intera sovrapposizione sui 64 canali.
+Il controllo ha trovato una traslazione unica ed esatta per tutte le 2.100
+epoche EEG `_mo` disponibili. La griglia è di 1/256 s. Sub2 è privo di
+`MATclasseeg_mo`. In Sub1 il ritardo più positivo è di 129 campioni
+(503,9 ms), per cui una ricerca strettamente limitata a ±128 campioni
+perde almeno una corrispondenza.
+
+Posto che lo zero nativo fEMG sia l'onset dello stesso trial, si colloca
+l'epoca fEMG sul tempo del cue aggiungendo il ritardo onset meno cue
+all'asse nativo. Per Sub5, Sub6, Sub8 e Sub9 gli offset EEG osservati vanno
+da −0,5 a +0,5 s. La copertura nominale comune ai loro trial è quindi
+[−1,5, +1,5] s rispetto al cue, date le epoche fEMG da −2 a +2 s rispetto
+all'onset. La verifica delle coppie EEG–fEMG è distinta dal confronto
+delle due versioni EEG ed è documentata sotto.
+[MAT EEG di Sub1](../../data/Recordings/Sub1/EEGextracted.mat),
+[MAT EEG di Sub5](../../data/Recordings/Sub5/EEGextracted2.mat),
+[registro del controllo](../log.md).
+
 ## Registro dei trial proposto
 
 Il report raccomanda una tabella di provenienza; la struttura seguente è una
@@ -87,21 +109,123 @@ Gli `.npz` conservano una riga per marker XDF con `block`, `cue_s`,
 `reference_s` e `labels`, più gli indici 0-based `eeg_rows` e `emg_rows` delle
 epoche conservate. La fusione usa l'intersezione degli indici e corregge la
 differenza fra l'origine EEG a −3 s e quella fEMG a −2 s. Il cue è il
-riferimento predefinito. Per l'onset si usa il massimo degli envelope fEMG
-disponibili a ogni campione, prima della normalizzazione. Le epoche sono
-interpolate sui timestamp LSL sincronizzati e regolarizzati. In modalità
-onset, i blocchi senza fEMG non contribuiscono epoche.
-[Preprocessing](../../preprocessing/main.py), [classificazione](../../classification/main.py).
+riferimento predefinito. Il preprocessing storico ha stimato l'onset sul
+massimo degli envelope fEMG a ogni campione, prima della normalizzazione.
+Ha interpolato le epoche sui timestamp LSL sincronizzati e regolarizzati.
+Per la variante onset ha escluso i blocchi senza fEMG.
+[Provenienza delle epoche](../../README.md#provenienza-delle-epoche-python),
+[classificazione](../../classification/main.py).
 
 Nell'esecuzione onset su Sub5, 228 dei 299 marker con almeno un'epoca
 conservata superano la soglia nei primi 5 ms della ricerca. Il riferimento
 di quei trial è vicino al limite iniziale di −0,5 s. [Registro dell'esecuzione](../log.md).
 
+## Coppie nella classificazione dai MAT
+
+**Confronto con gli originali del 18 novembre 2026.** Per Sub5, Sub6, Sub8 e
+Sub9 sono stati confrontati i 150 trial di ciascuno dei due blocchi XDF con
+`MATclasseeg` e `MATclass_env`. Per ogni epoca la massima correlazione con i
+cue candidati dello stesso blocco ha identificato l'indice atteso in tutte
+le 1.200 epoche EEG e 1.200 epoche fEMG. Le forme confrontate erano quelle di
+canali EEG MATLAB 1, 5, 6, 11, 16, 21, 31, 36, 41, 48, 51 e 64 filtrati a
+0,8–16 Hz e confrontati a 32 Hz fra −2,25 e +3,25 s. Per l'fEMG sono stati
+confrontati gli otto inviluppi RMS di 100 ms a 40 Hz fra −1,5 e +1,5 s,
+dopo passa-banda 20–400 Hz e notch ±1 Hz alle armoniche di 50 Hz fino a
+1.150 Hz. La correlazione è
+su forme centrate e normalizzate per canale e usa il massimo su una griglia
+di spostamenti rispetto al cue. [Script MATLAB di estrazione](../../data/Recordings/Processing/gtec_pipeline_eeg.m),
+[esempio XDF](../../data/Recordings/Sub8/block1.xdf), [registro](../log.md).
+
+Per quei quattro soggetti i campioni EEG cue e `_mo` coincidono esattamente
+nelle sovrapposizioni per tutti i 64 canali, dopo una traslazione per trial
+entro ±0,5 s. Il ritardo misurato confrontando fEMG e XDF segue la stessa
+traslazione, con scarto assoluto massimo di 15 ms dopo la correzione del
+piccolo scarto EEG/XDF. La ricerca dei ritardi fEMG usa passi di 10 ms in
+±0,8 s, quella EEG passi di 7,8125 ms in ±0,125 s. Il riscontro identifica
+il riferimento nativo fEMG all'onset per questa coorte. La classificazione
+singola fEMG mantiene il tempo nativo per tutti i soggetti.
+
+**Confronto esteso del riferimento fEMG (18 novembre 2026).** Lo stesso
+riscontro fra cue XDF, EEG `_mo` e `MATclass_env` identifica l'onset anche
+nei blocchi fEMG disponibili di Sub1, Sub3, Sub4 e Sub7. I dati di Sub4
+provengono dal blocco 2. Tutte le epoche nei sei blocchi aggiuntivi risultano
+entro 20 ms dalla traslazione EEG `_mo` dopo la correzione dello scarto
+EEG/XDF. La correlazione è calcolata sui segnali per canale normalizzati
+come sopra. A 512 Hz per Sub1 si usa il passa-alto di 20 Hz, il notch alle
+armoniche di 50 Hz fino a 200 Hz e un RMS di 51 campioni.
+
+| Soggetto e blocco | Epoche fEMG `env` | Scarto massimo rispetto all'onset EEG |
+| --- | ---: | ---: |
+| Sub1/block1 | 150 | 11,7 ms |
+| Sub3/block1 | 150 | 10,9 ms |
+| Sub3/block2 | 150 | 12,8 ms |
+| Sub4/block2 | 150 | 11,1 ms |
+| Sub7/block1 | 150 | 9,8 ms |
+| Sub7/block2 | 150 | 13,0 ms |
+
+Per Sub3/block1 il confronto sulle finestre fEMG filtrate a tratti lasciava
+sei risultati oltre 20 ms. La verifica finale usa l'RMS dopo filtraggio
+continuo dell'intero blocco e ricerca il ritardo del trial atteso a passi di
+5 ms in ±2 s. La correlazione media fra canali è almeno 0,977 per ogni
+trial e lo scarto massimo è 10,9 ms. Complessivamente sono compatibili con
+l'onset tutte le 2.100 epoche `env` per cui esiste l'XDF fEMG corrispondente.
+Per Sub2 l'XDF del blocco 1 è assente e il blocco 2 ha lo stream EMG vuoto.
+Il riferimento assoluto fEMG di Sub2 resta indeterminato.
+[Registrazione originale di Sub3](../../data/Recordings/Sub3/block1.xdf),
+[disponibilità dei blocchi](../../reports/data_report.md).
+
+Il confronto `envrm`/`env` sulle forme d'onda riscalate ha confermato le
+stesse finestre temporali per tutte le 1.942 epoche ridotte. Gli indici si
+ricostruiscono cercando il candidato sui 33 campioni con distanza assoluta
+aggregata e poi verificando tutti i campioni come nel controllo di fusione.
+Per Sub2 questo stabilisce l'uguaglianza del riferimento tra le due versioni
+nel MAT. [Variabili e finestre](protocollo-e-segnali.md#epoche-mat).
+
+**Strategia già sperimentata nel caricatore MAT.** La funzione
+`recover_emg_rows` identificava la riga originale di ogni `MATclass_envrm`
+usando la forma d'onda di `MATclass_env`.
+La corrispondenza è unica dopo normalizzazione per canale e viene confermata
+su tutti i campioni dopo una riscalatura. Su Sub5, Sub6, Sub8 e Sub9 lo scarto
+assoluto massimo dopo la riscalatura è 3,34 × 10⁻¹⁶. Le esclusioni EEG e fEMG
+si applicano per intersezione delle righe originali. Per la fusione al cue,
+`recover_onset_samples` recuperava lo spostamento dalle sovrapposizioni EEG a
+256 Hz. `align_fusion_epochs` ritaglia entrambe le modalità da un'origine
+comune arrotondando al campione nativo fEMG. Per la fusione all'onset il
+riferimento coincide già. Il controllo del caricatore nella copia di lavoro
+si ferma su `pair` non definita. Il riscontro sui ritardi viene da una
+lettura indipendente dei MAT. [Caricamento e allineamento](../../classification/mat_data.py).
+
+**Ricalcolo della maschera fEMG sui MAT (18 novembre 2026).** La regola
+`picco > mediana + 9 × IQR` è applicata in `gtec_pipeline_eeg.m` alle epoche
+prima della normalizzazione e della sottrazione del minimo per trial. Sui
+`MATclass_env` distribuiti il massimo misura quindi un picco rispetto al
+minimo dell'epoca. Le scale possono anche differire tra blocchi. È stata
+ricalcolata la regola sui massimi salvati, separatamente per fonema e
+canale, scartando un trial se almeno un canale supera la soglia. Sono
+state usate le etichette EEG verificate, con percentili 25 e 75 secondo
+il metodo midpoint di MATLAB (`method="hazen"` in NumPy).
+
+| Soggetto | Trial in `envrm` | Ricalcolo per blocco | Trial diversi | Ricalcolo per soggetto | Trial diversi |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sub5 | 245 | 244 | 1 | 233 | 58 |
+| Sub6 | 245 | 245 | 0 | 240 | 41 |
+| Sub8 | 293 | 289 | 4 | 289 | 10 |
+| Sub9 | 265 | 264 | 7 | 281 | 28 |
+
+«Trial diversi» conta le righe nella differenza simmetrica tra la maschera
+ricalcolata e quella ricostruita con `recover_emg_rows`. Il ricalcolo può
+definire una nuova selezione e conservarne gli indici. Per riusare esattamente
+`envrm` distribuito, la corrispondenza delle forme d'onda ricostruisce le righe
+effettivamente salvate. [Regola e salva-dati MATLAB](../../data/Recordings/Processing/gtec_pipeline_eeg.m),
+[ricalcolo nel chiamante MATLAB](../../data/Recordings/Processing/combine_data2.m),
+[percentili MathWorks](https://www.mathworks.com/help/matlab/ref/prctile.html).
+
 ## Controlli prima della fusione
 
 Verificare unicità degli ID, corrispondenza tra epoche ed etichette, copertura
 delle finestre e identità degli eventi. Controllare sincronizzazione LSL,
-Fs e offset: EEG cue-aligned parte da -3 s, EMG da -2 s.
+Fs e offset. L'EEG cue-aligned parte da −3 s rispetto al cue. L'EMG parte
+da −2 s rispetto al proprio riferimento, che può essere l'onset.
 
 La funzione di fusione distribuita converte `n` in `n_emg` con il rapporto
 delle frequenze, senza correggere tale differenza delle origini. Passare
@@ -127,3 +251,4 @@ conteggi riportati. Vedi [protocollo e segnali](protocollo-e-segnali.md).
 - [Codice](../sources/codice-matlab.md): selezioni per soggetto in `combine_data2.m`.
 - [MAT EEG di Sub4](../../data/Recordings/Sub4/EEGextracted2.mat): confronto delle tre varianti `_mo` con le rispettive epoche allineate al cue, documentato nel [registro](../log.md).
 - [Pipeline Python](../sources/progetto-python.md): formato `.npz` e associazione per riga del marker.
+- [Caricatore MAT](../../classification/mat_data.py): identificazione delle coppie, traslazioni EEG e origine comune.

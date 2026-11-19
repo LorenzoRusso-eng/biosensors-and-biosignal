@@ -18,8 +18,9 @@ non coincidono. Per Sub2 manca anche lo XDF del primo blocco.
 **Impatto:** fusione o attribuzione delle etichette potenzialmente errata.
 **Chiusura:** mappa trial-epoca verificata con provenienza e timestamp, oppure
 esclusione motivata e registrata dei dati non ricostruibili.
-**Baseline Python:** usa EEG di Sub2/block2 ed EEG di entrambi i blocchi di
-Sub4. L'fEMG di Sub4 proviene dal secondo blocco. Il pairing parte dai cue XDF.
+**Epoche `.npz` della baseline:** includono EEG di Sub2/block2 ed EEG di
+entrambi i blocchi di Sub4. L'fEMG di Sub4 proviene dal secondo blocco. Il
+pairing usa i cue XDF.
 Fonti: [audit](../sources/audit-dati.md), [note](../sources/note-dataset.md),
 [codice](../sources/codice-matlab.md).
 
@@ -30,6 +31,13 @@ lunghezza ma mancano gli ID originali dei trial rimossi.
 **Impatto:** tagliare i vettori non dimostra un pairing corretto con EEG.
 **Chiusura:** derivazione verificabile di etichette e maschere; mantenere distinti
 studio EMG separato e fusione quando gli ID non sono recuperabili.
+**Caricamento MAT:** per Sub5, Sub6, Sub8 e Sub9 il confronto delle forme
+d'onda `envrm`/`env` recupera le righe ridotte, e l'ordine di `env` e EEG è
+stato verificato sui cue XDF. Gli altri soggetti restano fuori da questa
+verifica di fusione. [Evidenza](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
+Ricalcolare la soglia IQR su `env` salvato coincide con la maschera distribuita
+soltanto per Sub6 quando calcolata per blocco. La selezione ricalcolata è
+diversa per tutti e quattro con soglie per soggetto.
 Fonte: [audit, Etichette e allineamento](../sources/audit-dati.md).
 
 ## Q03 - Esclusione temporale di Sub3
@@ -39,8 +47,11 @@ EMG MATLAB 151-225 nel codice.
 **Impatto:** numerosità e corrispondenze cambiano secondo l'interpretazione.
 **Chiusura:** collegare gli eventi al tempo raw e documentare una maschera di
 esclusione; non applicare il taglio per analogia.
-**Baseline Python:** il taglio usa 900 s dal primo campione EEG del primo
-blocco prima di filtrare ed estrarre le epoche.
+**Epoche `.npz` della baseline:** per generarle, sono stati esclusi i primi
+900 s dal primo campione EEG del primo blocco prima di filtrare ed estrarre
+le epoche. [Provenienza delle epoche](../../README.md#provenienza-delle-epoche-python).
+**Classificazione dai MAT:** usa le epoche distribuite di Sub3 nelle modalità
+singole. Il taglio temporale resta da collegare ai trial dei MAT.
 Fonti: [note](../sources/note-dataset.md), [audit](../sources/audit-dati.md).
 
 ## Q04 - Coorte e condizioni loud/silent
@@ -78,8 +89,10 @@ implementata come differenza tra estremi senza divisione per la durata.
 **Impatto:** feature con lo stesso nome possono avere formule e dimensioni diverse.
 **Chiusura:** configurazione esplicita con bande, trasformazioni, formule,
 canali, Fs e finestre della baseline scelta.
-**Baseline Python:** adotta le bande del PDF e slope come differenza fra gli
-estremi divisa per il tempo fra i due. [Configurazione](../../README.md#scelte-della-classificazione-e-delle-figure).
+**Classificazione dai MAT:** adotta le bande e le formule dei sorgenti
+MATLAB, incluse slope come differenza fra gli estremi e varianza con
+divisore N−1. La discrepanza con la tabella del PDF resta documentata.
+[Configurazione](../../README.md#scelte-della-classificazione-e-delle-figure).
 Fonti: [preprocessing e feature](../concepts/preprocessing-e-feature.md),
 [consegna](../sources/consegna-esame.md), [codice](../sources/codice-matlab.md).
 
@@ -141,6 +154,11 @@ anche quando i trial sono correttamente accoppiati.
 controlli degli indici su tutte le rappresentazioni prima del confronto.
 **Baseline Python:** la fusione usa le origini temporali registrate e la
 stessa riga del marker per ogni coppia. [Allineamento](../concepts/allineamento-trial.md).
+**Classificazione dai MAT:** preparazione di un'origine comune per Sub5,
+Sub6, Sub8 e Sub9 prima dell'aritmetica MATLAB. Il confronto con gli XDF
+colloca il riferimento fEMG all'onset, coerente con le varianti EEG `_mo`.
+Per la fusione sugli altri soggetti serve ancora verificare il riferimento
+e la provenienza delle coppie. [Verifica](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
 Fonte: [report MATLAB, M03-M06](../../reports/report_codice_matlab.md);
 [allineamento](../concepts/allineamento-trial.md).
 
