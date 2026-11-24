@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-11-18
+updated: 2026-11-24
 status: active
 ---
 
@@ -157,7 +157,7 @@ conteggi e le sequenze discusse nell'[audit](sources/audit-dati.md).
 Tutti i vettori di classe risultano `double` in `whosmat`. SciPy restituisce
 `uint8` con le opzioni predefinite e `float64` con `mat_dtype=True`.
 
-Nel [MAT EEG di Sub4](../data/Recordings/Sub4/EEGextracted2.mat) è stato
+Nel [MAT EEG di Sub4](../data/Sub4/EEGextracted2.mat) è stato
 cercato il campione a 0 s di ogni epoca `_mo` nella variante allineata al
 cue, usando i canali MATLAB 1, 2, 6 e 23. La ricerca ha coperto tutta la
 finestra per il MRCP e ±1 s dal cue per l'EEG a 256 Hz. Dopo la
@@ -178,7 +178,7 @@ Il confronto di scala XDF/MAT su Sub5 ha indicato volt per i campioni EEG ANT.
 Le epoche salvate e la soglia EEG usano µV. Il fit ICA usa Picard in modalità
 extended Infomax. Il secondo blocco di Sub9 ha raggiunto la tolleranza in
 204 iterazioni dopo l'aumento del limite. [Preprocessing](../README.md#provenienza-delle-epoche-python),
-[classificazione](../classification/main.py), [scala EEG](concepts/protocollo-e-segnali.md),
+[classificazione](../code/main.py), [scala EEG](concepts/protocollo-e-segnali.md),
 [decisione D03](project/decisioni.md), [scelte e comandi](../README.md#riprodurre-la-baseline-del-problema).
 
 Eseguiti i due script su Sub1–Sub10 con cue. Conservate 2.400 epoche EEG e
@@ -216,8 +216,8 @@ segnala solo la difformità di hash preesistente di `combine_data2.m`.
 
 ## [2026-11-18] decision | Classificazione dai MAT e formule MATLAB
 
-Aggiunto il [caricatore MAT](../classification/mat_data.py) e portate le
-[feature MATLAB](../classification/features.py) con finestre inclusive,
+Aggiunto il [caricatore MAT](../code/mat_data.py) e portate le
+[feature MATLAB](../code/features.py) con finestre inclusive,
 ordine delle colonne MRCP, varianza fEMG con divisore N−1 e log-potenze da
 periodogramma di Hamming. Le docstring e la [tabella del README](../README.md#scelte-della-classificazione-e-delle-figure)
 indicano le istruzioni sorgente, le scelte di ingresso e la finestra fissa
@@ -265,7 +265,7 @@ preesistente dell'hash di `combine_data2.m`.
 Letto il percorso attivo di `combine_data2.m`. Per la classificazione fEMG
 usa `MATclass_env` dopo il ricalcolo degli outlier. `MATclass_envrm` alimenta
 skewness e kurtosis attraverso `EMGout`. La funzione di fusione riceve
-l'array fEMG dal chiamante. [Sorgente MATLAB](../data/Recordings/Processing/combine_data2.m).
+l'array fEMG dal chiamante. [Sorgente MATLAB](../matlab%20code/combine_data2.m).
 
 Esteso il confronto dei MAT con gli XDF a Sub1, Sub3, Sub4 e Sub7. Le
 900 epoche aggiuntive confermano il riferimento fEMG all'onset EEG `_mo`.
@@ -279,9 +279,9 @@ controllo della wiki segnala la difformità di hash preesistente per
 
 ## [2026-11-18] ingest | Assi delle epoche nella classificazione Python
 
-Il [caricatore](../classification/mat_data.py) conserva l'ordine MATLAB
+Il [caricatore](../code/mat_data.py) conserva l'ordine MATLAB
 canali × campioni × trial anche durante lo screening EEG e l'allineamento.
-Le [feature](../classification/features.py) producono una matrice con un
+Le [feature](../code/features.py) producono una matrice con un
 trial per riga. Nei grafici le medie per fonema occupano l'ultimo asse.
 Aggiornati [README](../README.md), [fonte Python](sources/progetto-python.md),
 [preprocessing](concepts/preprocessing-e-feature.md), indice e manifesto.
@@ -307,3 +307,314 @@ La prova separata di `load_subject(5)` termina su `pair` non definita.
 Aggiornati [allineamento](concepts/allineamento-trial.md) e [indice](index.md).
 Il controllo della wiki segnala hash difformi già presenti per
 `classification/mat_data.py` e `combine_data2.m`.
+
+## [2026-11-19] decision | Fusione su otto soggetti e taglio temporale di Sub3
+
+Il [caricatore](../code/mat_data.py) legge EEG cue e `_mo`, ricava
+gli offset campione per campione e interseca le righe EEG screenate con
+`MATclass_env`. Ritaglia entrambe le modalità alla copertura comune e
+converte gli estremi delle finestre in tempo dall'origine comune. Sub2 è
+escluso e Sub4 usa il blocco 2 per le coppie. Aggiornati [D06](project/decisioni.md)
+e [allineamento](concepts/allineamento-trial.md).
+
+Letto `Sub3/block1.xdf` con pyxdf, con timestamp sincronizzati. I 150 marker
+coincidono per ordine ed etichette con le prime epoche EEG dei MAT. La
+selezione a 900 s esclude 83 trial in tutte le modalità. Il trial 83
+ha una coda EEG oltre il limite e l'fEMG termina prima del limite. La regola
+del 50% fEMG o 70% EEG si applica all'eventuale taglio parziale e scarta il
+trial quando si raggiunge una delle due soglie.
+[Q03](project/questioni-aperte.md#q03---esclusione-temporale-di-sub3).
+
+`uv run main.py` e i 21 test passano. Il controllo sui dati reali recupera
+1.822 coppie al cue, di cui 181 per Sub3, e verifica il caricamento
+all'onset per Sub3 e Sub4. Aggiornati [README](../README.md),
+[fonte Python](sources/progetto-python.md), [indice](index.md) e manifesto.
+La classificazione completa al cue salta Sub2 e produce 64 righe di
+accuracy e sei PNG in una cartella temporanea. I conteggi di fusione
+coincidono per le durate di 0,5 e 1 s.
+Il controllo della wiki segnala la difformità preesistente di
+`combine_data2.m`.
+
+## [2026-11-19] query | Replica del preprocessing fEMG dagli XDF
+
+Con `uv` e SciPy, ricostruiti i due array fEMG di Sub1 e Sub3–Sub9 da 14 XDF.
+Il calcolo commentato di `onset` e l'epocatura attorno al relativo indice
+riproducono i centri delle 2.100 epoche. La soglia IQR applicata ai picchi
+prima della normalizzazione seleziona le stesse 1.807 epoche ridotte.
+Lo scarto assoluto massimo sui campioni normalizzati è 1,74 × 10⁻⁹.
+Il confronto usa i MAT distribuiti come riferimento. Il tentativo di avvio
+nativo di MATLAB ha restituito l'errore 5202.
+[Procedura](concepts/preprocessing-e-feature.md#replica-degli-inviluppi-femg-dagli-xdf),
+[codice di riferimento](../matlab%20code/gtec_pipeline_eeg.m).
+
+Aggiornati [indice](index.md), [allineamento](concepts/allineamento-trial.md)
+e [questioni Q02 e Q05](project/questioni-aperte.md). L'avvio Python passa.
+Il controllo della wiki segnala hash difformi per `combine_data2.m` e
+`classification/mat_data.py`.
+
+## [2026-11-19] decision | Esclusione conservativa di Sub3/block1
+
+Il [caricatore MAT](../code/mat_data.py) esclude l'intero trial
+quando l'EEG, il MRCP o l'fEMG iniziano prima di 900 s dal primo campione
+EEG sincronizzato. Usa cue −3 s per EEG e MRCP e onset −2 s per l'fEMG.
+La classificazione riceve epoche integre. Il [test di confine](../tests/test_mat_classification.py)
+esclude anche il trial con cue a 902,5 s e conserva quello il cui EEG
+inizia a 900 s. [D07](project/decisioni.md#d07---esclusione-dei-trial-interi-di-sub3)
+sostituisce la selezione parziale.
+
+L'avvio Python e il test di Sub3 passano. La suite passa 20 test su 21.
+Il test di Sub4 all'onset riproduce lo stesso errore osservato prima
+della modifica. Su Sub3, i trial 1–83 di block1 sono esclusi e restano
+217 epoche fEMG complete e 181 coppie al cue dopo lo screening EEG.
+La classificazione completa di Sub3 al cue produce otto righe di risultati
+e cinque PNG in una cartella temporanea.
+Aggiornati [README](../README.md), [indice](index.md),
+[fonte Python](sources/progetto-python.md) e manifesto. Il controllo
+della wiki segnala la difformità preesistente di `combine_data2.m`.
+
+## [2026-11-19] decision | Dieci canali dello scalpo per la ricerca degli offset
+
+`recover_onset_samples` estrae 10 dei 63 canali dello scalpo senza
+ripetizione, una volta per soggetto. `--seed` controlla l'estrazione e i
+fold, con valore predefinito 42. L'offset è confermato sui campioni
+sovrapposti di tutti i 64 canali. [Allineamento](concepts/allineamento-trial.md).
+
+Sui 2.100 trial dei MAT, gli offset con semi 42 e 17 coincidono con
+quelli ottenuti usando i quattro canali fissi. Passano l'avvio Python,
+la verifica dell'opzione `--seed` e il test mirato della selezione.
+La suite conferma l'errore preesistente del test onset su Sub4, che passa
+il parametro `alignment` rimosso dal caricatore. Aggiornati
+[README](../README.md), [indice](index.md), [fonte Python](sources/progetto-python.md)
+e manifesto. Il controllo della wiki segnala la difformità preesistente
+di `combine_data2.m`.
+
+## [2026-11-19] query | Verifica degli offset per tutti i trial disponibili
+
+Eseguito `load_subject` con il seme predefinito 42 su Sub1 e Sub3–Sub9.
+Confrontato il campione a zero di ciascuna epoca EEG `_mo` con tutte le
+259 posizioni di ricerca nell'EEG al cue, su tutti i 63 canali dello scalpo.
+In ognuno dei 2.100 trial il candidato accettato coincideva su tutti i
+63 canali e ogni altro candidato su zero, perciò qualsiasi estrazione di
+10 canali produce lo stesso offset sui dati verificati.
+
+Controllati gli offset dopo la selezione dei trial e il ritaglio delle
+1.822 coppie EEG–fEMG conservate. Per Sub2 confermate l'assenza della
+variabile `MATclasseeg_mo` e l'esclusione dal caricatore.
+Aggiornati [allineamento](concepts/allineamento-trial.md) e [indice](index.md).
+Il controllo della wiki segnala la difformità preesistente di `combine_data2.m`.
+
+## [2026-11-19] decision | Ritagli per coppia e scansione al cue
+
+`align_fusion_epochs` produce due liste di ritagli EEG e fEMG. Le lunghezze
+e gli inizi sul tempo del cue si calcolano separatamente per ogni coppia.
+`analyze_fusion` converte l'inizio comune in indici locali dei ritagli.
+Limita la scansione alle finestre presenti in tutte le coppie, così i trial
+e i fold restano gli stessi durante il confronto.
+[Caricatore](../code/mat_data.py), [classificazione](../code/main.py).
+
+Verificati ritagli sintetici di lunghezze diverse e il confronto esatto
+dei campioni per tutte le 1.822 coppie reali. La fusione di Sub4 completa
+le scansioni da 0,5 e 1 s con 145 coppie e picchi sul tempo del cue.
+L'avvio Python passa e la suite passa 20 test su 21. Il test Sub4 in
+modalità onset riproduce l'errore preesistente sulla firma di `load_subject`.
+Aggiornati [README](../README.md), [allineamento](concepts/allineamento-trial.md),
+[indice](index.md), [fonte Python](sources/progetto-python.md) e manifesto.
+Il controllo della wiki segnala l'hash preesistente di `combine_data2.m`.
+
+## [2026-11-23] ingest | Gestione dei thread nella classificazione
+
+La classificazione lascia i pool di thread alle impostazioni predefinite
+delle librerie numeriche. `uv` rimuove `threadpoolctl` dalle dipendenze
+dirette e lo conserva nel lockfile tramite scikit-learn. Il t-SNE usa
+`n_jobs=1` per la ricerca dei vicini. Aggiornati la
+[scheda Python](sources/progetto-python.md), l'[indice](index.md) e il
+[manifesto](sources/manifest.json).
+
+`uv sync --locked` riesce in un ambiente temporaneo pulito. Per la `.venv`
+locale è servito `--inexact` dopo un errore di accesso nella rimozione di un
+pacchetto extra. `uv pip check` segnala i metadati incompleti di `mne-icalabel`
+e `flatbuffers` nella `.venv` locale.
+
+Passano l'avvio con `uv run main.py`, il controllo di `--help` e l'esclusione
+di Sub2. La classificazione di Sub1 al cue genera due CSV con otto righe di
+dati ciascuno e cinque PNG in una cartella temporanea. La suite passa 20 test
+su 21 e riproduce il `TypeError` preesistente su `alignment` nel test di Sub4.
+Il controllo della wiki segnala la difformità preesistente di `combine_data2.m`.
+
+## [2026-11-23] decision | Replica della sLDA MATLAB
+
+Portato il ramo sLDA predefinito di `lda_train.m`, con QIS sul secondo
+momento di ciascun fonema, pooling pesato e prior uguali. I discriminanti
+usano le feature nella scala di estrazione. Aggiornati
+[README](../README.md), [validazione](concepts/validazione.md),
+[D08](project/decisioni.md#d08---slda-come-nei-sorgenti-matlab),
+[Q09](project/questioni-aperte.md#q09---centratura-della-matrice-usata-dalla-lda),
+[scheda Python](sources/progetto-python.md), indice e manifesto.
+
+Passano `uv run main.py` e i due test mirati su stima, coefficienti,
+punteggi e predizioni. A 0,5 s, su un fold di EEG-BP e fEMG di Sub1 e Sub4,
+punteggi e predizioni coincidono con le formule MATLAB valutate con
+autodecomposizione completa in Python. Sub5 al cue completa le due durate
+per tutti i metodi e produce due CSV e sei PNG in una cartella temporanea.
+L'avvio nativo di MATLAB si ferma con l'errore MathWorks 5202. La suite
+passa 22 test su 23 e conferma l'errore preesistente del test di Sub4
+su `load_subject(alignment=...)`. Il controllo della wiki segnala la
+difformità preesistente di `combine_data2.m`.
+
+## [2026-11-23] query | Confronto nativo della sLDA su Sub5
+
+Eseguiti `lda_train.m`, `QIS.m` e `lda_predict.m` in MATLAB R2026a
+(26.1.0.3203278) con la licenza locale. Il confronto usa le feature MAT
+di Sub5, le finestre selezionate dal porting corrente per 0,5 e 1 s e
+gli stessi cinque fold stratificati con seme 42. EEG-BP segue l'estremo
+fisso. L'alternativa Python usa `LinearDiscriminantAnalysis` con
+risolutore `lsqr`, QIS con `k=0`, prior uniformi e lo stesso pooling
+di MATLAB. [Sorgenti MATLAB](sources/codice-matlab.md),
+[QIS Python](https://github.com/Jebel-Quant/shrinkage/blob/main/src/shrinkage/nonlinear/qis.py),
+[Q09](project/questioni-aperte.md#q09---centratura-della-matrice-usata-dalla-lda).
+
+Accuracy media sui cinque fold, uguale nei due ambienti per ogni
+combinazione di modalità e durata.
+
+| Metodo | 0,5 s | 1 s |
+| --- | ---: | ---: |
+| EEG-MRCP | 39,74% | 36,31% |
+| EEG-BP | 39,72% | 54,82% |
+| fEMG | 45,33% | 47,33% |
+| Fusione | 55,44% | 61,64% |
+
+Coincidono 2.352 predizioni fuori campione. Il massimo scarto assoluto
+fra i punteggi è 3,12 × 10⁻⁷ per fEMG a 1 s. Il riscontro riguarda
+il classificatore su ingressi condivisi, con `tmax` selezionato una volta
+tramite la scansione Python. Aggiornati indice, validazione e Q09.
+
+## [2026-11-23] decision | Integrazione di MatlabQIS
+
+La classificazione usa `LinearDiscriminantAnalysis` con il risolutore
+`lsqr` e l'adattatore `MatlabQIS`. `uv` fissa la dipendenza Git
+`shrinkage` alla revisione `4211a408`. Il pacchetto lavora sulla
+covarianza completa nello spazio delle feature per ogni fonema.
+[D09](project/decisioni.md#d09---slda-scikit-learn-con-matlabqis),
+[implementazione](../code/slda.py), [lockfile](../uv.lock).
+
+La revisione `014591ed` rifiutava la prima finestra fEMG da 0,5 s di Sub5
+nel secondo fold. Per il fonema 2, MATLAB trova un autovalore minimo
+positivo di circa 1,53 × 10⁻¹⁶ e completa il fold con accuracy del 15%.
+La revisione fissata riproduce le classi di quel fold e tutte le 2.352
+predizioni del confronto precedente con MATLAB R2026a, con accuracy
+uguali in tutte le otto combinazioni. Un test di regressione copre
+il caso di un autovalore positivo piccolo.
+[Test sLDA](../tests/test_mat_classification.py),
+[confronto nativo](#2026-11-23-query--confronto-nativo-della-slda-su-sub5).
+
+`uv sync --locked` riesce in un ambiente isolato. L'installazione nella
+`.venv` locale usa `--inexact` perché Windows blocca la rimozione di
+metadati residui di `mne-icalabel`. Passano `uv run main.py` e i tre test
+sLDA. La suite passa 23 test su 24 e conferma il `TypeError` preesistente
+su `alignment` nel test di Sub4. Il controllo wiki segnala l'hash
+preesistente di `combine_data2.m`.
+
+La classificazione completa di Sub5 al cue genera due CSV e sei PNG.
+Tutti gli otto `tmax` e le accuracy coincidono con quelli del confronto
+nativo. La prova dura 1.064 s con un thread BLAS impostato nel solo
+processo di verifica.
+
+## [2026-11-23] decision | Riorganizzazione della repo
+
+Il codice Python della classificazione è in `code/`. Le cartelle
+`Sub0`–`Sub10` sono in `data/` e la distribuzione MATLAB è in `matlab code/`
+con le sottocartelle originali. Rimossa la cartella locale `results/` con
+57 file generati. `uv run code/main.py` la crea al salvataggio.
+[Apertura e comandi](../README.md), [stato](project/stato-e-roadmap.md).
+
+Aggiornati i percorsi nei report, negli inventari e nel manifesto. I conteggi,
+le misure e gli hash degli inventari provengono dagli snapshot esistenti.
+Verificati i 99 percorsi, i byte dei 58 originali tracciati e l'esclusione
+da Git dei 39 XDF e MAT dei soggetti. L'avvio Python, l'aiuto della
+classificazione e il caricamento dei MAT di Sub1 e di `locs.ced` riescono.
+La suite passa 23 test su 24 e riproduce il `TypeError` preesistente di
+Sub4 su `alignment`. Il controllo della wiki segnala la difformità
+preesistente di `combine_data2.m`. [Audit](sources/audit-dati.md),
+[scheda MATLAB](sources/codice-matlab.md).
+
+## [2026-11-24] ingest | Salvataggio delle epoche fEMG in MATLAB
+
+`EMG_preproc.m` legge gli XDF da `data/SubN/` e usa i blocchi con campioni
+fEMG. Filtra e normalizza ogni blocco, poi concatena le epoche e salva un MAT
+v7 per soggetto in `results/emg_preproc/`. Ogni trial conserva etichetta e
+numero di blocco. [Script](../code/EMG_preproc.m),
+[formato](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
+e [avvio](../README.md#estrarre-le-epoche-femg-in-matlab).
+
+La prova su XDF reali in MATLAB R2026a legge 150 epoche per Sub1 dal blocco 1,
+150 per Sub4 dal blocco 2 e 300 per Sub5 dai due blocchi. Verificati ordine di
+blocchi ed etichette, dimensioni e lettura del MAT v7 con SciPy. La prova ha
+usato sostituzioni temporanee delle funzioni dei toolbox per controllare
+lettura, concatenazione e salvataggio. La verifica numerica dei filtri
+richiede Signal Processing Toolbox e il lettore XDF usa Statistics and
+Machine Learning Toolbox. Passa l'avvio Python. Il controllo della wiki
+segnala la difformità preesistente di `combine_data2.m`.
+
+## [2026-11-24] decision | Classificazione delle epoche fEMG con IQR
+
+`EMG_preproc.m` stima mediana + 9 × IQR dei picchi per blocco, fonema
+e canale prima della normalizzazione. Salva l'inviluppo ripulito
+`MATclass_envrm`, le sue etichette `mark` e la maschera sugli indici
+originali di blocco e trial. `--emg-iqr` usa questi MAT per fEMG e
+fusione al cue e scrive le tabelle sotto `results/classification/mat-iqr/`.
+La fusione interseca le righe sopravvissute allo screening EEG e all'IQR
+fEMG. Il taglio temporale di Sub3 si applica alle righe originali.
+[Estrazione](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab),
+[abbinamento](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr)
+e [comando](../README.md#classificazione-con-femg-ripulito-via-iqr).
+
+Verificati in MATLAB la soglia, il rifiuto per canale e la normalizzazione
+della selezione con ingressi sintetici. La prova su XDF di Sub4 e Sub5
+ha usato sostituti temporanei per i filtri e le funzioni dei toolbox
+assenti. Python carica i MAT di prova, verifica gli abbinamenti e riporta
+il riferimento al cue anche per fEMG. I 2 test IQR passano e la suite
+passa 25 test su 26. Il test onset di Sub4 riproduce l'errore preesistente
+su `alignment`. Il controllo della wiki segnala la difformità preesistente
+di `combine_data2.m`.
+
+## [2026-11-24] decision | IQR dopo il preprocessing fEMG
+
+La correzione sostituisce il filtro per blocco durante l'estrazione.
+`EMG_preproc.m` salva `MATclass_env`, `markers`, `trial_blocks` e `Fs`
+nel formato precedente. Con `--emg-iqr`, Python legge gli inviluppi
+normalizzati, applica il taglio di Sub3 e calcola la soglia sui picchi
+di tutti i blocchi disponibili del soggetto per fonema e canale. Le
+quartili usano il metodo midpoint di MATLAB. La fusione al cue
+interseca le righe fEMG selezionate con le righe EEG dopo lo screening.
+[Riferimento MATLAB](../matlab%20code/combine_data2.m),
+[caricatore](../code/mat_data.py) e [comando](../README.md#classificazione-con-femg-ripulito-via-iqr).
+
+Passano l'avvio Python e i tre test IQR. I test coprono le quartili,
+la disuguaglianza stretta, i blocchi riuniti dopo il taglio di Sub3 e
+l'abbinamento del secondo blocco di Sub4. La suite passa 26 test su 27
+e riproduce l'errore preesistente del test onset di Sub4. Il controllo
+wiki segnala la difformità preesistente di `combine_data2.m`.
+
+## [2026-11-24] decision | Nome del percorso dei MAT fEMG preprocessati
+
+`emg_preproc_dir` indica la cartella dei MAT prodotti da `EMG_preproc.m`.
+L'opzione `--emg-iqr` seleziona questi MAT e fa applicare l'IQR al
+caricamento. Passano l'avvio, l'aiuto della CLI e 26 test su 27.
+Il test onset di Sub4 riproduce l'errore preesistente. Il controllo
+wiki segnala la difformità preesistente di `combine_data2.m`.
+[Caricatore](../code/mat_data.py), [scheda Python](sources/progetto-python.md).
+
+## [2026-11-24] decision | Percorso Python al cue
+
+Adottata [D10](project/decisioni.md#d10---classificazione-al-cue). La
+classificazione usa EEG e MRCP dei MAT distribuiti e le epoche fEMG al
+cue generate da `EMG_preproc.m`. Applica l'IQR dopo il caricamento.
+Rimosso il percorso basato sulle epoche all'onset e sul recupero degli
+offset. La fusione ritaglia i trial accoppiati a un intervallo comune.
+[Comando](../README.md#riprodurre-la-baseline-del-problema),
+[caricatore](../code/mat_data.py) e [abbinamento](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr).
+
+Passano tutti i 24 test, l'avvio Python e la CLI. Una prova con MAT
+sintetici su Sub1 e una finestra per scansione ha generato due CSV con
+tempi al cue e cinque PNG. Il controllo wiki segnala la difformità
+preesistente di `combine_data2.m`.

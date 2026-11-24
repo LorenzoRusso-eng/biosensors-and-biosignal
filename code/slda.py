@@ -1,15 +1,16 @@
-"""sLDA multiclass e ricerca di tmax con le partizioni del §7.6."""
+"""sLDA dei sorgenti MATLAB e ricerca di tmax con le partizioni del §7.6."""
 
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.linalg import solve
+from shrinkage.nonlinear import nonlinear_shrinkage
+from sklearn.base import BaseEstimator
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.model_selection import StratifiedKFold
 
 
 PHONEMES = ("/sh/", "/ee/", "/oo/", "/p/", "/ar/")
 CLASSES = np.arange(1, len(PHONEMES) + 1)
-SHRINKAGE = 0.1
 
 
 @dataclass
@@ -26,37 +27,35 @@ def make_folds(labels: np.ndarray, seed: int):
     return list(StratifiedKFold(n_splits=5, shuffle=True, random_state=seed).split(labels, labels))
 
 
+class MatlabQIS(BaseEstimator):
+    """Stima QIS(Y, 0) per fonema con il peso di pooling di lda_train.m."""
+
+    def __init__(self, n_trials: int, n_classes: int) -> None:
+        self.n_trials = n_trials
+        self.n_classes = n_classes
+
+    def fit(self, values: np.ndarray, y=None) -> "MatlabQIS":
+        n_class_trials = len(values)
+        # La LDA applica poi il prior uniforme 1 / n_classes.
+        pooling_factor = self.n_classes * (n_class_trials - 1) / (self.n_trials - self.n_classes)
+        self.covariance_ = pooling_factor * nonlinear_shrinkage(values, k=0)
+        return self
+
+
+def _fit(train: np.ndarray, labels: np.ndarray) -> LinearDiscriminantAnalysis:
+    """Addestra la sLDA con QIS per fonema e prior uguali."""
+    n_classes = np.unique(labels).size
+    model = LinearDiscriminantAnalysis(
+        solver="lsqr",
+        priors=np.full(n_classes, 1 / n_classes),
+        covariance_estimator=MatlabQIS(len(train), n_classes),
+    )
+    return model.fit(train, labels)
+
+
 def predict(train: np.ndarray, labels: np.ndarray, test: np.ndarray) -> np.ndarray:
-    """Valuta il fold con sLDA Python, shrinkage fisso e prior empiriche.
-
-    `lda_train.m` usa QIS. Qui la stima del modello resta quella Python,
-    con standardizzazione appresa sui soli trial di training.
-    """
-    center = train.mean(axis=0)
-    scale = train.std(axis=0)
-    scale[scale == 0] = 1
-    train = (train - center) / scale
-    test = (test - center) / scale
-
-    means = np.stack([train[labels == phoneme].mean(axis=0) for phoneme in CLASSES])
-    residuals = train - means[labels - 1]
-    diagonal = SHRINKAGE * np.mean(residuals**2)
-    residuals *= np.sqrt((1 - SHRINKAGE) / len(train))
-
-    if train.shape[1] > len(train):
-        # Identità di Woodbury: stesso sistema regolarizzato nello spazio dei trial.
-        covariance = residuals @ residuals.T
-        covariance.flat[:: len(train) + 1] += diagonal
-        projected = solve(covariance, residuals @ means.T, assume_a="pos", check_finite=False)
-        weights = (means.T - residuals.T @ projected) / diagonal
-    else:
-        covariance = residuals.T @ residuals
-        covariance.flat[:: train.shape[1] + 1] += diagonal
-        weights = solve(covariance, means.T, assume_a="pos", check_finite=False)
-
-    log_priors = np.log(np.bincount(labels)[1:] / len(train))
-    scores = test @ weights - 0.5 * (means * weights.T).sum(axis=1) + log_priors
-    return CLASSES[scores.argmax(axis=1)]
+    """Classifica le feature del fold sulla loro scala con prior di classe uguali."""
+    return _fit(train, labels).predict(test)
 
 
 def scan_windows(windows, labels, folds, origin_s, fs, win, end_samples) -> Peak:

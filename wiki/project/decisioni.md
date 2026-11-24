@@ -1,6 +1,6 @@
 ---
 type: project
-updated: 2026-11-18
+updated: 2026-11-24
 status: active
 ---
 
@@ -12,8 +12,8 @@ status: active
 dall'utente.
 
 La conoscenza compilata risiede in `wiki/`, in italiano e con link Markdown
-relativi. Gli originali rimangono in `docs/` e `data/Recordings/`; i report
-derivati mantengono la loro funzione. Indice e registro seguono il
+relativi. Gli originali si trovano in `docs/`, `data/` e `matlab code/`.
+Indice e registro seguono il
 [modello LLM Wiki](../sources/modello-llm-wiki.md), adattato nello
 [schema](../AGENTS.md).
 
@@ -52,23 +52,89 @@ Python. [README](../../README.md#riprodurre-la-baseline-del-problema).
 **Data:** 2026-11-18. **Stato:** adottata su richiesta dell'utente.
 
 Le nuove analisi possono partire dalle epoche nei MAT distribuiti per
-Sub1–Sub9. Lo script Python di estrazione dagli XDF è stato rimosso. Le epoche
-`.npz` già generate documentano l'esecuzione storica.
+Sub1–Sub9. Lo script Python di estrazione dagli XDF è stato rimosso. Il
+[registro](../log.md) documenta l'esecuzione storica con le epoche `.npz`.
 [Provenienza delle epoche](../../README.md#provenienza-delle-epoche-python).
 
 ## D05 - Classificazione dai MAT e porting delle feature MATLAB
 
-**Data:** 2026-11-18. **Stato:** adottata su richiesta dell'utente.
+**Data:** 2026-11-18. **Stato:** adottata su richiesta dell'utente e aggiornata
+da [D06](#d06---fusione-al-cue-e-taglio-di-sub3).
 
-La classificazione corrente legge le epoche MATLAB e traduce le operazioni
-attive dei quattro classificatori. L'sLDA Python continua a usare i suoi
-cinque fold stratificati e shrinkage fisso. Le formule fEMG usano
+La prima classificazione dai MAT legge le epoche MATLAB e traduce le operazioni
+attive dei quattro classificatori. La prima versione conserva la sLDA Python
+con shrinkage fisso, sostituita da [D08](#d08---slda-come-nei-sorgenti-matlab).
+Le formule fEMG usano
 `MATclass_envrm` con `mark` e le finestre EEG-BP seguono il tempo fissato in
 `classifydata_bp2.m`. Le funzioni e i test documentano l'equivalenza a parità
-di ingressi. I risultati correnti sono in `results/classification/mat/`.
+di ingressi. Quella versione salvava i risultati in `results/classification/mat/`.
 [Formule e scelte](../concepts/preprocessing-e-feature.md),
 [caricamento e fusione](../concepts/allineamento-trial.md),
 [comandi](../../README.md#riprodurre-la-baseline-del-problema).
+
+## D06 - Fusione al cue e taglio di Sub3
+
+**Data:** 2026-11-19. **Stato:** superata da [D10](#d10---classificazione-al-cue).
+
+La fusione interseca le righe originali EEG conservate e fEMG disponibili
+in `MATclass_env`. Gli offset da EEG cue e `_mo` consentono un ritaglio
+comune al cue per Sub1 e Sub3–Sub9. Sub2 è escluso per la disponibilità
+delle registrazioni. Per Sub3 il caricatore applica la nota di acquisizione
+usando i cue XDF, con soglie di taglio parziale del 50% fEMG e del 70% EEG.
+La regola di taglio per Sub3 è stata aggiornata da [D07](#d07---esclusione-dei-trial-interi-di-sub3).
+[Allineamento](../concepts/allineamento-trial.md).
+
+## D07 - Esclusione dei trial interi di Sub3
+
+**Data:** 2026-11-19. **Stato:** adottata su richiesta dell'utente.
+
+Un trial di Sub3/block1 è escluso per intero se almeno un'epoca inizia
+prima di 900 s. Nel percorso al cue EEG e MRCP iniziano a −3 s,
+prima del fEMG che inizia a −2 s. La selezione si applica prima
+dello screening EEG e dell'IQR.
+[Dettagli del filtro](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
+
+## D08 - sLDA come nei sorgenti MATLAB
+
+Decisione adottata il 2026-11-23 su richiesta dell'utente per riprodurre
+il classificatore dei sorgenti distribuiti. La stima usa `QIS(Y, 0)` per
+fonema, pooling con peso `(n_c - 1) / (n - k)` e prior uguali.
+La prima implementazione Python riceve le feature nella scala di estrazione.
+Per matrici larghe calcola gli autovalori non nulli dal Gram dei trial e
+risolve i discriminanti nel sottospazio generato dai trial. La decisione
+successiva adotta l'adattatore di scikit-learn per le stesse formule.
+[D09](#d09---slda-scikit-learn-con-matlabqis),
+[validazione](../concepts/validazione.md),
+[Q09](questioni-aperte.md#q09---centratura-della-matrice-usata-dalla-lda).
+
+## D09 - sLDA scikit-learn con MatlabQIS
+
+Decisione adottata il 2026-11-23 su richiesta dell'utente, dopo il confronto
+con MATLAB R2026a su Sub5. La pipeline usa `LinearDiscriminantAnalysis` con
+risolutore `lsqr` e `MatlabQIS` come stimatore della covarianza. Il pacchetto
+`shrinkage` calcola `QIS(Y, 0)` a partire dalla matrice delle feature.
+L'adattatore riscalda la stima di ogni fonema per riprodurre il pooling
+MATLAB con prior uniformi. `uv.lock` fissa la revisione `4211a408`.
+Questa revisione usa la formula QIS anche per gli autovalori positivi
+inferiori alla soglia di rango presente in `014591ed`. Nella prima
+finestra fEMG da 0,5 s di Sub5, MATLAB ha accettato una matrice con
+autovalore minimo di circa 1,53 × 10⁻¹⁶ e la revisione fissata ha
+riprodotto le predizioni di quel fold.
+[Implementazione](../../code/slda.py),
+[risultati del confronto nativo](../log.md#2026-11-23-query--confronto-nativo-della-slda-su-sub5),
+[revisione QIS](https://github.com/Jebel-Quant/shrinkage/commit/4211a40856935f0d8188d51bf9b454d0ab7ed51b).
+
+## D10 - Classificazione al cue
+
+**Data:** 2026-11-24. **Stato:** adottata su richiesta dell'utente.
+
+Python classifica le epoche EEG e MRCP dei MAT distribuiti e gli inviluppi
+fEMG al cue prodotti da `EMG_preproc.m`. Applica l'IQR al fEMG dopo la
+lettura e usa il cue come origine dei tempi per tutte le modalità.
+La fusione usa i trial accoppiati dopo lo screening EEG e l'IQR fEMG,
+ritagliati al loro intervallo comune.
+[Comando di avvio](../../README.md#riprodurre-la-baseline-del-problema),
+[abbinamento](../concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr).
 
 ## P01 - Percorso d'esame
 

@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-11-18
+updated: 2026-11-24
 status: active
 ---
 
@@ -21,9 +21,9 @@ e normalizzazione. Ha trattato l'EEG in volt alla lettura e in µV allo screenin
 
 La classificazione storica sugli `.npz` usava la tabella 7.1 per le bande,
 passa-banda sull'epoca, slope per secondo e varianza con divisore N.
-La classificazione corrente legge i MAT e adotta le formule dei sorgenti
-MATLAB. [Formule e scelte](../../README.md#scelte-della-classificazione-e-delle-figure),
-[codice](../../classification/features.py).
+La classificazione corrente usa epoche al cue e adotta le formule dei
+sorgenti MATLAB. [Formule e scelte](../../README.md#scelte-della-classificazione-e-delle-figure),
+[codice](../../code/features.py).
 
 ## Pipeline di riferimento
 
@@ -66,6 +66,88 @@ La riproduzione dello screening EEG dell'audit usa CAR sui canali diversi da
 GND e la soglia ±100 nelle unità memorizzate, interpretate dal codice come µV.
 È un controllo descrittivo: nessun trial è stato rimosso dai sorgenti.
 
+### Replica degli inviluppi fEMG dagli XDF
+
+La verifica del 19 novembre 2026 ricostruisce gli inviluppi con Python 3.12,
+pyxdf 1.18.0 e SciPy 1.18.1. Gli ingressi sono lo stream `UB-2009.07.07`
+e i cue `Stringstream` di ogni XDF. I MAT servono come riferimento del
+confronto. [Importatore MATLAB](../../matlab%20code/load_xdf-1.11/load_xdf.m),
+[audit dei blocchi](../../reports/data_report.md#disponibilità-per-soggetto).
+
+1. Sincronizzare gli orologi LSL, regolarizzare i timestamp e associare ogni
+   cue al campione fEMG più vicino. Filtrare l'intero blocco a 2.400 Hz con
+   `butter(4,[20 400],...)` e `filtfilt`; per Sub1 a 512 Hz usare il
+   passa-alto a 20 Hz. Applicare i notch Butterworth di ordine 2 con bordi
+   ±1 Hz alle armoniche di 50 Hz, fino a 1.150 Hz o a 200 Hz per Sub1.
+   [Filtraggio e marker](../../matlab%20code/gtec_pipeline_eeg.m),
+   [notch](../../matlab%20code/remove50.m).
+2. Sottrarre la media continua di ciascun canale e calcolare l'RMS con
+   `floor(0.1*Fs)` campioni. La convoluzione dei quadrati con pesi uniformi
+   si ritaglia a partire dall'indice da zero `floor(wl/2)` della convoluzione
+   completa, con `wl` pari alla lunghezza della finestra. A 2.400 Hz ogni
+   finestra include 119 campioni prima del centro e 120 dopo; a 512 Hz ne
+   include 25 per lato. [RMS](https://www.mathworks.com/help/signal/ref/envelope.html),
+   [centratura della convoluzione](https://www.mathworks.com/help/matlab/ref/conv.html).
+3. Nella finestra cue ±0,5 s normalizzare ciascun inviluppo per il suo
+   massimo, fare la media degli otto canali e applicare `smooth` con
+   span `Fs*0.0125`, ridotto alla lunghezza dispari inferiore. Riprendere
+   letteralmente `0.2*peak_i` nel calcolo commentato di `onset`, usando
+   gli indici da uno, ed estrarre ±2 s inclusivi dal centro
+   `inds(j)+onset-Fs/2`. Le righe attive 140-141 centrano le epoche al cue.
+   [Estrazione, righe 130-141](../../matlab%20code/gtec_pipeline_eeg.m),
+   [estremi di `smooth`](https://www.mathworks.com/help/curvefit/smooth.html).
+4. Con i picchi delle epoche ancora in µV, calcolare la soglia mediana +
+   9 × IQR per fonema e canale nel singolo blocco. Rimuovere un trial se
+   almeno un canale supera la soglia. Per ciascuna delle due versioni,
+   dividere per il massimo di ciascun canale sui trial della versione e
+   sottrarre a ogni epoca e canale il suo minimo temporale.
+   [Selezione e normalizzazione, righe 155-217](../../matlab%20code/gtec_pipeline_eeg.m).
+
+Il confronto copre i 14 blocchi con XDF fEMG e MAT di riferimento, per
+Sub1 e Sub3–Sub9. Coincidono l'ordine dei trial, i centri e la maschera
+degli outlier in tutti i blocchi. Le etichette raw concordano con la
+coda corrispondente di `markers` e con `mark` dopo la selezione. Nei due
+blocchi di Sub3 il confronto include tutti i trial salvati nel MAT.
+[Allineamento ed etichette](allineamento-trial.md#coppie-nella-classificazione-dai-mat).
+
+| Array | Epoche confrontate | Scarto assoluto massimo sugli inviluppi adimensionali |
+| --- | ---: | ---: |
+| `MATclass_env` | 2.100 | 1,09 × 10⁻⁹ |
+| `MATclass_envrm` | 1.807 | 1,74 × 10⁻⁹ |
+
+Il confronto dimostra una replica numerica dei MAT per quei blocchi.
+L'avvio di MATLAB in questo ambiente restituisce l'errore 5202. Per Sub2
+manca l'XDF del blocco 1, origine del MAT EMG, mentre lo stream EMG del
+blocco 2 è vuoto. Per Sub10 entrambi gli XDF sono disponibili e i MAT di
+riferimento sono assenti. [Disponibilità dei dati](../../reports/data_report.md#disponibilità-per-soggetto).
+
+## Estrazione fEMG in MATLAB
+
+Lo [script del progetto](../../code/EMG_preproc.m) legge `block1.xdf` e
+`block2.xdf` da `data/SubN/` per Sub1 e Sub3–Sub9 e usa i blocchi con fEMG
+disponibile. La frequenza di campionamento è 512 Hz per Sub1 e 2.400 Hz per gli
+altri. Lo script associa ogni cue al campione fEMG più vicino, estrae ±2 s
+inclusivi e normalizza segnale filtrato e inviluppo RMS per canale e blocco.
+Conserva tutti i cue dei blocchi elaborati.
+
+`preproc` concatena le epoche lungo l'asse dei trial e salva un MAT per
+soggetto in `results/emg_preproc/SubN/`. `markers` e `trial_blocks`
+seguono l'ordine delle epoche. `Fs` è espressa in Hz. Segnale e inviluppo
+salvati sono adimensionali. [Comando di avvio](../../README.md#estrarre-le-epoche-femg-in-matlab).
+
+### Pulizia IQR dopo il preprocessing
+
+Python applica il passaggio di `combine_data2.m` ai picchi
+di `MATclass_env` già normalizzati, dopo il taglio temporale di Sub3.
+La soglia mediana + 9 × IQR usa insieme i blocchi disponibili del soggetto
+e si calcola per fonema e canale. Il rifiuto è unilaterale. Basta che il
+picco di un canale superi la soglia per scartare il trial fEMG.
+[Regola MATLAB](../../matlab%20code/combine_data2.m),
+[`_keep_emg_by_iqr`](../../code/mat_data.py).
+
+La soglia usa le etichette prima dei fold. Le accuracy descrivono le epoche
+selezionate con le classi note. [Abbinamento dopo il filtro](allineamento-trial.md#epoche-femg-con-pulizia-iqr).
+
 ## Feature baseline
 
 - **fEMG:** media, massimo, slope e varianza dell'envelope per canale e finestra.
@@ -85,13 +167,14 @@ La varianza fEMG usa il divisore `N−1`, dove `N` include entrambi gli estremi
 di `n-win:n`. Le finestre si ritagliano sul secondo asse delle epoche
 `canali × campioni × trial`. Nella matrice di feature MRCP, ogni trial ha i
 canali di ciascun campione nell'ordine di `permute(X,[3 1 2]); X(:,:)`.
-[Q06](../project/questioni-aperte.md), [feature](../../classification/features.py),
+[Q06](../project/questioni-aperte.md), [feature](../../code/features.py),
 [MathWorks, `bandpower`](https://www.mathworks.com/help/signal/ref/bandpower.html).
 
-Il caricatore usa `MATclass_envrm` e le etichette `mark` per l'fEMG singolo e
-la fusione. `combine_data2.m` usa `MATclass_env`, selezione e riscalatura
-prima di invocare il classificatore. L'equivalenza delle feature è quindi
-definita a parità di epoche, ampiezze, campioni e ordine in ingresso.
+Il caricatore usa `MATclass_env` e i marker corrispondenti dei MAT generati
+da `EMG_preproc.m` per l'fEMG singolo e la fusione. Il codice distribuito
+`combine_data2.m` effettua anche selezione
+e riscalatura prima di invocare il classificatore. L'equivalenza delle
+formule vale a parità di epoche, ampiezze, campioni e ordine in ingresso.
 [Mappa delle funzioni](../../README.md#scelte-della-classificazione-e-delle-figure).
 
 ## Vincoli dei dati già elaborati
@@ -127,5 +210,6 @@ rappresentazioni con Fs o inizio epoca diversi.
 
 - [Consegna](../sources/consegna-esame.md): §§6-7, tabella 7.1 e §7.3.
 - [Codice](../sources/codice-matlab.md): estrazione, filtri, `FeatureSlope`, bandpower e normalizzazione.
+- [Script fEMG](../../code/EMG_preproc.m), funzioni `preproc` e `preproc_block`.
 - [Audit](../sources/audit-dati.md): Struttura delle epoche MATLAB; Qualità numerica e temporale; Codice fornito e riproducibilità.
 - [README](../../README.md): scelte di filtri, ICA, unità, feature e normalizzazione della baseline Python.

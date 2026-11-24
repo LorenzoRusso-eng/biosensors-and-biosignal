@@ -1,6 +1,6 @@
 ---
 type: source
-updated: 2026-11-17
+updated: 2026-11-23
 status: active
 ---
 
@@ -20,7 +20,8 @@ contiene evidenze scientifiche su EEG, EMG o sul dataset.
 
 ## Adattamento locale
 
-Il progetto conserva già originali in `docs/` e `data/Recordings/`: la wiki li
+Il progetto conserva gli originali in `docs/`, `data/` e `matlab code/`.
+La wiki li
 collega dove si trovano, senza creare una copia `raw/`. I report sono artefatti
 derivati e il manifesto registra lo snapshot letto. Non servono servizi di
 ricerca, embedding o dipendenze aggiuntive per questa dimensione della wiki.

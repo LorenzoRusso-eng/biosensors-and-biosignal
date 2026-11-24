@@ -1,13 +1,14 @@
 ---
 type: source
-updated: 2026-11-17
+updated: 2026-11-24
 status: active
 ---
 
 # Fonte: codice MATLAB di riferimento
 
 **Lettura statica:** 17 novembre 2026, estesa a tutti i **41 file `.m`**
-distribuiti in Processing e sottocartelle: **9.338 righe, 363.035 byte**.
+ora distribuiti in `matlab code/` e nelle sue sottocartelle, per un totale
+censito di **9.338 righe e 363.035 byte**.
 Il [report in due parti](../../reports/report_codice_matlab.md) contiene una
 panoramica e 41 schede dettagliate; l'[inventario](../../reports/matlab_code_inventory.json)
 registra lo snapshot dei sorgenti. Nessuno script del progetto MATLAB,
@@ -104,6 +105,13 @@ parametri manuali. Le questioni Q09-Q11 e i concetti di
 Le formule e l'effettivo impatto scientifico richiedono verifica numerica:
 il controllo della wiki verifica tracciabilità e integrità, non MATLAB.
 
+## Estrazione fEMG del progetto
+
+Dagli XDF dei blocchi disponibili, `preproc` e `preproc_block` estraggono
+epoche fEMG al cue e salvano segnale, inviluppo, etichette e provenienza dei
+trial in un MAT per soggetto.
+[Script fEMG](../../code/EMG_preproc.m), [formato delle epoche](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab).
+
 ## Fonti
 
 - [Report MATLAB](../../reports/report_codice_matlab.md): Parte 1 e schede M01-M41, lettura del 17 novembre 2026.
@@ -112,46 +120,46 @@ il controllo della wiki verifica tracciabilità e integrità, non MATLAB.
 
 Tutti i sorgenti letti, con locatori nelle corrispondenti schede del report:
 
-- [M01 — gtec_pipeline_eeg.m](../../data/Recordings/Processing/gtec_pipeline_eeg.m): righe 1-622; comportamento attivo, helper e alternative commentate.
-- [M02 — combine_data2.m](../../data/Recordings/Processing/combine_data2.m): righe 1-830; comportamento attivo, helper e alternative commentate.
-- [M03 — classifydata.m](../../data/Recordings/Processing/classifydata.m): righe 1-206; comportamento attivo, helper e alternative commentate.
-- [M04 — classifydata_emg.m](../../data/Recordings/Processing/classifydata_emg.m): righe 1-154; comportamento attivo, helper e alternative commentate.
-- [M05 — classifydata_bp2.m](../../data/Recordings/Processing/classifydata_bp2.m): righe 1-149; comportamento attivo, helper e alternative commentate.
-- [M06 — classifydata_emg_eeg.m](../../data/Recordings/Processing/classifydata_emg_eeg.m): righe 1-145; comportamento attivo, helper e alternative commentate.
-- [M07 — lda_train.m](../../data/Recordings/Processing/lda_train.m): righe 1-112; comportamento attivo, helper e alternative commentate.
-- [M08 — QIS.m](../../data/Recordings/Processing/QIS.m): righe 1-78; comportamento attivo, helper e alternative commentate.
-- [M09 — lda_predict.m](../../data/Recordings/Processing/lda_predict.m): righe 1-36; comportamento attivo, helper e alternative commentate.
-- [M10 — statsOfMeasure.m](../../data/Recordings/Processing/statsOfMeasure.m): righe 1-20; comportamento attivo, helper e alternative commentate.
-- [M11 — cohensKappa.m](../../data/Recordings/Processing/cohensKappa.m): righe 1-10; comportamento attivo, helper e alternative commentate.
-- [M12 — remove50.m](../../data/Recordings/Processing/remove50.m): righe 1-8; comportamento attivo, helper e alternative commentate.
-- [M13 — load_xdf.m](../../data/Recordings/Processing/load_xdf-1.11/load_xdf.m): righe 1-799; comportamento attivo, helper e alternative commentate.
-- [M14 — ERDS.m](../../data/Recordings/Processing/ERDS.m): righe 1-61; comportamento attivo, helper e alternative commentate.
-- [M15 — calcErdsMap.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMap.m): righe 1-305; comportamento attivo, helper e alternative commentate.
-- [M16 — calcErdsMapBP.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBP.m): righe 1-287; comportamento attivo, helper e alternative commentate.
-- [M17 — calcErdsMapBPcustom.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m): righe 1-291; comportamento attivo, helper e alternative commentate.
-- [M18 — calcErdsMapFFT.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapFFT.m): righe 1-270; comportamento attivo, helper e alternative commentate.
-- [M19 — getErds.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/getErds.m): righe 1-137; comportamento attivo, helper e alternative commentate.
-- [M20 — bootts.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/bootts.m): righe 1-101; comportamento attivo, helper e alternative commentate.
-- [M21 — calcAveVar.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcAveVar.m): righe 1-187; comportamento attivo, helper e alternative commentate.
-- [M22 — calcCombiMap.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcCombiMap.m): righe 1-183; comportamento attivo, helper e alternative commentate.
-- [M23 — plotErdsMap.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap.m): righe 1-343; comportamento attivo, helper e alternative commentate.
-- [M24 — plotErdsMap2.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap2.m): righe 1-262; comportamento attivo, helper e alternative commentate.
-- [M25 — plotErdsDiff.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsDiff.m): righe 1-423; comportamento attivo, helper e alternative commentate.
-- [M26 — plotAveVar.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotAveVar.m): righe 1-219; comportamento attivo, helper e alternative commentate.
-- [M27 — plotCombiMap.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotCombiMap.m): righe 1-299; comportamento attivo, helper e alternative commentate.
-- [M28 — band_selection.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/band_selection.m): righe 1-194; comportamento attivo, helper e alternative commentate.
-- [M29 — band_merge.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/band_merge.m): righe 1-111; comportamento attivo, helper e alternative commentate.
-- [M30 — showErdsBands.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/showErdsBands.m): righe 1-14; comportamento attivo, helper e alternative commentate.
-- [M31 — getMontage.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/getMontage.m): righe 1-236; comportamento attivo, helper e alternative commentate.
-- [M32 — trigg.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/trigg.m): righe 1-70; comportamento attivo, helper e alternative commentate.
-- [M33 — sort_events.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/sort_events.m): righe 1-39; comportamento attivo, helper e alternative commentate.
-- [M34 — select_artifacts.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/select_artifacts.m): righe 1-58; comportamento attivo, helper e alternative commentate.
-- [M35 — prepareData.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/prepareData.m): righe 1-48; comportamento attivo, helper e alternative commentate.
-- [M36 — scriptERDS.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS.m): righe 1-129; comportamento attivo, helper e alternative commentate.
-- [M37 — scriptERDS_new.m](../../data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS_new.m): righe 1-146; comportamento attivo, helper e alternative commentate.
-- [M38 — pop_viewprops.m](../../data/Recordings/Processing/pop_viewprops.m): righe 1-627; comportamento attivo, helper e alternative commentate.
-- [M39 — pop_prop_extended.m](../../data/Recordings/Processing/pop_prop_extended.m): righe 1-754; comportamento attivo, helper e alternative commentate.
-- [M40 — scrollplot.m](../../data/Recordings/Processing/scrollplot.m): righe 1-316; comportamento attivo, helper e alternative commentate.
-- [M41 — subtightplot.m](../../data/Recordings/Processing/subtightplot.m): righe 1-59; comportamento attivo, helper e alternative commentate.
+- [M01 — gtec_pipeline_eeg.m](../../matlab%20code/gtec_pipeline_eeg.m): righe 1-622; comportamento attivo, helper e alternative commentate.
+- [M02 — combine_data2.m](../../matlab%20code/combine_data2.m): righe 1-830; comportamento attivo, helper e alternative commentate.
+- [M03 — classifydata.m](../../matlab%20code/classifydata.m): righe 1-206; comportamento attivo, helper e alternative commentate.
+- [M04 — classifydata_emg.m](../../matlab%20code/classifydata_emg.m): righe 1-154; comportamento attivo, helper e alternative commentate.
+- [M05 — classifydata_bp2.m](../../matlab%20code/classifydata_bp2.m): righe 1-149; comportamento attivo, helper e alternative commentate.
+- [M06 — classifydata_emg_eeg.m](../../matlab%20code/classifydata_emg_eeg.m): righe 1-145; comportamento attivo, helper e alternative commentate.
+- [M07 — lda_train.m](../../matlab%20code/lda_train.m): righe 1-112; comportamento attivo, helper e alternative commentate.
+- [M08 — QIS.m](../../matlab%20code/QIS.m): righe 1-78; comportamento attivo, helper e alternative commentate.
+- [M09 — lda_predict.m](../../matlab%20code/lda_predict.m): righe 1-36; comportamento attivo, helper e alternative commentate.
+- [M10 — statsOfMeasure.m](../../matlab%20code/statsOfMeasure.m): righe 1-20; comportamento attivo, helper e alternative commentate.
+- [M11 — cohensKappa.m](../../matlab%20code/cohensKappa.m): righe 1-10; comportamento attivo, helper e alternative commentate.
+- [M12 — remove50.m](../../matlab%20code/remove50.m): righe 1-8; comportamento attivo, helper e alternative commentate.
+- [M13 — load_xdf.m](../../matlab%20code/load_xdf-1.11/load_xdf.m): righe 1-799; comportamento attivo, helper e alternative commentate.
+- [M14 — ERDS.m](../../matlab%20code/ERDS.m): righe 1-61; comportamento attivo, helper e alternative commentate.
+- [M15 — calcErdsMap.m](../../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMap.m): righe 1-305; comportamento attivo, helper e alternative commentate.
+- [M16 — calcErdsMapBP.m](../../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMapBP.m): righe 1-287; comportamento attivo, helper e alternative commentate.
+- [M17 — calcErdsMapBPcustom.m](../../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m): righe 1-291; comportamento attivo, helper e alternative commentate.
+- [M18 — calcErdsMapFFT.m](../../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMapFFT.m): righe 1-270; comportamento attivo, helper e alternative commentate.
+- [M19 — getErds.m](../../matlab%20code/ERDS_maps/ERDS_maps/getErds.m): righe 1-137; comportamento attivo, helper e alternative commentate.
+- [M20 — bootts.m](../../matlab%20code/ERDS_maps/ERDS_maps/bootts.m): righe 1-101; comportamento attivo, helper e alternative commentate.
+- [M21 — calcAveVar.m](../../matlab%20code/ERDS_maps/ERDS_maps/calcAveVar.m): righe 1-187; comportamento attivo, helper e alternative commentate.
+- [M22 — calcCombiMap.m](../../matlab%20code/ERDS_maps/ERDS_maps/calcCombiMap.m): righe 1-183; comportamento attivo, helper e alternative commentate.
+- [M23 — plotErdsMap.m](../../matlab%20code/ERDS_maps/ERDS_maps/plotErdsMap.m): righe 1-343; comportamento attivo, helper e alternative commentate.
+- [M24 — plotErdsMap2.m](../../matlab%20code/ERDS_maps/ERDS_maps/plotErdsMap2.m): righe 1-262; comportamento attivo, helper e alternative commentate.
+- [M25 — plotErdsDiff.m](../../matlab%20code/ERDS_maps/ERDS_maps/plotErdsDiff.m): righe 1-423; comportamento attivo, helper e alternative commentate.
+- [M26 — plotAveVar.m](../../matlab%20code/ERDS_maps/ERDS_maps/plotAveVar.m): righe 1-219; comportamento attivo, helper e alternative commentate.
+- [M27 — plotCombiMap.m](../../matlab%20code/ERDS_maps/ERDS_maps/plotCombiMap.m): righe 1-299; comportamento attivo, helper e alternative commentate.
+- [M28 — band_selection.m](../../matlab%20code/ERDS_maps/ERDS_maps/band_selection.m): righe 1-194; comportamento attivo, helper e alternative commentate.
+- [M29 — band_merge.m](../../matlab%20code/ERDS_maps/ERDS_maps/band_merge.m): righe 1-111; comportamento attivo, helper e alternative commentate.
+- [M30 — showErdsBands.m](../../matlab%20code/ERDS_maps/ERDS_maps/showErdsBands.m): righe 1-14; comportamento attivo, helper e alternative commentate.
+- [M31 — getMontage.m](../../matlab%20code/ERDS_maps/ERDS_maps/getMontage.m): righe 1-236; comportamento attivo, helper e alternative commentate.
+- [M32 — trigg.m](../../matlab%20code/ERDS_maps/ERDS_maps/trigg.m): righe 1-70; comportamento attivo, helper e alternative commentate.
+- [M33 — sort_events.m](../../matlab%20code/ERDS_maps/ERDS_maps/sort_events.m): righe 1-39; comportamento attivo, helper e alternative commentate.
+- [M34 — select_artifacts.m](../../matlab%20code/ERDS_maps/ERDS_maps/select_artifacts.m): righe 1-58; comportamento attivo, helper e alternative commentate.
+- [M35 — prepareData.m](../../matlab%20code/ERDS_maps/ERDS_maps/prepareData.m): righe 1-48; comportamento attivo, helper e alternative commentate.
+- [M36 — scriptERDS.m](../../matlab%20code/ERDS_maps/ERDS_maps/scriptERDS.m): righe 1-129; comportamento attivo, helper e alternative commentate.
+- [M37 — scriptERDS_new.m](../../matlab%20code/ERDS_maps/ERDS_maps/scriptERDS_new.m): righe 1-146; comportamento attivo, helper e alternative commentate.
+- [M38 — pop_viewprops.m](../../matlab%20code/pop_viewprops.m): righe 1-627; comportamento attivo, helper e alternative commentate.
+- [M39 — pop_prop_extended.m](../../matlab%20code/pop_prop_extended.m): righe 1-754; comportamento attivo, helper e alternative commentate.
+- [M40 — scrollplot.m](../../matlab%20code/scrollplot.m): righe 1-316; comportamento attivo, helper e alternative commentate.
+- [M41 — subtightplot.m](../../matlab%20code/subtightplot.m): righe 1-59; comportamento attivo, helper e alternative commentate.
 
 Documentazione primaria consultata per la semantica delle funzioni: [MathWorks, butter](https://www.mathworks.com/help/signal/ref/butter.html), [filtfilt](https://www.mathworks.com/help/signal/ref/filtfilt.html) e [bandpower](https://www.mathworks.com/help/signal/ref/bandpower.html). Non costituiscono una validazione sperimentale della pipeline.

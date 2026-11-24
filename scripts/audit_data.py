@@ -315,8 +315,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "reports/data_inventory.json")
     args = parser.parse_args()
-    files = sorted((ROOT / "data").rglob("*"))
-    files = [p for p in files if p.is_file()]
+    files = sorted(
+        path
+        for folder in ("data", "matlab code")
+        for path in (ROOT / folder).rglob("*")
+        if path.is_file()
+    )
     source_stats = {p: (p.stat().st_size, p.stat().st_mtime_ns) for p in files}
     inventory: dict[str, Any] = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),

@@ -9,504 +9,504 @@
   "method": "All MAT variables and all XDF sample chunks scanned; no signal filtering; XDF clock synchronization enabled, dejitter disabled; numeric chunk endpoints retained only after full statistics.",
   "files": [
     {
-      "path": "data/Recordings/.DS_Store",
+      "path": "data/.DS_Store",
       "bytes": 6148,
       "sha256": "de15ace5ab04697e2cbbaa6359952b97f1de7da8903adb2388b6423a7e9cba1f"
     },
     {
-      "path": "data/Recordings/Processing/.DS_Store",
+      "path": "matlab code/.DS_Store",
       "bytes": 6148,
       "sha256": "7d372db7e3da0594fdffc9b531f0a8cdc93a9d4ed247beaa9368672fa8e3f990"
     },
     {
-      "path": "data/Recordings/Processing/Anleitung.md",
+      "path": "matlab code/Anleitung.md",
       "bytes": 26,
       "sha256": "8f08fd32844d60f3c5c94a6907795bf7dde4b65a95a8d33d37be07d0db603604"
     },
     {
-      "path": "data/Recordings/Processing/classifydata.m",
+      "path": "matlab code/classifydata.m",
       "bytes": 8546,
       "sha256": "0979aa52913707bd75b2b397381acb1b6aa646d8b3a1197323ae01204ef7a745"
     },
     {
-      "path": "data/Recordings/Processing/classifydata_bp2.m",
+      "path": "matlab code/classifydata_bp2.m",
       "bytes": 4995,
       "sha256": "a1611077f0bd66ca151f05d22eddcc94c2aae2b00097db18093cf027dd92bd06"
     },
     {
-      "path": "data/Recordings/Processing/classifydata_emg.m",
+      "path": "matlab code/classifydata_emg.m",
       "bytes": 5645,
       "sha256": "b55a1c1c0bee7c22dae12095b7e7a6e9b484d39d6bf0fb917047ee895b963011"
     },
     {
-      "path": "data/Recordings/Processing/classifydata_emg_eeg.m",
+      "path": "matlab code/classifydata_emg_eeg.m",
       "bytes": 5176,
       "sha256": "54b2e0df56321a4d73c283fb2791393c49e1c033b21ddf4ccc48bb4624116644"
     },
     {
-      "path": "data/Recordings/Processing/cohensKappa.m",
+      "path": "matlab code/cohensKappa.m",
       "bytes": 417,
       "sha256": "b855c704776b8ebf9c7c2deda89779581bd9eeb616dfa01ff40d5ae97b2fe137"
     },
     {
-      "path": "data/Recordings/Processing/combine_data2.m",
+      "path": "matlab code/combine_data2.m",
       "bytes": 25899,
       "sha256": "07ae5d47dfb514926d311fc4ba65682f2a580b27b26c5d93c099bb9b01a1cab4"
     },
     {
-      "path": "data/Recordings/Processing/ERDS.m",
+      "path": "matlab code/ERDS.m",
       "bytes": 1646,
       "sha256": "931b2a4ffff15c59c610c2284368920629099aa1806184bf1c91a5b99ea15333"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_merge.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/band_merge.m",
       "bytes": 3943,
       "sha256": "0de4eb9b4aa33c43d51baeadcf9f43e82e9e47aef2c87d75337db1f8d4397701"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_selection.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/band_selection.m",
       "bytes": 6586,
       "sha256": "64439fc35de280d5006c7eb66c9cb62efa3d3035452f5f1a0ce4cdecc213bc06"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/bootts.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/bootts.m",
       "bytes": 3660,
       "sha256": "8032ca01db4665cc0254098ef98e09bb76ff82de543f148debc64fc3062ceafd"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcAveVar.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcAveVar.m",
       "bytes": 6418,
       "sha256": "474c014176bc67c2cb1a91c0ba9922a1ba1a1d8f6dcf9d11d5f131b0c30f59e2"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcCombiMap.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcCombiMap.m",
       "bytes": 8251,
       "sha256": "e803d9e9804c3da3a38278071a21c400307d2e2d8bc4bccf3f91b7a5f15703d9"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMap.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMap.m",
       "bytes": 12283,
       "sha256": "718d300e83370717bb836ebf670732eea725bd4997ad82ea9d430bbd8e9e6040"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBP.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapBP.m",
       "bytes": 13593,
       "sha256": "aee058ceb1d8845ba0949d3c633cad6fcd92f3b0e3d079de321b233e6fb80a8a"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m",
       "bytes": 14351,
       "sha256": "6ddd07ca226b18c256c62d14729495ba35e6959e459930c7e140f8297c572a32"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapFFT.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapFFT.m",
       "bytes": 12686,
       "sha256": "cf14dec6086db4d8469b9f90a1878712a4aa32cbf65d7ef0de9a83d9491ec8a0"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/channels_fyr.xyz",
+      "path": "matlab code/ERDS_maps/ERDS_maps/channels_fyr.xyz",
       "bytes": 1853,
       "sha256": "978e452dcbc5978264cacd693ee4d354559eb27a099438dc50b7dd871bf680ac"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/erdscolormap.mat",
+      "path": "matlab code/ERDS_maps/ERDS_maps/erdscolormap.mat",
       "bytes": 3797,
       "sha256": "57f8f025fc9b611565d93d3d4ddc522937c1cd6c3a9a95f36b24c8a33163a889"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getErds.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/getErds.m",
       "bytes": 4109,
       "sha256": "198585722e3a8495b14349b23bf5127d068667e6d01eb58268e85808bf9a712b"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getMontage.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/getMontage.m",
       "bytes": 8456,
       "sha256": "7ba374e33e4865f6b432fa3005beae39a5abb3b4ed40d245804cdc7f084f0a88"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/Manual/erds.pdf",
+      "path": "matlab code/ERDS_maps/ERDS_maps/Manual/erds.pdf",
       "bytes": 46644,
       "sha256": "8eaf5e2aa461044dd7720a96982c82c42270856dd4cccd2d5b03bf799079f07e"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/Manual/erds.tex",
+      "path": "matlab code/ERDS_maps/ERDS_maps/Manual/erds.tex",
       "bytes": 5817,
       "sha256": "15cf750f79c13f1ac725b7c6a8d1c506fc75b92b5687fc6e011584aef01dbfce"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotAveVar.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotAveVar.m",
       "bytes": 8765,
       "sha256": "de69fc24f6e6dbfc21e5f4f833f9de010b05fe64bca890ed74f70235b397cfa6"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotCombiMap.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotCombiMap.m",
       "bytes": 12008,
       "sha256": "e9326f8b0a0cdfa35687d622a601a4860c615aecbda46581c2469b9fcc6da30c"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsDiff.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsDiff.m",
       "bytes": 16533,
       "sha256": "f56d200b27f454dddd7b78286692c3c3f00dd834332edc94fc5db5b1628d79d2"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsMap.m",
       "bytes": 13149,
       "sha256": "fb1f0626ac6ab10eccb70d983c80254d8443686d12ac3e17e6cac0245345c574"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap2.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsMap2.m",
       "bytes": 9816,
       "sha256": "5c9ee3b5a5bd831eab54d1b90644ae2a7403780afa49d9d1b2c1e7f73e89b217"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/prepareData.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/prepareData.m",
       "bytes": 2277,
       "sha256": "32dcb1789659b08b3aa335a6abdb944333f08a35c966ea19939c040571721bd6"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/scriptERDS.m",
       "bytes": 4176,
       "sha256": "bfae5bc2e19372fd4816249b83c373a946c4c454edb6c2531e74188ec4872d6d"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS_new.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/scriptERDS_new.m",
       "bytes": 5329,
       "sha256": "606912b1114a52f97a00cc172726fbc46d16d4d26efcf29588cfccf836ee4972"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/select_artifacts.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/select_artifacts.m",
       "bytes": 2441,
       "sha256": "d1999ceb847337cf7b7be87e3b3a2e2d52274160ab74fa26af60b08a470b0eb4"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/showErdsBands.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/showErdsBands.m",
       "bytes": 610,
       "sha256": "812db678475c26c1a293fad8a6932989305eab4050ef173df71e844fbc6d4d6d"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/sort_events.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/sort_events.m",
       "bytes": 1454,
       "sha256": "eed6122ce33c149c4b7be7a93981eb647a0bf7e6ce6628ce443c9697e276a852"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/trigg.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/trigg.m",
       "bytes": 2367,
       "sha256": "4ee9b6db62b03b1b40cca5f2b1c2a4fb75aecd463b49e5bc6975a682522f12c1"
     },
     {
-      "path": "data/Recordings/Processing/gtec_pipeline_eeg.m",
+      "path": "matlab code/gtec_pipeline_eeg.m",
       "bytes": 19754,
       "sha256": "833f03ee81bfcbb88637947cc24d6e2a85bf7505b60b86b0c6c4f6a8006b59b0"
     },
     {
-      "path": "data/Recordings/Processing/lda_predict.m",
+      "path": "matlab code/lda_predict.m",
       "bytes": 1340,
       "sha256": "68542af40fe1fc1416c420608271d0b7aa9040602456f9e88dd247a3f1c90ed4"
     },
     {
-      "path": "data/Recordings/Processing/lda_train.m",
+      "path": "matlab code/lda_train.m",
       "bytes": 3799,
       "sha256": "614b3be6d8346e7a06477f217e9ee092fb976ab98548e6b7610d00fcd4ea10d1"
     },
     {
-      "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf.m",
+      "path": "matlab code/load_xdf-1.11/load_xdf.m",
       "bytes": 37193,
       "sha256": "31bd2d32e6516308a0c61daafad8021628de28f7229190e8d84549bfe912557c"
     },
     {
-      "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf_innerloop.c",
+      "path": "matlab code/load_xdf-1.11/load_xdf_innerloop.c",
       "bytes": 7272,
       "sha256": "e68879b9cee6f5964e1ddeed709e0b6b33be579d53089359b5dd06fd8d345ed9"
     },
     {
-      "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf_innerloop.mexa64",
+      "path": "matlab code/load_xdf-1.11/load_xdf_innerloop.mexa64",
       "bytes": 9507,
       "sha256": "982674cfc0e65d95d03c5dfde2f48faea36d6225fb3a373c7a3c4b54dccf0cd9"
     },
     {
-      "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf_innerloop.mexmaci64",
+      "path": "matlab code/load_xdf-1.11/load_xdf_innerloop.mexmaci64",
       "bytes": 9312,
       "sha256": "d1f00b97d4e7adae1b2081b997abe61751426fad457c0eff3f1f925e33453ec7"
     },
     {
-      "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf_innerloop.mexw32",
+      "path": "matlab code/load_xdf-1.11/load_xdf_innerloop.mexw32",
       "bytes": 9216,
       "sha256": "cb9cc09697af938cac994321d9c790588545ab01abce94ef7d88d107f4cb9803"
     },
     {
-      "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf_innerloop.mexw64",
+      "path": "matlab code/load_xdf-1.11/load_xdf_innerloop.mexw64",
       "bytes": 10240,
       "sha256": "7fd3e07e1ce7eb0d2812b7a39095dc682c586aa2bb0ad4237217f53a3b337d44"
     },
     {
-      "path": "data/Recordings/Processing/load_xdf-1.11/readme.txt",
+      "path": "matlab code/load_xdf-1.11/readme.txt",
       "bytes": 244,
       "sha256": "b325586f95493324951bd1f0cb120a9fb44b791b26e31a7f803c5342e3269929"
     },
     {
-      "path": "data/Recordings/Processing/locs.ced",
+      "path": "matlab code/locs.ced",
       "bytes": 3407,
       "sha256": "eac747bc01eaf49b2aa58787f026683967fc160b828aca571b79541a13a03cde"
     },
     {
-      "path": "data/Recordings/Processing/pop_prop_extended.m",
+      "path": "matlab code/pop_prop_extended.m",
       "bytes": 32040,
       "sha256": "ee157d8c893a4263833783307c21910947b4eb4af9b35c172de16e228ef9e54b"
     },
     {
-      "path": "data/Recordings/Processing/pop_viewprops.m",
+      "path": "matlab code/pop_viewprops.m",
       "bytes": 24857,
       "sha256": "bd321681be589c45edfd771719fc9f52e6a6752b8afcdfbde0b531476b046ad8"
     },
     {
-      "path": "data/Recordings/Processing/QIS.m",
+      "path": "matlab code/QIS.m",
       "bytes": 4240,
       "sha256": "a44947f0d9c87ecd7b2e71fab005e7ce48663e74ad97c3db130ff7049a8cc40c"
     },
     {
-      "path": "data/Recordings/Processing/remove50.m",
+      "path": "matlab code/remove50.m",
       "bytes": 277,
       "sha256": "2f02722aa4566b2defc848834dacf417e8e498ceb19399ee0f778ac88c6bef13"
     },
     {
-      "path": "data/Recordings/Processing/scrollplot.m",
+      "path": "matlab code/scrollplot.m",
       "bytes": 10374,
       "sha256": "c212de77415871e0b293db98238739b41a70d2e74e1a32795fab1fe11ba03897"
     },
     {
-      "path": "data/Recordings/Processing/statsOfMeasure.m",
+      "path": "matlab code/statsOfMeasure.m",
       "bytes": 491,
       "sha256": "36656fe98d7025aea06f862068182c3174b2855d0beba070359debcf036c9098"
     },
     {
-      "path": "data/Recordings/Processing/subtightplot.m",
+      "path": "matlab code/subtightplot.m",
       "bytes": 3085,
       "sha256": "9e4d4d5ddc0903cf5f96ff618fbf4029d199c8f9bf1f1771ef461abc6db9fb32"
     },
     {
-      "path": "data/Recordings/readme.md",
+      "path": "data/readme.md",
       "bytes": 38,
       "sha256": "6441d31b503e661b98396b9f5405dec194816d69934c652ebcaee35661265766"
     },
     {
-      "path": "data/Recordings/Sub0/readme.md",
+      "path": "data/Sub0/readme.md",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "data/Recordings/Sub0/rec1.xdf",
+      "path": "data/Sub0/rec1.xdf",
       "bytes": 109159391,
       "sha256": "825f7d7c1cb0749819908973ffa3fe731229a827e8ed7585ae96a4847012e352"
     },
     {
-      "path": "data/Recordings/Sub0/rec2_1h.xdf",
+      "path": "data/Sub0/rec2_1h.xdf",
       "bytes": 65840860,
       "sha256": "5cccd360b85934fe3aebf8b2987db0b1670f4e9be9f31a49046b305696e24d3e"
     },
     {
-      "path": "data/Recordings/Sub1/block1.xdf",
+      "path": "data/Sub1/block1.xdf",
       "bytes": 242655856,
       "sha256": "53de337a8c2c13bee78dc9bd6879b9c92c05e2c5b38c956bc24f83592ce52924"
     },
     {
-      "path": "data/Recordings/Sub1/EEGextracted.mat",
+      "path": "data/Sub1/EEGextracted.mat",
       "bytes": 191809666,
       "sha256": "a25aa482314fd4d5d6613a436b5a3f85f1404929eada36960b0402b06fcde3fc"
     },
     {
-      "path": "data/Recordings/Sub1/EMGextracted.mat",
+      "path": "data/Sub1/EMGextracted.mat",
       "bytes": 35696003,
       "sha256": "675c3baa776ee3864c3b02b365bf36dc7ceea952948f425366a2c79f0286b2f3"
     },
     {
-      "path": "data/Recordings/Sub1/rec2silent.xdf",
+      "path": "data/Sub1/rec2silent.xdf",
       "bytes": 53399583,
       "sha256": "9a965462e90f3f189dbd0405e5ffab49a083093adcd6d563a4faf5915ad1a783"
     },
     {
-      "path": "data/Recordings/Sub10/block1.xdf",
+      "path": "data/Sub10/block1.xdf",
       "bytes": 346579521,
       "sha256": "a24a51c1a493ca570b11acdebc440f4d8706cd6a5e3493c65c517db027462bf7"
     },
     {
-      "path": "data/Recordings/Sub10/block2.xdf",
+      "path": "data/Sub10/block2.xdf",
       "bytes": 347445757,
       "sha256": "eb7a3db5130834d008fa4b671a5bcf25c84fd203095301a8221e51103efe44e3"
     },
     {
-      "path": "data/Recordings/Sub2/Anleitung.md",
+      "path": "data/Sub2/Anleitung.md",
       "bytes": 19,
       "sha256": "72b2c029c362c44e8b3feaa93d590249a650f97eab6c17237951948cd31fc7d4"
     },
     {
-      "path": "data/Recordings/Sub2/block2.xdf",
+      "path": "data/Sub2/block2.xdf",
       "bytes": 216130342,
       "sha256": "827620354631b2f8977210030962d8ae5d763af8e0d01805c54ea05ce8953da5"
     },
     {
-      "path": "data/Recordings/Sub2/EEGextracted2.mat",
+      "path": "data/Sub2/EEGextracted2.mat",
       "bytes": 192173761,
       "sha256": "5f182f9ade7b553b115cec44473e53a5365ddf9e2942dfc41f12836d02a42222"
     },
     {
-      "path": "data/Recordings/Sub2/EMGextracted.mat",
+      "path": "data/Sub2/EMGextracted.mat",
       "bytes": 164508720,
       "sha256": "f14451231f832d1680c20d7e20448e2c30a6cdf20f0f507694f46353b886632f"
     },
     {
-      "path": "data/Recordings/Sub3/Anleitung.md",
+      "path": "data/Sub3/Anleitung.md",
       "bytes": 40,
       "sha256": "79fcd14a2c6cb2ff3e3db6c0122c0de5ee5ee6a566383a8632635d570c9f2eee"
     },
     {
-      "path": "data/Recordings/Sub3/block1.xdf",
+      "path": "data/Sub3/block1.xdf",
       "bytes": 349076221,
       "sha256": "c12f1587dba41434315636d50700d74a35c2032688b3947995752b883215983a"
     },
     {
-      "path": "data/Recordings/Sub3/block2.xdf",
+      "path": "data/Sub3/block2.xdf",
       "bytes": 348895948,
       "sha256": "a1d92c0fffb87655fefed13a8589846fca94fb5a4b66fdc845f77f2c01f19658"
     },
     {
-      "path": "data/Recordings/Sub3/EEGextracted2.mat",
+      "path": "data/Sub3/EEGextracted2.mat",
       "bytes": 385065817,
       "sha256": "e1d3fb3700be7ade5fe6712a4ff24a170d5d72cb716d48e1fc1eddfe26c5e526"
     },
     {
-      "path": "data/Recordings/Sub3/EMGextracted2.mat",
+      "path": "data/Sub3/EMGextracted2.mat",
       "bytes": 318654621,
       "sha256": "88bf6523cccd12f2ee4c4aa9b8399e16136a6d086c0b0c20e96ecc444fd76714"
     },
     {
-      "path": "data/Recordings/Sub4/Anleitung.md",
+      "path": "data/Sub4/Anleitung.md",
       "bytes": 18,
       "sha256": "807b30c1350a57f61bdd3fa1c7722a2245a817c064df15ec835e4ff41852a0a4"
     },
     {
-      "path": "data/Recordings/Sub4/block1.xdf",
+      "path": "data/Sub4/block1.xdf",
       "bytes": 219000402,
       "sha256": "cf2c4a9d1f2826c2dedd6af0b63e1ab23241c2ed776e8f2ef63cbf4d5616f594"
     },
     {
-      "path": "data/Recordings/Sub4/block2.xdf",
+      "path": "data/Sub4/block2.xdf",
       "bytes": 345960329,
       "sha256": "d54c531f0e3cfc0710738700b1139d32cb29f4f0a3c94a20f6e02265563265c9"
     },
     {
-      "path": "data/Recordings/Sub4/EEGextracted2.mat",
+      "path": "data/Sub4/EEGextracted2.mat",
       "bytes": 289844033,
       "sha256": "d94d983b424331f8f02f896b81df2d09bd35989cbc4e7bad1c55820bbe316c89"
     },
     {
-      "path": "data/Recordings/Sub4/EMGextracted2.mat",
+      "path": "data/Sub4/EMGextracted2.mat",
       "bytes": 159996763,
       "sha256": "b979d85de5f01c62995f0e7abd38ffdb307be2ca218a605944ae726da217d500"
     },
     {
-      "path": "data/Recordings/Sub5/block1.xdf",
+      "path": "data/Sub5/block1.xdf",
       "bytes": 344279470,
       "sha256": "873590a89816c938f6ae9e37105329a257ac2825135131174bae10922be5d94a"
     },
     {
-      "path": "data/Recordings/Sub5/block2.xdf",
+      "path": "data/Sub5/block2.xdf",
       "bytes": 349660258,
       "sha256": "6e8257d2392e056898cbdb9f71dc8fb2f848909c05dd8d757647507dc849fed6"
     },
     {
-      "path": "data/Recordings/Sub5/EEGextracted2.mat",
+      "path": "data/Sub5/EEGextracted2.mat",
       "bytes": 385998805,
       "sha256": "1ebc623b0cecffe3cec4497c8979af02b72c2badd6989d8cb6330a8e2e1fc60e"
     },
     {
-      "path": "data/Recordings/Sub5/EMGextracted2.mat",
+      "path": "data/Sub5/EMGextracted2.mat",
       "bytes": 314209332,
       "sha256": "236308e79dcfc11d68409d3c6b644359bb6a145969112287fc18fe2a5fbefb56"
     },
     {
-      "path": "data/Recordings/Sub6/block1.xdf",
+      "path": "data/Sub6/block1.xdf",
       "bytes": 345075692,
       "sha256": "0983ad0f7a94dde175ebd698326b3ecb16b65fdae9ad5890f0fefd4f8aa4f226"
     },
     {
-      "path": "data/Recordings/Sub6/block2.xdf",
+      "path": "data/Sub6/block2.xdf",
       "bytes": 349442819,
       "sha256": "18f5ee7454a195274d8381419d3031cca65991fc93521c7093d19cf4196f440d"
     },
     {
-      "path": "data/Recordings/Sub6/EEGextracted2.mat",
+      "path": "data/Sub6/EEGextracted2.mat",
       "bytes": 385800530,
       "sha256": "b2e2a37a2d473830d09c0104c3727580d8134cefb3ad6507fb75de51fea76858"
     },
     {
-      "path": "data/Recordings/Sub6/EMGextracted2.mat",
+      "path": "data/Sub6/EMGextracted2.mat",
       "bytes": 313847557,
       "sha256": "8b0c115d20d345de25e7d844a21a28c727b4050eda78f7484ec7632e8b664c28"
     },
     {
-      "path": "data/Recordings/Sub7/block1.xdf",
+      "path": "data/Sub7/block1.xdf",
       "bytes": 345941625,
       "sha256": "f18feaa5750dbce76aa68b64b3fe9ec88c930c4700ba3330be3df93633ea657d"
     },
     {
-      "path": "data/Recordings/Sub7/block2.xdf",
+      "path": "data/Sub7/block2.xdf",
       "bytes": 345735210,
       "sha256": "a4e58b1d61aa6202aeccc3ccbda315b27ba35d2bba37bccf4031c50981ca2ba9"
     },
     {
-      "path": "data/Recordings/Sub7/EEGextracted2.mat",
+      "path": "data/Sub7/EEGextracted2.mat",
       "bytes": 387149694,
       "sha256": "1f9894ad37d5d50bfe1bfc8eab4f5e7dd3c1ca7c9d37b32e0b96df1a60eebaa9"
     },
     {
-      "path": "data/Recordings/Sub7/EMGextracted2.mat",
+      "path": "data/Sub7/EMGextracted2.mat",
       "bytes": 302251220,
       "sha256": "6d9aa95f4b8e226b27db8a6ae20cce6dbfa31905087ffe4120d7bd3f03c126b1"
     },
     {
-      "path": "data/Recordings/Sub8/block1.xdf",
+      "path": "data/Sub8/block1.xdf",
       "bytes": 347931440,
       "sha256": "8870aeb6a95f20043535f43f3ba9abbb13a1e201e77def1fe4f26dae7e3e4652"
     },
     {
-      "path": "data/Recordings/Sub8/block2.xdf",
+      "path": "data/Sub8/block2.xdf",
       "bytes": 348221181,
       "sha256": "7b2840f6081d5a72a1af8ba9274de5437a26ebf5ca23f71f5602f1090f60fe23"
     },
     {
-      "path": "data/Recordings/Sub8/EEGextracted2.mat",
+      "path": "data/Sub8/EEGextracted2.mat",
       "bytes": 385446162,
       "sha256": "eef6bbc9cb56c3996d170ae687b35cad43241c6c1226fae419a674c6d10d7222"
     },
     {
-      "path": "data/Recordings/Sub8/EMGextracted2.mat",
+      "path": "data/Sub8/EMGextracted2.mat",
       "bytes": 339903412,
       "sha256": "e5c9a8efce5cba49ecd01b35b238fa5a479ee14883779956ae33f04d104bcf83"
     },
     {
-      "path": "data/Recordings/Sub9/block1.xdf",
+      "path": "data/Sub9/block1.xdf",
       "bytes": 349293677,
       "sha256": "5d0eb033d2e12523801ea6ed7286b1acb2d28f92e09e73e8e5a6550e00ce03de"
     },
     {
-      "path": "data/Recordings/Sub9/block2.xdf",
+      "path": "data/Sub9/block2.xdf",
       "bytes": 344255932,
       "sha256": "1c1ff52505678261544d584b09f8823d5d7bb6930ea8553a99b4ed4ae38e6755"
     },
     {
-      "path": "data/Recordings/Sub9/EEGextracted2.mat",
+      "path": "data/Sub9/EEGextracted2.mat",
       "bytes": 384364589,
       "sha256": "5841fcbdda908e628bf428785ac1cf227e2f379504944ab8618c2cefd7c4981c"
     },
     {
-      "path": "data/Recordings/Sub9/EMGextracted2.mat",
+      "path": "data/Sub9/EMGextracted2.mat",
       "bytes": 325276386,
       "sha256": "1e5f03b03b9d6ca56107cedb8d49591e4b568f40029f3d98a3f5be7478d4561b"
     }
   ],
   "mat": [
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/erdscolormap.mat",
+      "path": "matlab code/ERDS_maps/ERDS_maps/erdscolormap.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNX86, Created on: Mon Jun  4 15:41:13 2007",
       "variables": {
         "erdcolormap": {
@@ -527,7 +527,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub1/EEGextracted.mat",
+      "path": "data/Sub1/EEGextracted.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:06:28 2025",
       "variables": {
         "MATclasseeg": {
@@ -1664,7 +1664,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub1/EMGextracted.mat",
+      "path": "data/Sub1/EMGextracted.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:06:38 2025",
       "variables": {
         "MATclass_env": {
@@ -2113,7 +2113,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub2/EEGextracted2.mat",
+      "path": "data/Sub2/EEGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:27:51 2025",
       "variables": {
         "MATclasseeg": {
@@ -2933,7 +2933,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub2/EMGextracted.mat",
+      "path": "data/Sub2/EMGextracted.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:07:49 2025",
       "variables": {
         "MATclass_env": {
@@ -3379,7 +3379,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub3/EEGextracted2.mat",
+      "path": "data/Sub3/EEGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:13:13 2025",
       "variables": {
         "MATclasseeg": {
@@ -4702,7 +4702,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub3/EMGextracted2.mat",
+      "path": "data/Sub3/EMGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:13:34 2025",
       "variables": {
         "MATclass_env": {
@@ -5581,7 +5581,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub4/EEGextracted2.mat",
+      "path": "data/Sub4/EEGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Wed Nov 12 13:22:30 2025",
       "variables": {
         "MATclasseeg": {
@@ -6869,7 +6869,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub4/EMGextracted2.mat",
+      "path": "data/Sub4/EMGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Wed Nov 12 13:22:47 2025",
       "variables": {
         "MATclass_env": {
@@ -7458,7 +7458,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub5/EEGextracted2.mat",
+      "path": "data/Sub5/EEGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:17:14 2025",
       "variables": {
         "MATclasseeg": {
@@ -8746,7 +8746,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub5/EMGextracted2.mat",
+      "path": "data/Sub5/EMGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:17:35 2025",
       "variables": {
         "MATclass_env": {
@@ -9602,7 +9602,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub6/EEGextracted2.mat",
+      "path": "data/Sub6/EEGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 15:54:20 2025",
       "variables": {
         "MATclasseeg": {
@@ -10894,7 +10894,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub6/EMGextracted2.mat",
+      "path": "data/Sub6/EMGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 15:54:41 2025",
       "variables": {
         "MATclass_env": {
@@ -11750,7 +11750,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub7/EEGextracted2.mat",
+      "path": "data/Sub7/EEGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 15:57:01 2025",
       "variables": {
         "MATclasseeg": {
@@ -13061,7 +13061,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub7/EMGextracted2.mat",
+      "path": "data/Sub7/EMGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 15:57:22 2025",
       "variables": {
         "MATclass_env": {
@@ -13897,7 +13897,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub8/EEGextracted2.mat",
+      "path": "data/Sub8/EEGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 15:59:17 2025",
       "variables": {
         "MATclasseeg": {
@@ -15261,7 +15261,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub8/EMGextracted2.mat",
+      "path": "data/Sub8/EMGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 15:59:39 2025",
       "variables": {
         "MATclass_env": {
@@ -16165,7 +16165,7 @@
       "eeg_screening": null
     },
     {
-      "path": "data/Recordings/Sub9/EEGextracted2.mat",
+      "path": "data/Sub9/EEGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:01:32 2025",
       "variables": {
         "MATclasseeg": {
@@ -17457,7 +17457,7 @@
       }
     },
     {
-      "path": "data/Recordings/Sub9/EMGextracted2.mat",
+      "path": "data/Sub9/EMGextracted2.mat",
       "format": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Thu Nov  6 16:01:53 2025",
       "variables": {
         "MATclass_env": {
@@ -18335,7 +18335,7 @@
   ],
   "xdf": [
     {
-      "path": "data/Recordings/Sub0/rec1.xdf",
+      "path": "data/Sub0/rec1.xdf",
       "streams": [
         {
           "stream_id": 2,
@@ -19066,7 +19066,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub0/rec2_1h.xdf",
+      "path": "data/Sub0/rec2_1h.xdf",
       "streams": [
         {
           "stream_id": 2,
@@ -19677,7 +19677,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub1/block1.xdf",
+      "path": "data/Sub1/block1.xdf",
       "streams": [
         {
           "stream_id": 1,
@@ -21302,7 +21302,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub1/rec2silent.xdf",
+      "path": "data/Sub1/rec2silent.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -22687,7 +22687,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub10/block1.xdf",
+      "path": "data/Sub10/block1.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -24648,7 +24648,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub10/block2.xdf",
+      "path": "data/Sub10/block2.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -26609,7 +26609,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub2/block2.xdf",
+      "path": "data/Sub2/block2.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -28513,7 +28513,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub3/block1.xdf",
+      "path": "data/Sub3/block1.xdf",
       "streams": [
         {
           "stream_id": 1,
@@ -30474,7 +30474,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub3/block2.xdf",
+      "path": "data/Sub3/block2.xdf",
       "streams": [
         {
           "stream_id": 1,
@@ -32435,7 +32435,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub4/block1.xdf",
+      "path": "data/Sub4/block1.xdf",
       "streams": [
         {
           "stream_id": 2,
@@ -34339,7 +34339,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub4/block2.xdf",
+      "path": "data/Sub4/block2.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -36300,7 +36300,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub5/block1.xdf",
+      "path": "data/Sub5/block1.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -38261,7 +38261,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub5/block2.xdf",
+      "path": "data/Sub5/block2.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -40222,7 +40222,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub6/block1.xdf",
+      "path": "data/Sub6/block1.xdf",
       "streams": [
         {
           "stream_id": 2,
@@ -42183,7 +42183,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub6/block2.xdf",
+      "path": "data/Sub6/block2.xdf",
       "streams": [
         {
           "stream_id": 2,
@@ -44144,7 +44144,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub7/block1.xdf",
+      "path": "data/Sub7/block1.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -46105,7 +46105,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub7/block2.xdf",
+      "path": "data/Sub7/block2.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -48066,7 +48066,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub8/block1.xdf",
+      "path": "data/Sub8/block1.xdf",
       "streams": [
         {
           "stream_id": 2,
@@ -50027,7 +50027,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub8/block2.xdf",
+      "path": "data/Sub8/block2.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -51988,7 +51988,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub9/block1.xdf",
+      "path": "data/Sub9/block1.xdf",
       "streams": [
         {
           "stream_id": 3,
@@ -53949,7 +53949,7 @@
       "import_messages": []
     },
     {
-      "path": "data/Recordings/Sub9/block2.xdf",
+      "path": "data/Sub9/block2.xdf",
       "streams": [
         {
           "stream_id": 3,

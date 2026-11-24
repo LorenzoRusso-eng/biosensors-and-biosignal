@@ -4,10 +4,12 @@ Data della ricognizione: **12 novembre 2026**.
 
 ## Risultati principali
 
-La cartella `data/` contiene **99 file per 11.376.461.366 byte**, pari a
-**11,38 GB decimali / 10,60 GiB**. Sono presenti 21 registrazioni XDF, 18 file
-MAT di epoche per Sub1-Sub9 e codice MATLAB di riferimento. Sub0 è una misura
-di prova; Sub10 ha solo le registrazioni XDF.
+La ricognizione ha censito **99 file per 11.376.461.366 byte**, pari a
+**11,38 GB decimali / 10,60 GiB**, oggi distribuiti in `data/` e
+`matlab code/`. L'inventario mostra i percorsi attuali e le misure del
+12 novembre. Sono presenti 21 registrazioni XDF, 18 file MAT di epoche per
+Sub1-Sub9 e codice MATLAB di riferimento. Sub0 è una misura di prova;
+Sub10 ha solo le registrazioni XDF.
 
 La scansione completa non ha rilevato NaN o infiniti nelle variabili numeriche
 MAT, nei campioni numerici XDF o nei timestamp XDF. Tutti i 61 stream XDF hanno
@@ -44,19 +46,19 @@ Le fonti locali sono:
 1. [Consegna d'esame](../docs/Exam_B&B_2026.pdf): protocollo e preprocessing
    alle pp. 3-6, baseline alle pp. 6-11, percorsi d'esame alle pp. 12-14 e
    criteri di valutazione alle pp. 15-18.
-2. [Note generali](../data/Recordings/readme.md) e note di
-   [Sub2](../data/Recordings/Sub2/Anleitung.md),
-   [Sub3](../data/Recordings/Sub3/Anleitung.md) e
-   [Sub4](../data/Recordings/Sub4/Anleitung.md).
-3. [Script principale MATLAB](../data/Recordings/Processing/combine_data2.m) e
-   [pipeline di estrazione](../data/Recordings/Processing/gtec_pipeline_eeg.m).
-4. [Coordinate dei canali](../data/Recordings/Processing/locs.ced) e
-   [manuale ERDS](../data/Recordings/Processing/ERDS_maps/ERDS_maps/Manual/erds.pdf).
+2. [Note generali](../data/readme.md) e note di
+   [Sub2](../data/Sub2/Anleitung.md),
+   [Sub3](../data/Sub3/Anleitung.md) e
+   [Sub4](../data/Sub4/Anleitung.md).
+3. [Script principale MATLAB](../matlab%20code/combine_data2.m) e
+   [pipeline di estrazione](../matlab%20code/gtec_pipeline_eeg.m).
+4. [Coordinate dei canali](../matlab%20code/locs.ced) e
+   [manuale ERDS](../matlab%20code/ERDS_maps/ERDS_maps/Manual/erds.pdf).
 5. [Inventario misurato](data_inventory.json), generato con
    [audit_data.py](../scripts/audit_data.py).
 
 L'audit usa Python 3.12.13, NumPy 2.5.4, SciPy 1.18.1 e pyxdf 1.18.0.
-Per ogni file di `data/` registra percorso, dimensione e SHA-256. I MAT sono
+Per ogni file censito registra percorso, dimensione e SHA-256. I MAT sono
 caricati con verifica dell'integrità dei blocchi compressi. Le statistiche XDF
 sono calcolate su tutti i campioni prima di conservare soltanto gli estremi di
 ogni chunk numerico: la riduzione in memoria non limita la scansione statistica.
@@ -110,8 +112,8 @@ e bilanciato per entrambe le condizioni.
 Gli altri supporti includono sei Markdown, due `.DS_Store`, due file di
 coordinate (`.ced`, `.xyz`), il manuale PDF con sorgente TeX, un sorgente C,
 quattro binari MEX per piattaforme diverse e un README testuale.
-Il README di Sub0 è vuoto. La consegna in `docs/` non è inclusa nelle dimensioni
-di `data/` riportate sopra.
+Il README di Sub0 è vuoto. Il conteggio copre i file censiti in `data/` e
+`matlab code/`. La consegna è in `docs/`.
 
 ## Disponibilità per soggetto
 
@@ -380,7 +382,7 @@ timestamp cambierebbe l'ordine dei campioni.
 
 ## Codice fornito e riproducibilità
 
-`Processing/Anleitung.md` indica `combine_data2.m` come script principale.
+`matlab code/Anleitung.md` indica `combine_data2.m` come script principale.
 Il materiale comprende:
 
 | Componente | Funzione |

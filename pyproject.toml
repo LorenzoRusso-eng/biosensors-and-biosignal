@@ -11,7 +11,7 @@ dependencies = [
     "pyxdf>=1.18.0",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
-    "threadpoolctl>=3.8.0",
+    "shrinkage",
 ]
 
 [dependency-groups]
@@ -20,3 +20,6 @@ audit = [
     "pyxdf>=1.18.0",
     "scipy>=1.18.1",
 ]
+
+[tool.uv.sources]
+shrinkage = { git = "https://github.com/Jebel-Quant/shrinkage.git", rev = "4211a40856935f0d8188d51bf9b454d0ab7ed51b" }

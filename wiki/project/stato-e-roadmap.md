@@ -1,22 +1,23 @@
 ---
 type: project
-updated: 2026-11-18
+updated: 2026-11-24
 status: active
 ---
 
 # Stato e roadmap
 
-## Stato al 18 novembre 2026
+## Stato al 24 novembre 2026
 
 | Componente | Stato |
 | --- | --- |
 | Ambiente | Python 3.12 e `uv`, dipendenze della pipeline in `pyproject.toml` e `uv.lock`. |
-| Avvio | `main.py` controlla l'ambiente. `classification/main.py` legge i MAT in `data/Recordings/SubN/`. |
-| Originali | Consegna PDF, registrazioni XDF, MAT e codice MATLAB disponibili nelle cartelle esistenti. |
+| Avvio | `main.py` controlla l'ambiente. `code/main.py` legge i MAT EEG da `data/SubN/` e i MAT fEMG da `results/emg_preproc/SubN/`. |
+| Originali | Consegna PDF in `docs/`, registrazioni XDF e MAT dei soggetti in `data/`, sorgenti MATLAB in `matlab code/`. |
 | Audit | Script e snapshot del 12 novembre disponibili; non rieseguiti per creare la wiki. |
 | Conoscenza | Wiki inizializzata con schede fonte, concetti, lacune e decisioni; manutenzione descritta nello schema. |
-| Classificazione Python | Feature portate dai sorgenti MATLAB sulle epoche Sub1–Sub9, con verifica delle coppie e dell'onset per la fusione su Sub5, Sub6, Sub8 e Sub9. |
-| Risultati storici | Prima esecuzione dagli XDF su dieci soggetti con cue e Sub5 con onset. Gli output dei MAT hanno una cartella dedicata. |
+| Preprocessing fEMG MATLAB | Estrae epoche al cue dai blocchi XDF disponibili e salva un MAT per soggetto in `results/emg_preproc/`. [Script e formato](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab). |
+| Classificazione Python | Feature e sLDA con QIS portate dal MATLAB, epoche al cue per Sub1 e Sub3–Sub9, IQR sul fEMG già elaborato e taglio temporale di Sub3/block1 ricavato dagli XDF. |
+| Risultati | Il registro documenta la prima esecuzione dagli XDF su dieci soggetti con cue e Sub5 con onset. La classificazione dai MAT genera tabelle e figure in `results/`. |
 
 Questa tabella sintetizza [README](../../README.md),
 [configurazione](../../pyproject.toml), [entry point](../../main.py) e

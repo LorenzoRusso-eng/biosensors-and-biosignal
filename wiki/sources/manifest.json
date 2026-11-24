@@ -17,15 +17,15 @@
       "files": [
         {
           "path": "reports/data_report.md",
-          "sha256": "1eec2b6f4241e38a31af123dd6240235f0225f00900e6f4b4246de40e5d37de1"
+          "sha256": "c8541556a03a8a0be90590dc4df6ef74d25a66bfb5f9594db0a0ef00a899cf26"
         },
         {
           "path": "reports/data_inventory.json",
-          "sha256": "933cc5c3ce2e236662fbca2f54af9824d988f020eb88d6e8cc37796a35449dd5"
+          "sha256": "12b7f5202121366aea405a63cf107d98aab6132af194ea754a6fd35f88cab29f"
         },
         {
           "path": "scripts/audit_data.py",
-          "sha256": "2473e04eac224620687d4a57d3c712a91d991df9809d4c00e61a544309fa7eaf"
+          "sha256": "a9f84b904fb096d3d7d489c37bb604fd6c86bb1ff3e5ebf0177a7b4db2a9e81e"
         }
       ]
     },
@@ -34,206 +34,210 @@
       "ingested": "2026-11-17",
       "files": [
         {
-          "path": "data/Recordings/readme.md",
+          "path": "data/readme.md",
           "sha256": "6441d31b503e661b98396b9f5405dec194816d69934c652ebcaee35661265766"
         },
         {
-          "path": "data/Recordings/Sub0/readme.md",
+          "path": "data/Sub0/readme.md",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "data/Recordings/Processing/Anleitung.md",
+          "path": "matlab code/Anleitung.md",
           "sha256": "8f08fd32844d60f3c5c94a6907795bf7dde4b65a95a8d33d37be07d0db603604"
         },
         {
-          "path": "data/Recordings/Sub2/Anleitung.md",
+          "path": "data/Sub2/Anleitung.md",
           "sha256": "72b2c029c362c44e8b3feaa93d590249a650f97eab6c17237951948cd31fc7d4"
         },
         {
-          "path": "data/Recordings/Sub3/Anleitung.md",
+          "path": "data/Sub3/Anleitung.md",
           "sha256": "79fcd14a2c6cb2ff3e3db6c0122c0de5ee5ee6a566383a8632635d570c9f2eee"
         },
         {
-          "path": "data/Recordings/Sub4/Anleitung.md",
+          "path": "data/Sub4/Anleitung.md",
           "sha256": "807b30c1350a57f61bdd3fa1c7722a2245a817c064df15ec835e4ff41852a0a4"
         }
       ]
     },
     {
       "page": "sources/codice-matlab.md",
-      "ingested": "2026-11-17",
+      "ingested": "2026-11-24",
       "files": [
         {
-          "path": "data/Recordings/Processing/classifydata.m",
+          "path": "matlab code/classifydata.m",
           "sha256": "0979aa52913707bd75b2b397381acb1b6aa646d8b3a1197323ae01204ef7a745"
         },
         {
-          "path": "data/Recordings/Processing/classifydata_bp2.m",
+          "path": "matlab code/classifydata_bp2.m",
           "sha256": "a1611077f0bd66ca151f05d22eddcc94c2aae2b00097db18093cf027dd92bd06"
         },
         {
-          "path": "data/Recordings/Processing/classifydata_emg.m",
+          "path": "matlab code/classifydata_emg.m",
           "sha256": "b55a1c1c0bee7c22dae12095b7e7a6e9b484d39d6bf0fb917047ee895b963011"
         },
         {
-          "path": "data/Recordings/Processing/classifydata_emg_eeg.m",
+          "path": "matlab code/classifydata_emg_eeg.m",
           "sha256": "54b2e0df56321a4d73c283fb2791393c49e1c033b21ddf4ccc48bb4624116644"
         },
         {
-          "path": "data/Recordings/Processing/cohensKappa.m",
+          "path": "matlab code/cohensKappa.m",
           "sha256": "b855c704776b8ebf9c7c2deda89779581bd9eeb616dfa01ff40d5ae97b2fe137"
         },
         {
-          "path": "data/Recordings/Processing/combine_data2.m",
+          "path": "matlab code/combine_data2.m",
           "sha256": "07ae5d47dfb514926d311fc4ba65682f2a580b27b26c5d93c099bb9b01a1cab4"
         },
         {
-          "path": "data/Recordings/Processing/ERDS.m",
+          "path": "matlab code/ERDS.m",
           "sha256": "931b2a4ffff15c59c610c2284368920629099aa1806184bf1c91a5b99ea15333"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_merge.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/band_merge.m",
           "sha256": "0de4eb9b4aa33c43d51baeadcf9f43e82e9e47aef2c87d75337db1f8d4397701"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_selection.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/band_selection.m",
           "sha256": "64439fc35de280d5006c7eb66c9cb62efa3d3035452f5f1a0ce4cdecc213bc06"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/bootts.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/bootts.m",
           "sha256": "8032ca01db4665cc0254098ef98e09bb76ff82de543f148debc64fc3062ceafd"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcAveVar.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/calcAveVar.m",
           "sha256": "474c014176bc67c2cb1a91c0ba9922a1ba1a1d8f6dcf9d11d5f131b0c30f59e2"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcCombiMap.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/calcCombiMap.m",
           "sha256": "e803d9e9804c3da3a38278071a21c400307d2e2d8bc4bccf3f91b7a5f15703d9"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMap.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMap.m",
           "sha256": "718d300e83370717bb836ebf670732eea725bd4997ad82ea9d430bbd8e9e6040"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBP.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapBP.m",
           "sha256": "aee058ceb1d8845ba0949d3c633cad6fcd92f3b0e3d079de321b233e6fb80a8a"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m",
           "sha256": "6ddd07ca226b18c256c62d14729495ba35e6959e459930c7e140f8297c572a32"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapFFT.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapFFT.m",
           "sha256": "cf14dec6086db4d8469b9f90a1878712a4aa32cbf65d7ef0de9a83d9491ec8a0"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getErds.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/getErds.m",
           "sha256": "198585722e3a8495b14349b23bf5127d068667e6d01eb58268e85808bf9a712b"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getMontage.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/getMontage.m",
           "sha256": "7ba374e33e4865f6b432fa3005beae39a5abb3b4ed40d245804cdc7f084f0a88"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotAveVar.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/plotAveVar.m",
           "sha256": "de69fc24f6e6dbfc21e5f4f833f9de010b05fe64bca890ed74f70235b397cfa6"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotCombiMap.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/plotCombiMap.m",
           "sha256": "e9326f8b0a0cdfa35687d622a601a4860c615aecbda46581c2469b9fcc6da30c"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsDiff.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsDiff.m",
           "sha256": "f56d200b27f454dddd7b78286692c3c3f00dd834332edc94fc5db5b1628d79d2"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsMap.m",
           "sha256": "fb1f0626ac6ab10eccb70d983c80254d8443686d12ac3e17e6cac0245345c574"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap2.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsMap2.m",
           "sha256": "5c9ee3b5a5bd831eab54d1b90644ae2a7403780afa49d9d1b2c1e7f73e89b217"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/prepareData.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/prepareData.m",
           "sha256": "32dcb1789659b08b3aa335a6abdb944333f08a35c966ea19939c040571721bd6"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/scriptERDS.m",
           "sha256": "bfae5bc2e19372fd4816249b83c373a946c4c454edb6c2531e74188ec4872d6d"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS_new.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/scriptERDS_new.m",
           "sha256": "606912b1114a52f97a00cc172726fbc46d16d4d26efcf29588cfccf836ee4972"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/select_artifacts.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/select_artifacts.m",
           "sha256": "d1999ceb847337cf7b7be87e3b3a2e2d52274160ab74fa26af60b08a470b0eb4"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/showErdsBands.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/showErdsBands.m",
           "sha256": "812db678475c26c1a293fad8a6932989305eab4050ef173df71e844fbc6d4d6d"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/sort_events.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/sort_events.m",
           "sha256": "eed6122ce33c149c4b7be7a93981eb647a0bf7e6ce6628ce443c9697e276a852"
         },
         {
-          "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/trigg.m",
+          "path": "matlab code/ERDS_maps/ERDS_maps/trigg.m",
           "sha256": "4ee9b6db62b03b1b40cca5f2b1c2a4fb75aecd463b49e5bc6975a682522f12c1"
         },
         {
-          "path": "data/Recordings/Processing/gtec_pipeline_eeg.m",
+          "path": "matlab code/gtec_pipeline_eeg.m",
           "sha256": "833f03ee81bfcbb88637947cc24d6e2a85bf7505b60b86b0c6c4f6a8006b59b0"
         },
         {
-          "path": "data/Recordings/Processing/lda_predict.m",
+          "path": "matlab code/lda_predict.m",
           "sha256": "68542af40fe1fc1416c420608271d0b7aa9040602456f9e88dd247a3f1c90ed4"
         },
         {
-          "path": "data/Recordings/Processing/lda_train.m",
+          "path": "matlab code/lda_train.m",
           "sha256": "614b3be6d8346e7a06477f217e9ee092fb976ab98548e6b7610d00fcd4ea10d1"
         },
         {
-          "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf.m",
+          "path": "matlab code/load_xdf-1.11/load_xdf.m",
           "sha256": "31bd2d32e6516308a0c61daafad8021628de28f7229190e8d84549bfe912557c"
         },
         {
-          "path": "data/Recordings/Processing/pop_prop_extended.m",
+          "path": "matlab code/pop_prop_extended.m",
           "sha256": "ee157d8c893a4263833783307c21910947b4eb4af9b35c172de16e228ef9e54b"
         },
         {
-          "path": "data/Recordings/Processing/pop_viewprops.m",
+          "path": "matlab code/pop_viewprops.m",
           "sha256": "bd321681be589c45edfd771719fc9f52e6a6752b8afcdfbde0b531476b046ad8"
         },
         {
-          "path": "data/Recordings/Processing/QIS.m",
+          "path": "matlab code/QIS.m",
           "sha256": "a44947f0d9c87ecd7b2e71fab005e7ce48663e74ad97c3db130ff7049a8cc40c"
         },
         {
-          "path": "data/Recordings/Processing/remove50.m",
+          "path": "matlab code/remove50.m",
           "sha256": "2f02722aa4566b2defc848834dacf417e8e498ceb19399ee0f778ac88c6bef13"
         },
         {
-          "path": "data/Recordings/Processing/scrollplot.m",
+          "path": "matlab code/scrollplot.m",
           "sha256": "c212de77415871e0b293db98238739b41a70d2e74e1a32795fab1fe11ba03897"
         },
         {
-          "path": "data/Recordings/Processing/statsOfMeasure.m",
+          "path": "matlab code/statsOfMeasure.m",
           "sha256": "36656fe98d7025aea06f862068182c3174b2855d0beba070359debcf036c9098"
         },
         {
-          "path": "data/Recordings/Processing/subtightplot.m",
+          "path": "matlab code/subtightplot.m",
           "sha256": "9e4d4d5ddc0903cf5f96ff618fbf4029d199c8f9bf1f1771ef461abc6db9fb32"
         },
         {
           "path": "reports/report_codice_matlab.md",
-          "sha256": "6c87ca2a2e2fdd413443ea47272e25cef4e6412445d18fd59d3290467934b40c"
+          "sha256": "b52bb3dfbc0ecd234d118c9254381696196894dde33432192ee54715bb504944"
         },
         {
           "path": "reports/matlab_code_inventory.json",
-          "sha256": "60294ebed27fbbe5cacd79a5f847b174f762721abecb3b66e8722d74afdbaed2"
+          "sha256": "05fa6e16cad086d7daa8549605ceb2bb865a0cc4d3513c5d346b467e2efb781a"
+        },
+        {
+          "path": "code/EMG_preproc.m",
+          "sha256": "77c6f931beb3fa973abea59c29cf7e5f4455eaf8d1e2a90b17cd000c31d151f1"
         }
       ]
     },
@@ -249,7 +253,7 @@
     },
     {
       "page": "sources/progetto-python.md",
-      "ingested": "2026-11-18",
+      "ingested": "2026-11-24",
       "files": [
         {
           "path": "main.py",
@@ -257,7 +261,7 @@
         },
         {
           "path": "pyproject.toml",
-          "sha256": "9aa042a96a464b1dbe1d5fba6c6a7cceed309216a651911f1d627dc19d52026d"
+          "sha256": "6903448030dfa7fdd7778875e88ef36e3161594de3c1fef5b2f08e55a4e35a5d"
         },
         {
           "path": ".python-version",
@@ -265,38 +269,38 @@
         },
         {
           "path": "uv.lock",
-          "sha256": "5c9630cebe59ad3e4742b4aaaee7a5dfd14d507d7093d584af7e3f96a4cd3c90"
+          "sha256": "3e87e2db7d3fe4b4cacb72796be3960fbd4a14e8865885dca4db314d15317003"
         },
         {
           "path": "README.md",
-          "sha256": "5d8a3398a4ab1eb91b71f239b276c0d70e4c6bceeac8820973fbac8f425eeb1c"
+          "sha256": "e674087362b946cdd0d7fa08fdbe27992c1ef6fda94a71ae83878e1f8360929a"
         },
         {
-          "path": "classification/main.py",
-          "sha256": "f20cbdb59f8adf3f9b4c5ee42f3df7d5724ab7e22ceef062b6be7a9d6f53dc26"
+          "path": "code/main.py",
+          "sha256": "c29777474d77839533345879aca50f4ccd3f723f75d3f1a4bbd2f88ddb17f40f"
         },
         {
-          "path": "classification/features.py",
-          "sha256": "000804108dd316b117d07866fa4301965c3cef9ca4c0894f79e1435051a7b71b"
+          "path": "code/features.py",
+          "sha256": "d0a57bf7a9decda8a1736e92f780f6ea8ab3ce579e4821053618ceb31976e1e1"
         },
         {
-          "path": "classification/slda.py",
-          "sha256": "6863218eb98ba7761b19692d97d8dff2fd09a0ca01d80ac4aa4e3c42664fa807"
+          "path": "code/slda.py",
+          "sha256": "e2d8b600f0c299fa5baeb24339ddd94263c3ca1df36c006d8dc5518345eca983"
         },
         {
-          "path": "classification/plots.py",
-          "sha256": "dc9dd67251a69e720c7f2770abd280f2075e570e5b145bbed470a81632141cf7"
+          "path": "code/plots.py",
+          "sha256": "9adcf9ada039d4a4716cc5de57a4417c5d4b64f4db211afae22973408a86b266"
         },
         {
-          "path": "classification/mat_data.py",
-          "sha256": "166aa40bc15a137b7f0bf009d880f068dd84955ff0b5423f85e3e5e4237d4d19"
+          "path": "code/mat_data.py",
+          "sha256": "b99be267367676b9c200553b12c48ffe57c8b5accc061ad265573f9e2ba32107"
         },
         {
           "path": "tests/test_mat_classification.py",
-          "sha256": "8dfd6cfefca7f2e89ad61c4ab4192710f3c346f38789515d2cb496d451da95e8"
+          "sha256": "181da2f801d55ce207efef1e442f1b89e960e11ed34d8e68d9a0c692e3d7bc71"
         },
         {
-          "path": "data/Recordings/Processing/locs.ced",
+          "path": "matlab code/locs.ced",
           "sha256": "eac747bc01eaf49b2aa58787f026683967fc160b828aca571b79541a13a03cde"
         }
       ]

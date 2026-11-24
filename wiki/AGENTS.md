@@ -8,8 +8,8 @@ storia delle operazioni. Il modello di partenza è descritto nella
 
 ## Strati e confini
 
-- **Originali:** `docs/` e `data/Recordings/`, comprese le note e il codice MATLAB
-  distribuito. Leggerli senza modificarli, spostarli o duplicarli per la wiki.
+- **Originali:** `docs/`, `data/` e `matlab code/`, comprese le note.
+  Leggerli senza modificarli, spostarli o duplicarli per la wiki.
   Nuove fonti documentali vanno in `docs/`; nuovi dataset restano in `data/`.
 - **Artefatti derivati:** `reports/` e il codice Python del progetto. Sono fonti
   locali aggiornabili dai rispettivi workflow, non nuovi originali immutabili.
@@ -25,7 +25,7 @@ Ogni pagina, tranne `AGENTS.md`, inizia con questo frontmatter YAML piatto:
 ```yaml
 ---
 type: concept
-updated: 2026-11-17
+updated: 2026-11-23
 status: active
 ---
 ```

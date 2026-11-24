@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-11-17",
-  "scope": "All distributed MATLAB .m files under data/Recordings/Processing",
+  "scope": "All distributed MATLAB .m files under matlab code",
   "method": "Static source reading, source inventory and report coverage checks; no signal audit or classification",
   "matlab_checkcode": {
     "startup_attempted": true,
@@ -18,7 +18,7 @@
   },
   "files": [
     {
-      "path": "data/Recordings/Processing/classifydata.m",
+      "path": "matlab code/classifydata.m",
       "bytes": 8546,
       "lines": 206,
       "sha256": "0979aa52913707bd75b2b397381acb1b6aa646d8b3a1197323ae01204ef7a745",
@@ -63,7 +63,7 @@
       "report_section": "M03"
     },
     {
-      "path": "data/Recordings/Processing/classifydata_bp2.m",
+      "path": "matlab code/classifydata_bp2.m",
       "bytes": 4995,
       "lines": 149,
       "sha256": "a1611077f0bd66ca151f05d22eddcc94c2aae2b00097db18093cf027dd92bd06",
@@ -112,7 +112,7 @@
       "report_section": "M05"
     },
     {
-      "path": "data/Recordings/Processing/classifydata_emg.m",
+      "path": "matlab code/classifydata_emg.m",
       "bytes": 5645,
       "lines": 154,
       "sha256": "b55a1c1c0bee7c22dae12095b7e7a6e9b484d39d6bf0fb917047ee895b963011",
@@ -157,7 +157,7 @@
       "report_section": "M04"
     },
     {
-      "path": "data/Recordings/Processing/classifydata_emg_eeg.m",
+      "path": "matlab code/classifydata_emg_eeg.m",
       "bytes": 5176,
       "lines": 145,
       "sha256": "54b2e0df56321a4d73c283fb2791393c49e1c033b21ddf4ccc48bb4624116644",
@@ -190,7 +190,7 @@
       "report_section": "M06"
     },
     {
-      "path": "data/Recordings/Processing/cohensKappa.m",
+      "path": "matlab code/cohensKappa.m",
       "bytes": 417,
       "lines": 10,
       "sha256": "b855c704776b8ebf9c7c2deda89779581bd9eeb616dfa01ff40d5ae97b2fe137",
@@ -207,7 +207,7 @@
       "report_section": "M11"
     },
     {
-      "path": "data/Recordings/Processing/combine_data2.m",
+      "path": "matlab code/combine_data2.m",
       "bytes": 25899,
       "lines": 830,
       "sha256": "07ae5d47dfb514926d311fc4ba65682f2a580b27b26c5d93c099bb9b01a1cab4",
@@ -219,7 +219,7 @@
       "report_section": "M02"
     },
     {
-      "path": "data/Recordings/Processing/ERDS.m",
+      "path": "matlab code/ERDS.m",
       "bytes": 1646,
       "lines": 61,
       "sha256": "931b2a4ffff15c59c610c2284368920629099aa1806184bf1c91a5b99ea15333",
@@ -231,7 +231,7 @@
       "report_section": "M14"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_merge.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/band_merge.m",
       "bytes": 3943,
       "lines": 111,
       "sha256": "0de4eb9b4aa33c43d51baeadcf9f43e82e9e47aef2c87d75337db1f8d4397701",
@@ -248,7 +248,7 @@
       "report_section": "M29"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/band_selection.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/band_selection.m",
       "bytes": 6586,
       "lines": 194,
       "sha256": "64439fc35de280d5006c7eb66c9cb62efa3d3035452f5f1a0ce4cdecc213bc06",
@@ -265,7 +265,7 @@
       "report_section": "M28"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/bootts.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/bootts.m",
       "bytes": 3660,
       "lines": 101,
       "sha256": "8032ca01db4665cc0254098ef98e09bb76ff82de543f148debc64fc3062ceafd",
@@ -282,7 +282,7 @@
       "report_section": "M20"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcAveVar.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcAveVar.m",
       "bytes": 6418,
       "lines": 187,
       "sha256": "474c014176bc67c2cb1a91c0ba9922a1ba1a1d8f6dcf9d11d5f131b0c30f59e2",
@@ -299,7 +299,7 @@
       "report_section": "M21"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcCombiMap.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcCombiMap.m",
       "bytes": 8251,
       "lines": 183,
       "sha256": "e803d9e9804c3da3a38278071a21c400307d2e2d8bc4bccf3f91b7a5f15703d9",
@@ -316,7 +316,7 @@
       "report_section": "M22"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMap.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMap.m",
       "bytes": 12283,
       "lines": 305,
       "sha256": "718d300e83370717bb836ebf670732eea725bd4997ad82ea9d430bbd8e9e6040",
@@ -333,7 +333,7 @@
       "report_section": "M15"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBP.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapBP.m",
       "bytes": 13593,
       "lines": 287,
       "sha256": "aee058ceb1d8845ba0949d3c633cad6fcd92f3b0e3d079de321b233e6fb80a8a",
@@ -350,7 +350,7 @@
       "report_section": "M16"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m",
       "bytes": 14351,
       "lines": 291,
       "sha256": "6ddd07ca226b18c256c62d14729495ba35e6959e459930c7e140f8297c572a32",
@@ -367,7 +367,7 @@
       "report_section": "M17"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapFFT.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/calcErdsMapFFT.m",
       "bytes": 12686,
       "lines": 270,
       "sha256": "cf14dec6086db4d8469b9f90a1878712a4aa32cbf65d7ef0de9a83d9491ec8a0",
@@ -384,7 +384,7 @@
       "report_section": "M18"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getErds.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/getErds.m",
       "bytes": 4109,
       "lines": 137,
       "sha256": "198585722e3a8495b14349b23bf5127d068667e6d01eb58268e85808bf9a712b",
@@ -401,7 +401,7 @@
       "report_section": "M19"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/getMontage.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/getMontage.m",
       "bytes": 8456,
       "lines": 236,
       "sha256": "7ba374e33e4865f6b432fa3005beae39a5abb3b4ed40d245804cdc7f084f0a88",
@@ -418,7 +418,7 @@
       "report_section": "M31"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotAveVar.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotAveVar.m",
       "bytes": 8765,
       "lines": 219,
       "sha256": "de69fc24f6e6dbfc21e5f4f833f9de010b05fe64bca890ed74f70235b397cfa6",
@@ -435,7 +435,7 @@
       "report_section": "M26"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotCombiMap.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotCombiMap.m",
       "bytes": 12008,
       "lines": 299,
       "sha256": "e9326f8b0a0cdfa35687d622a601a4860c615aecbda46581c2469b9fcc6da30c",
@@ -452,7 +452,7 @@
       "report_section": "M27"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsDiff.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsDiff.m",
       "bytes": 16533,
       "lines": 423,
       "sha256": "f56d200b27f454dddd7b78286692c3c3f00dd834332edc94fc5db5b1628d79d2",
@@ -481,7 +481,7 @@
       "report_section": "M25"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsMap.m",
       "bytes": 13149,
       "lines": 343,
       "sha256": "fb1f0626ac6ab10eccb70d983c80254d8443686d12ac3e17e6cac0245345c574",
@@ -502,7 +502,7 @@
       "report_section": "M23"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap2.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/plotErdsMap2.m",
       "bytes": 9816,
       "lines": 262,
       "sha256": "5c9ee3b5a5bd831eab54d1b90644ae2a7403780afa49d9d1b2c1e7f73e89b217",
@@ -519,7 +519,7 @@
       "report_section": "M24"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/prepareData.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/prepareData.m",
       "bytes": 2277,
       "lines": 48,
       "sha256": "32dcb1789659b08b3aa335a6abdb944333f08a35c966ea19939c040571721bd6",
@@ -531,7 +531,7 @@
       "report_section": "M35"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/scriptERDS.m",
       "bytes": 4176,
       "lines": 129,
       "sha256": "bfae5bc2e19372fd4816249b83c373a946c4c454edb6c2531e74188ec4872d6d",
@@ -543,7 +543,7 @@
       "report_section": "M36"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS_new.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/scriptERDS_new.m",
       "bytes": 5329,
       "lines": 146,
       "sha256": "606912b1114a52f97a00cc172726fbc46d16d4d26efcf29588cfccf836ee4972",
@@ -555,7 +555,7 @@
       "report_section": "M37"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/select_artifacts.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/select_artifacts.m",
       "bytes": 2441,
       "lines": 58,
       "sha256": "d1999ceb847337cf7b7be87e3b3a2e2d52274160ab74fa26af60b08a470b0eb4",
@@ -572,7 +572,7 @@
       "report_section": "M34"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/showErdsBands.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/showErdsBands.m",
       "bytes": 610,
       "lines": 14,
       "sha256": "812db678475c26c1a293fad8a6932989305eab4050ef173df71e844fbc6d4d6d",
@@ -589,7 +589,7 @@
       "report_section": "M30"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/sort_events.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/sort_events.m",
       "bytes": 1454,
       "lines": 39,
       "sha256": "eed6122ce33c149c4b7be7a93981eb647a0bf7e6ce6628ce443c9697e276a852",
@@ -606,7 +606,7 @@
       "report_section": "M33"
     },
     {
-      "path": "data/Recordings/Processing/ERDS_maps/ERDS_maps/trigg.m",
+      "path": "matlab code/ERDS_maps/ERDS_maps/trigg.m",
       "bytes": 2367,
       "lines": 70,
       "sha256": "4ee9b6db62b03b1b40cca5f2b1c2a4fb75aecd463b49e5bc6975a682522f12c1",
@@ -623,7 +623,7 @@
       "report_section": "M32"
     },
     {
-      "path": "data/Recordings/Processing/gtec_pipeline_eeg.m",
+      "path": "matlab code/gtec_pipeline_eeg.m",
       "bytes": 19754,
       "lines": 622,
       "sha256": "833f03ee81bfcbb88637947cc24d6e2a85bf7505b60b86b0c6c4f6a8006b59b0",
@@ -640,7 +640,7 @@
       "report_section": "M01"
     },
     {
-      "path": "data/Recordings/Processing/lda_predict.m",
+      "path": "matlab code/lda_predict.m",
       "bytes": 1340,
       "lines": 36,
       "sha256": "68542af40fe1fc1416c420608271d0b7aa9040602456f9e88dd247a3f1c90ed4",
@@ -657,7 +657,7 @@
       "report_section": "M09"
     },
     {
-      "path": "data/Recordings/Processing/lda_train.m",
+      "path": "matlab code/lda_train.m",
       "bytes": 3799,
       "lines": 112,
       "sha256": "614b3be6d8346e7a06477f217e9ee092fb976ab98548e6b7610d00fcd4ea10d1",
@@ -674,7 +674,7 @@
       "report_section": "M07"
     },
     {
-      "path": "data/Recordings/Processing/load_xdf-1.11/load_xdf.m",
+      "path": "matlab code/load_xdf-1.11/load_xdf.m",
       "bytes": 37193,
       "lines": 799,
       "sha256": "31bd2d32e6516308a0c61daafad8021628de28f7229190e8d84549bfe912557c",
@@ -727,7 +727,7 @@
       "report_section": "M13"
     },
     {
-      "path": "data/Recordings/Processing/pop_prop_extended.m",
+      "path": "matlab code/pop_prop_extended.m",
       "bytes": 32040,
       "lines": 754,
       "sha256": "ee157d8c893a4263833783307c21910947b4eb4af9b35c172de16e228ef9e54b",
@@ -756,7 +756,7 @@
       "report_section": "M39"
     },
     {
-      "path": "data/Recordings/Processing/pop_viewprops.m",
+      "path": "matlab code/pop_viewprops.m",
       "bytes": 24857,
       "lines": 627,
       "sha256": "bd321681be589c45edfd771719fc9f52e6a6752b8afcdfbde0b531476b046ad8",
@@ -841,7 +841,7 @@
       "report_section": "M38"
     },
     {
-      "path": "data/Recordings/Processing/QIS.m",
+      "path": "matlab code/QIS.m",
       "bytes": 4240,
       "lines": 78,
       "sha256": "a44947f0d9c87ecd7b2e71fab005e7ce48663e74ad97c3db130ff7049a8cc40c",
@@ -858,7 +858,7 @@
       "report_section": "M08"
     },
     {
-      "path": "data/Recordings/Processing/remove50.m",
+      "path": "matlab code/remove50.m",
       "bytes": 277,
       "lines": 8,
       "sha256": "2f02722aa4566b2defc848834dacf417e8e498ceb19399ee0f778ac88c6bef13",
@@ -875,7 +875,7 @@
       "report_section": "M12"
     },
     {
-      "path": "data/Recordings/Processing/scrollplot.m",
+      "path": "matlab code/scrollplot.m",
       "bytes": 10374,
       "lines": 316,
       "sha256": "c212de77415871e0b293db98238739b41a70d2e74e1a32795fab1fe11ba03897",
@@ -920,7 +920,7 @@
       "report_section": "M40"
     },
     {
-      "path": "data/Recordings/Processing/statsOfMeasure.m",
+      "path": "matlab code/statsOfMeasure.m",
       "bytes": 491,
       "lines": 20,
       "sha256": "36656fe98d7025aea06f862068182c3174b2855d0beba070359debcf036c9098",
@@ -937,7 +937,7 @@
       "report_section": "M10"
     },
     {
-      "path": "data/Recordings/Processing/subtightplot.m",
+      "path": "matlab code/subtightplot.m",
       "bytes": 3085,
       "lines": 59,
       "sha256": "9e4d4d5ddc0903cf5f96ff618fbf4029d199c8f9bf1f1771ef461abc6db9fb32",

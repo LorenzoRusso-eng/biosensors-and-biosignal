@@ -1,6 +1,6 @@
 ---
 type: source
-updated: 2026-11-17
+updated: 2026-11-23
 status: active
 ---
 
@@ -15,8 +15,9 @@ stata rieseguita durante la creazione della wiki.
 
 ## Evidenze dello snapshot
 
-- `data/` contiene 99 file per 11.376.461.366 byte, inclusi 21 XDF, 18 MAT di
-  epoche e un MAT colormap. Non sono 19 MAT di registrazioni.
+- L'audit ha censito 99 file per 11.376.461.366 byte, oggi in `data/` e
+  `matlab code/`. Comprendono 21 XDF e 18 MAT di epoche. Il MAT
+  `erdscolormap.mat` appartiene al toolbox ERDS.
 - I MAT per Sub1-Sub9 comprendono 2.550 epoche EEG, 2.250 EMG `env` e 1.942 EMG
   `envrm`; Sub10 non dispone di MAT estratti.
 - Gli stream EMG di Sub2/block2 e Sub4/block1 sono vuoti.
@@ -35,8 +36,9 @@ controlli di numerosità e statistiche. Per XDF abilita la sincronizzazione degl
 orologi e disabilita il dejitter. La conservazione dei soli estremi dei chunk
 numerici avviene dopo le statistiche complete; i marker sono conservati.
 
-Nel JSON, `files` identifica file, dimensioni e hash; `generated_at_utc`,
-`versions` e `method` descrivono la scansione. Il report interpreta lo snapshot
+Nel JSON, `files` riporta i percorsi attuali, le dimensioni e gli hash della
+scansione del 12 novembre. `generated_at_utc`, `versions` e `method`
+descrivono la scansione. Il report interpreta lo snapshot
 e non viene rigenerato automaticamente dallo script.
 
 Il report documenta una simulazione dello screening EEG CAR/±100 con 213 trial

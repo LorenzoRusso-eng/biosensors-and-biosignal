@@ -1,8 +1,9 @@
 # Report sul codice MATLAB: cosa fa, come e perché
 
 **Data:** 17 novembre 2026. **Ambito:** tutti i 41 file `.m` presenti in
-`data/Recordings/Processing/`, comprese le sottocartelle: 9.338 righe e
-363.035 byte. Il censimento con hash è nell'[inventario del codice](matlab_code_inventory.json).
+`matlab code/`, comprese le sottocartelle: 9.338 righe e
+363.035 byte. L'[inventario del codice](matlab_code_inventory.json) riporta i
+percorsi attuali e gli hash rilevati il 17 novembre.
 
 Il documento è diviso nelle due parti richieste. La prima ricostruisce il
 progetto e il ruolo di ogni file; la seconda entra nelle scelte dei singoli
@@ -45,7 +46,7 @@ L'ordine delle classi è fissato da `phonemes`: 1 = /sh/ («ship»), 2 = /ee/
 L'eventuale sesta voce «all trials» serve per grafici aggregati: non è una
 sesta classe di classificazione. I nomi `ind_loud` non dimostrano che il
 codice distingua produzioni sonore e silenziose: le etichette utilizzate
-sono i numeri 1–5. Fonte: [combine_data2.m](../data/Recordings/Processing/combine_data2.m),
+sono i numeri 1–5. Fonte: [combine_data2.m](../matlab%20code/combine_data2.m),
 righe 14 e 284–293.
 
 La domanda operativa dei classificatori è: **quanto il segnale contenuto in
@@ -100,9 +101,9 @@ Le matrici di epoche hanno assi **canali × campioni × trial**. I classificator
 le trasformano in **trial × feature**, perché ogni trial è un'osservazione.
 Nel toolbox ERDS il segnale continuo è invece **campioni × canali**: le
 trasposizioni non sono accessorie, stabiliscono lungo quale asse si filtra.
-Fonti: [gtec_pipeline_eeg.m](../data/Recordings/Processing/gtec_pipeline_eeg.m),
-righe 28–33, 100–151; [classifydata.m](../data/Recordings/Processing/classifydata.m),
-righe 91–100; [calcErdsMap.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMap.m),
+Fonti: [gtec_pipeline_eeg.m](../matlab%20code/gtec_pipeline_eeg.m),
+righe 28–33, 100–151; [classifydata.m](../matlab%20code/classifydata.m),
+righe 91–100; [calcErdsMap.m](../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMap.m),
 documentazione degli ingressi.
 
 Le unità dei raw sono dichiarate nei metadati e interpretate dalla pipeline
@@ -140,7 +141,7 @@ Per attribuire superiorità a una scelta servirebbe un confronto sperimentale.
 
 ### 1.5 Censimento: ruolo generale e ragione di ogni file
 
-Tutti i percorsi seguenti sono sotto `data/Recordings/Processing/`. La colonna
+Tutti i percorsi seguenti sono sotto `matlab code/`. La colonna
 «perché» indica il contributo logico del file, non la prova che sia stato
 effettivamente usato per generare ogni MAT o figura disponibile.
 
@@ -254,7 +255,7 @@ cosa andrebbe verificato: i sorgenti originali non sono stati corretti.
 
 ### M01. gtec_pipeline_eeg.m — estrazione e preprocessing di un blocco
 
-**Sorgente:** [gtec_pipeline_eeg.m](../data/Recordings/Processing/gtec_pipeline_eeg.m).
+**Sorgente:** [gtec_pipeline_eeg.m](../matlab%20code/gtec_pipeline_eeg.m).
 È uno script, con effetti sul workspace e sulle figure. L'ingresso è un file
 `SubN/blockB.xdf` più un intermedio `DATAicacleanB.mat`; l'uscita operativa è
 un insieme di matrici di epoche in memoria. I salvataggi sono predisposti ma
@@ -350,8 +351,8 @@ essere verificate prima di usare questo helper diagnostico.
 
 ### M02. combine_data2.m — aggregazione, analisi per soggetto e figure
 
-**Sorgente:** [combine_data2.m](../data/Recordings/Processing/combine_data2.m).
-Le [note Processing](../data/Recordings/Processing/Anleitung.md) lo indicano
+**Sorgente:** [combine_data2.m](../matlab%20code/combine_data2.m).
+Le [note MATLAB](../matlab%20code/Anleitung.md) lo indicano
 come file principale. Usa epoche MAT già preparate, non registra nuovi dati.
 Produce strutture in memoria, messaggi di accuracy e figure; non c'è un
 salvataggio strutturato generale dei risultati attivi.
@@ -436,7 +437,7 @@ conviene leggere le istruzioni e non soltanto i titoli delle sezioni.
 
 ### M03. classifydata.m — LDA su campioni temporali
 
-**Sorgente:** [classifydata.m](../data/Recordings/Processing/classifydata.m).
+**Sorgente:** [classifydata.m](../matlab%20code/classifydata.m).
 Riceve `data`, etichette, una partizione CV, `win` in campioni,
 `original_data` e `Fs`; restituisce accuracy, accuracy con permutazione
 e una matrice `c_mat` che, nella versione attiva, rimane vuota.
@@ -476,7 +477,7 @@ L'eventuale riattivazione richiede anche verificare l'ordine dei reshape.
 
 ### M04. classifydata_emg.m — quattro feature dell'envelope
 
-**Sorgente:** [classifydata_emg.m](../data/Recordings/Processing/classifydata_emg.m),
+**Sorgente:** [classifydata_emg.m](../matlab%20code/classifydata_emg.m),
 righe 1–106 per la classificazione, 108–154 per gli helper. La funzione
 principale è dichiarata `classifydata`, diversamente dal nome del file:
 questa incongruenza va verificata e resa coerente nell'ambiente MATLAB.
@@ -520,7 +521,7 @@ quindi una visualizzazione e una confusione effettivamente calcolate.
 
 ### M05. classifydata_bp2.m — bandpower EEG a tempo fissato
 
-**Sorgente:** [classifydata_bp2.m](../data/Recordings/Processing/classifydata_bp2.m),
+**Sorgente:** [classifydata_bp2.m](../matlab%20code/classifydata_bp2.m),
 righe 30–75. Riceve epoche EEG, etichette, partizione, `win` in campioni
 e frequenza. Fissa `n=round(3.74*Fs)` ed estrae una sola finestra
 `n-win:n`: **non scorre tutta l'epoca**.
@@ -561,7 +562,7 @@ usati dalle chiamate attive.
 
 ### M06. classifydata_emg_eeg.m — fusione precoce delle feature
 
-**Sorgente:** [classifydata_emg_eeg.m](../data/Recordings/Processing/classifydata_emg_eeg.m).
+**Sorgente:** [classifydata_emg_eeg.m](../matlab%20code/classifydata_emg_eeg.m).
 Anche questo file dichiara la funzione principale con nome `classifydata`.
 Riceve due array di epoche, una sola lista di etichette e una sola
 partizione: presuppone quindi che i trial siano già accoppiati e nello
@@ -605,7 +606,7 @@ cambiando il significato del risultato aggregato.
 
 ### M07. lda_train.m — stima dei discriminanti lineari
 
-**Sorgente:** [lda_train.m](../data/Recordings/Processing/lda_train.m),
+**Sorgente:** [lda_train.m](../matlab%20code/lda_train.m),
 righe 25–108. Riceve osservazioni × feature ed etichette. Le opzioni
 predefinite sono `CovEstMethod='shrinkage'` e priori `equally`.
 Restituisce pesi e ordine delle etichette nel modello.
@@ -648,7 +649,7 @@ condizionamento della matrice. Il commento di dipendenza da
 
 ### M08. QIS.m — quadratic-inverse shrinkage
 
-**Sorgente:** [QIS.m](../data/Recordings/Processing/QIS.m),
+**Sorgente:** [QIS.m](../matlab%20code/QIS.m),
 righe 50–78; autore e licenza sono riportati nel file originale.
 Riceve una matrice `Y` con osservazioni sulle righe e variabili sulle
 colonne. Restituisce una matrice quadrata regolarizzata.
@@ -685,7 +686,7 @@ non risolve errori di etichetta, leakage o allineamento temporale.
 
 ### M09. lda_predict.m — punteggi, classi e probabilità
 
-**Sorgente:** [lda_predict.m](../data/Recordings/Processing/lda_predict.m),
+**Sorgente:** [lda_predict.m](../matlab%20code/lda_predict.m),
 righe 14–34. Aggiunge una colonna di uno alle feature e moltiplica
 per i coefficienti del modello, ottenendo un punteggio per classe.
 Sceglie il massimo e riconverte l'indice nell'etichetta originale:
@@ -708,7 +709,7 @@ espliciti sul numero e sull'ordine delle feature ricevute.
 
 ### M10. statsOfMeasure.m — accuracy e quantità one-vs-rest
 
-**Sorgente:** [statsOfMeasure.m](../data/Recordings/Processing/statsOfMeasure.m).
+**Sorgente:** [statsOfMeasure.m](../matlab%20code/statsOfMeasure.m).
 Per ogni classe ricava TP dalla diagonale, FN dalla riga, FP dalla
 colonna e TN dagli altri elementi. Righe e colonne sono interpretate
 coerentemente con `confusionmat(Ytest,Ypred)`: vero e predetto.
@@ -730,7 +731,7 @@ non una procedura di validazione o di scelta del modello.
 
 ### M11. cohensKappa.m — accordo corretto per i marginali
 
-**Sorgente:** [cohensKappa.m](../data/Recordings/Processing/cohensKappa.m).
+**Sorgente:** [cohensKappa.m](../matlab%20code/cohensKappa.m).
 Normalizza la matrice di confusione per il totale, ne ricava le
 proporzioni marginali vere `r` e predette `s` e costruisce
 l'accordo atteso dall'indipendenza come prodotto esterno `r*s`.
@@ -748,7 +749,7 @@ quali fonemi vengano confusi: serve la matrice di confusione.
 
 ### M12. remove50.m — notch di rete e armoniche
 
-**Sorgente:** [remove50.m](../data/Recordings/Processing/remove50.m).
+**Sorgente:** [remove50.m](../matlab%20code/remove50.m).
 Riceve il segnale e `Fs`; per ogni intero di
 `1:((Fs/2)/50)-1` progetta un bandstop IIR Butterworth con
 `FilterOrder=2` e frequenze di metà potenza `50*i-1` e `50*i+1`
@@ -774,7 +775,7 @@ corti per `filtfilt` o frequenze di campionamento incompatibili.
 
 ### M13. load_xdf-1.11/load_xdf.m — lettura e tempo degli stream
 
-**Sorgente:** [load_xdf.m](../data/Recordings/Processing/load_xdf-1.11/load_xdf.m).
+**Sorgente:** [load_xdf.m](../matlab%20code/load_xdf-1.11/load_xdf.m).
 È un importatore generale, distinto dalle scelte scientifiche
 sui fonemi. Restituisce un cell array di stream con metadati,
 serie canali × campioni e timestamp, più l'header del file.
@@ -826,7 +827,7 @@ dimensioni e copertura temporale.
 
 ### M14. ERDS.m — frammento applicativo delle mappe
 
-**Sorgente:** [ERDS.m](../data/Recordings/Processing/ERDS.m).
+**Sorgente:** [ERDS.m](../matlab%20code/ERDS.m).
 Dipende da `dat`, `Fs` e `labels` già esistenti nel workspace.
 Concatena le epoche in un continuo campioni × canali e crea
 un trigger all'inizio di ciascuna epoca. Tutti i trial ricevono
@@ -855,7 +856,7 @@ attenzione alle discontinuità fra trial.
 
 ### M15. calcErdsMap.m — interfaccia e configurazione ERDS
 
-**Sorgente:** [calcErdsMap.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMap.m),
+**Sorgente:** [calcErdsMap.m](../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMap.m),
 righe 116–305. Riceve segnale campioni × canali, header con
 `TRIG`, `SampleRate` e `Classlabel`, tempi `[inizio,passo,fine]`
 in secondi e intervalli di frequenza. Il passo zero richiede
@@ -901,7 +902,7 @@ solo il primo e l'ultimo.
 
 ### M16. calcErdsMapBP.m — potenza mediante banco di filtri
 
-**Sorgente:** [calcErdsMapBP.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBP.m),
+**Sorgente:** [calcErdsMapBP.m](../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMapBP.m),
 righe 83–287. Per ciascun centro di frequenza crea bordi
 `centro ± larghezza/2`. Con `[5,30]`, larghezza 2 Hz e passo
 1 Hz produce 26 centri, i cui filtri coprono complessivamente
@@ -950,7 +951,7 @@ effettiva imposta dai filtri e dallo smoothing.
 
 ### M17. calcErdsMapBPcustom.m — baseline da trigger separati
 
-**Sorgente:** [calcErdsMapBPcustom.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m).
+**Sorgente:** [calcErdsMapBPcustom.m](../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMapBPcustom.m).
 Riprende il metodo BP, ma estrae periodi di riferimento da
 `h.ref_trig` e dall'intervallo `ref`, righe 151–176. Con
 `refmethod='custom'` media la potenza di quei segmenti e la
@@ -982,7 +983,7 @@ completo fra wrapper, nome funzione e header.
 
 ### M18. calcErdsMapFFT.m — mappe con finestre spettrali
 
-**Sorgente:** [calcErdsMapFFT.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcErdsMapFFT.m),
+**Sorgente:** [calcErdsMapFFT.m](../matlab%20code/ERDS_maps/ERDS_maps/calcErdsMapFFT.m),
 righe 82–270. Estrae epoche, eventualmente allargate, sottrae
 la risposta media se richiesto e fa scorrere una finestra
 di Hann. La durata della finestra dipende dalla frequenza
@@ -1021,7 +1022,7 @@ richiesta da `wide_trials`; M32 può aggiungere NaN ai bordi.
 
 ### M19. getErds.m — una curva ERDS per banda
 
-**Sorgente:** [getErds.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/getErds.m),
+**Sorgente:** [getErds.m](../matlab%20code/ERDS_maps/ERDS_maps/getErds.m),
 righe 49–137. È un'interfaccia più vecchia e diretta: riceve
 durata del trial in secondi, banda, eventuali trial/classi,
 selezione degli artefatti, baseline e alpha. Applica un
@@ -1052,7 +1053,7 @@ o segmenti contaminati da NaN.
 
 ### M20. bootts.m — bootstrap t-percentile nel tempo
 
-**Sorgente:** [bootts.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/bootts.m).
+**Sorgente:** [bootts.m](../matlab%20code/ERDS_maps/ERDS_maps/bootts.m).
 Riceve una matrice trial × istanti. Per ogni istante estrae
 con reinserimento `B` insiemi di trial, calcola la media
 o, se richiesto, la mediana dei resample, ne standardizza
@@ -1084,7 +1085,7 @@ vanno validate prima di usare il file per inferenza finale.
 
 ### M21. calcAveVar.m — risposta media e dispersione fra trial
 
-**Sorgente:** [calcAveVar.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcAveVar.m),
+**Sorgente:** [calcAveVar.m](../matlab%20code/ERDS_maps/ERDS_maps/calcAveVar.m),
 righe 66–187. Seleziona le classi, può applicare un FIR
 passa-banda progettato con ordine pari a `Fs`, estrae le
 epoche con M32 e ricompone una matrice trial × campioni
@@ -1111,7 +1112,7 @@ condizioni restano responsabilità del chiamante.
 
 ### M22. calcCombiMap.m — risultato comune per ERDS e media
 
-**Sorgente:** [calcCombiMap.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/calcCombiMap.m),
+**Sorgente:** [calcCombiMap.m](../matlab%20code/ERDS_maps/ERDS_maps/calcCombiMap.m),
 in particolare righe 178–183. Dopo i controlli sugli
 argomenti chiama `calcErdsMap` e `calcAveVar` sugli stessi
 segnali e tempi, passa a entrambe le opzioni e aggiunge
@@ -1134,7 +1135,7 @@ aggiunge una verifica statistica congiunta delle misure.
 
 ### M23. plotErdsMap.m — disegno e mascheramento delle mappe
 
-**Sorgente:** [plotErdsMap.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap.m).
+**Sorgente:** [plotErdsMap.m](../matlab%20code/ERDS_maps/ERDS_maps/plotErdsMap.m).
 Riceve una struttura già calcolata, può limitarne il tempo
 visibile e, quando sono presenti intervalli, conserva
 soltanto punti con entrambi i limiti sopra o sotto zero.
@@ -1167,7 +1168,7 @@ delle regioni, ma non è il percorso attivo.
 
 ### M24. plotErdsMap2.m — variante con montage e colormap
 
-**Sorgente:** [plotErdsMap2.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsMap2.m).
+**Sorgente:** [plotErdsMap2.m](../matlab%20code/ERDS_maps/ERDS_maps/plotErdsMap2.m).
 Dichiara la funzione principale con nome `plotErdsMap`,
 incongruente con il file. Svolge lo stesso ruolo grafico
 di M23 ma usa `r.montage`, se presente, oppure una
@@ -1192,7 +1193,7 @@ si riflettono direttamente nella figura e nelle note.
 
 ### M25. plotErdsDiff.m — differenze fra condizioni
 
-**Sorgente:** [plotErdsDiff.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotErdsDiff.m).
+**Sorgente:** [plotErdsDiff.m](../matlab%20code/ERDS_maps/ERDS_maps/plotErdsDiff.m).
 Anche qui il nome dichiarato è `plotErdsMap`, mentre
 il file viene richiamato come `plotErdsDiff`. Controlla
 uguaglianza di griglie temporali, bande, riferimento e
@@ -1231,7 +1232,7 @@ non garantisce.
 
 ### M26. plotAveVar.m — media e varianza nel tempo
 
-**Sorgente:** [plotAveVar.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotAveVar.m).
+**Sorgente:** [plotAveVar.m](../matlab%20code/ERDS_maps/ERDS_maps/plotAveVar.m).
 Per ogni canale crea due pannelli, uno per `average`
 e uno per `stdev.^2`. Usa il montage se disponibile,
 può ritagliare l'intervallo temporale e rende comuni
@@ -1257,7 +1258,7 @@ del campione, non una prova di classificabilità.
 
 ### M27. plotCombiMap.m — mappa, media e varianza insieme
 
-**Sorgente:** [plotCombiMap.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/plotCombiMap.m).
+**Sorgente:** [plotCombiMap.m](../matlab%20code/ERDS_maps/ERDS_maps/plotCombiMap.m).
 Richiede una struttura con entrambi i campi `ERDS`
 e `AveVar`, tipicamente ottenuta da M22. Per ciascun
 canale dedica circa due terzi dello spazio alla mappa
@@ -1283,7 +1284,7 @@ eventuali esclusioni compiute prima del calcolo.
 
 ### M28. band_selection.m — bande candidate dalle differenze ERDS
 
-**Sorgente:** [band_selection.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/band_selection.m),
+**Sorgente:** [band_selection.m](../matlab%20code/ERDS_maps/ERDS_maps/band_selection.m),
 righe 47–91 per il percorso attivo. Riceve due mappe,
 un'area minima in Hz·s ed eventuali intervalli di tempo
 e frequenza. Chiede a M25 differenze e maschere senza
@@ -1321,7 +1322,7 @@ maschera prodotta da M25.
 
 ### M29. band_merge.m — fusione e filtraggio delle bande
 
-**Sorgente:** [band_merge.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/band_merge.m),
+**Sorgente:** [band_merge.m](../matlab%20code/ERDS_maps/ERDS_maps/band_merge.m),
 righe 38–109. Riceve righe `[canale,min_Hz,max_Hz]`,
 una tolleranza fra bande e una larghezza minima.
 Confronta solo bande dello stesso canale, unisce
@@ -1346,7 +1347,7 @@ l'evidenza statistica delle bande selezionate.
 
 ### M30. showErdsBands.m — evidenziazione grafica delle bande
 
-**Sorgente:** [showErdsBands.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/showErdsBands.m).
+**Sorgente:** [showErdsBands.m](../matlab%20code/ERDS_maps/ERDS_maps/showErdsBands.m).
 Per ogni banda seleziona l'asse corrispondente al
 canale e disegna una patch trasparente, con alpha
 0,25, compresa fra i due bordi in Hz e larga quanto
@@ -1366,7 +1367,7 @@ canale e handle degli assi già validi.
 
 ### M31. getMontage.m — layout e laplaciano spaziale
 
-**Sorgente:** [getMontage.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/getMontage.m),
+**Sorgente:** [getMontage.m](../matlab%20code/ERDS_maps/ERDS_maps/getMontage.m),
 righe 66–236. Accetta un layout predefinito, per
 esempio `16ch`, `22ch` o `60ch`, oppure una matrice
 personalizzata. Le posizioni occupate rappresentano
@@ -1400,7 +1401,7 @@ per il solo uso della matrice in memoria.
 
 ### M32. trigg.m — segmentazione rispetto agli eventi
 
-**Sorgente:** [trigg.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/trigg.m).
+**Sorgente:** [trigg.m](../matlab%20code/ERDS_maps/ERDS_maps/trigg.m).
 Riceve un continuo campioni × canali, indici trigger,
 offset `pre` e `post` in **campioni**, più un eventuale
 gap. Ogni epoca include entrambi gli estremi e ha
@@ -1429,7 +1430,7 @@ dalla stessa acquisizione.
 
 ### M33. sort_events.m — eventi GDF ordinati e con durata
 
-**Sorgente:** [sort_events.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/sort_events.m).
+**Sorgente:** [sort_events.m](../matlab%20code/ERDS_maps/ERDS_maps/sort_events.m).
 Se gli eventi sono già in modalità 3, ordina insieme
 posizione, codice, canale e durata. Se sono in
 modalità 1, abbina eventi di inizio ai corrispondenti
@@ -1456,7 +1457,7 @@ semanticamente corretto.
 
 ### M34. select_artifacts.m — annotazioni di artefatto GDF
 
-**Sorgente:** [select_artifacts.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/select_artifacts.m).
+**Sorgente:** [select_artifacts.m](../matlab%20code/ERDS_maps/ERDS_maps/select_artifacts.m).
 Usa codice 768 per ricostruire gli intervalli di
 trial e codici 257–266 come annotazioni di artefatto.
 Per ciascun canale crea una traccia di occupazione
@@ -1486,7 +1487,7 @@ una prova di screening applicato ai MAT dei fonemi.
 
 ### M35. prepareData.m — modello d'uso del toolbox
 
-**Sorgente:** [prepareData.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/prepareData.m).
+**Sorgente:** [prepareData.m](../matlab%20code/ERDS_maps/ERDS_maps/prepareData.m).
 È dichiarato esplicitamente come template: legge
 `*.gdf` tramite `sload`, seleziona canali e classi,
 sostituisce NaN con zero e mostra tre percorsi:
@@ -1518,7 +1519,7 @@ calcolati con la nuova configurazione.
 
 ### M36. scriptERDS.m — esempio mano/piede con split temporale
 
-**Sorgente:** [scriptERDS.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS.m).
+**Sorgente:** [scriptERDS.m](../matlab%20code/ERDS_maps/ERDS_maps/scriptERDS.m).
 Legge GDF da `../raw_eeg/` tramite `gdf_multiread`,
 seleziona 13 canali ed eventi 770 e 771. Conserva
 circa i primi due terzi degli eventi di ciascuna
@@ -1557,7 +1558,7 @@ pronta per queste registrazioni dei fonemi.
 
 ### M37. scriptERDS_new.m — variante a tre classi motorie
 
-**Sorgente:** [scriptERDS_new.m](../data/Recordings/Processing/ERDS_maps/ERDS_maps/scriptERDS_new.m).
+**Sorgente:** [scriptERDS_new.m](../matlab%20code/ERDS_maps/ERDS_maps/scriptERDS_new.m).
 Estende M36 agli eventi 770, 771 e 769,
 interpretati nei titoli come mano destra, piede
 e mano sinistra. Prepara inizialmente uno split
@@ -1590,7 +1591,7 @@ verificato su dati indipendenti.
 
 ### M38. pop_viewprops.m — panoramica di canali e componenti ICA
 
-**Sorgente:** [pop_viewprops.m](../data/Recordings/Processing/pop_viewprops.m),
+**Sorgente:** [pop_viewprops.m](../matlab%20code/pop_viewprops.m),
 funzione principale righe 44–252. Riceve una struttura
 EEGLAB `EEG`, il tipo di oggetto da vedere e indici
 di canali o componenti. Se gli argomenti sono
@@ -1626,7 +1627,7 @@ non è chiamata dal flusso attivo di M01 o M02.
 
 ### M39. pop_prop_extended.m — ispezione approfondita di un oggetto
 
-**Sorgente:** [pop_prop_extended.m](../data/Recordings/Processing/pop_prop_extended.m).
+**Sorgente:** [pop_prop_extended.m](../matlab%20code/pop_prop_extended.m).
 Mostra per un canale o componente: posizione o
 topografia, attività scorrevole con eventi,
 ERP image, spettro tramite `spectopo` ed
@@ -1671,7 +1672,7 @@ ICA che ha prodotto i MAT mancanti.
 
 ### M40. scrollplot.m — serie temporale navigabile
 
-**Sorgente:** [scrollplot.m](../data/Recordings/Processing/scrollplot.m).
+**Sorgente:** [scrollplot.m](../matlab%20code/scrollplot.m).
 Riceve tempi, dati, durata visibile e possibili
 eventi, più handle di figura, asse e slider.
 Organizza una serie continua o un insieme di
@@ -1708,7 +1709,7 @@ etichette dei trial.
 
 ### M41. subtightplot.m — controllo di margini e spazi
 
-**Sorgente:** [subtightplot.m](../data/Recordings/Processing/subtightplot.m).
+**Sorgente:** [subtightplot.m](../matlab%20code/subtightplot.m).
 È un wrapper grafico: riceve righe, colonne,
 posizioni, gap e margini, calcola un
 rettangolo in coordinate normalizzate

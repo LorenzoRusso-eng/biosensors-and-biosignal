@@ -112,15 +112,13 @@ def bandpower_features(epochs: np.ndarray, fs: int, end: int, win: int) -> np.nd
 def fusion_ends(
     eeg_samples: int, emg_samples: int, eeg_fs: int, emg_fs: int, eeg_win: int, emg_win: int,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Costruisce gli indici da passare a `classifydata_emg_eeg.m` (righe 28–62).
+    """Trova gli estremi delle finestre complete a partire da un'origine comune.
 
-    Le due epoche di ingresso partono dallo stesso tempo. Il chiamante usa
-    tutti gli `n` EEG per cui entrambe le finestre sono complete. Manteniamo
-    il calcolo MATLAB a base uno `n_emg=round(n*Fsemg/Fseeg)` prima di
-    convertire gli estremi dei due segnali in indici Python.
+    Gli indici sono da zero. L'estremo fEMG è il campione più vicino allo
+    stesso tempo trascorso dall'inizio dell'epoca EEG.
     """
     eeg_ends = np.arange(eeg_win, eeg_samples)
-    emg_ends = np.floor((eeg_ends + 1) * emg_fs / eeg_fs + 0.5).astype(int) - 1
+    emg_ends = np.floor(eeg_ends * emg_fs / eeg_fs + 0.5).astype(int)
     complete = (emg_win <= emg_ends) & (emg_ends < emg_samples)
     return eeg_ends[complete], emg_ends[complete]
 

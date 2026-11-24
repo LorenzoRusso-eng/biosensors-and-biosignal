@@ -1,6 +1,6 @@
 ---
 type: synthesis
-updated: 2026-11-18
+updated: 2026-11-24
 status: active
 ---
 
@@ -39,9 +39,9 @@ evento. Sub2, Sub3 e Sub4 richiedono controlli specifici; i vettori EMG
 sovradimensionati non vanno corretti tagliandoli senza evidenza.
 
 La prima esecuzione Python aveva usato epoche estratte dagli XDF.
-`classification/main.py` ora legge le epoche MATLAB. Per Sub5, Sub6, Sub8 e
-Sub9 sono stati verificati l'ordine dei trial e il riferimento all'onset
-dell'inviluppo fEMG. [Comandi e scelte](../README.md#riprodurre-la-baseline-del-problema),
+`code/main.py` legge le epoche EEG e fEMG al cue di Sub1 e Sub3–Sub9.
+Applica l'IQR al fEMG prima della fusione e usa i marker XDF di Sub3 per
+il taglio dei primi 15 minuti. [Comandi e scelte](../README.md#riprodurre-la-baseline-del-problema),
 [allineamento](concepts/allineamento-trial.md), [stato](project/stato-e-roadmap.md).
 
 ## Come usare questa wiki

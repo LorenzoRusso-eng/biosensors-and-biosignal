@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-11-18
+updated: 2026-11-23
 status: active
 ---
 
@@ -53,8 +53,8 @@ rispettivamente 943.000, 907.000 e 958.000. La scala e la concordanza indicano
 che i campioni XDF sono in volt, a fronte dell'etichetta `microvolts` negli
 header. Per generare gli `.npz`, il preprocessing ha applicato il fattore
 `10⁶` all'uscita dell'ICA e la soglia di ±100 µV. Il confronto è una verifica
-di scala su Sub5. [Blocco XDF](../../data/Recordings/Sub5/block1.xdf),
-[MAT EEG](../../data/Recordings/Sub5/EEGextracted2.mat),
+di scala su Sub5. [Blocco XDF](../../data/Sub5/block1.xdf),
+[MAT EEG](../../data/Sub5/EEGextracted2.mat),
 [provenienza delle epoche Python](../../README.md#provenienza-delle-epoche-python).
 
 Il canale EEG 32 è GND e non va trattato automaticamente come canale corticale.
@@ -88,7 +88,7 @@ Le lunghezze delle epoche includono entrambi gli estremi. Per Sub1 i due
 array EMG hanno 2.049 campioni per epoca a 512 Hz. Il codice calcola
 l'inviluppo RMS su circa 100 ms e sottrae il minimo temporale per canale e
 trial dopo la normalizzazione. Le ampiezze degli inviluppi sono adimensionali.
-[Script di estrazione](../../data/Recordings/Processing/gtec_pipeline_eeg.m).
+[Script di estrazione](../../matlab%20code/gtec_pipeline_eeg.m).
 
 Sub2 dispone delle sole varianti EEG allineate al cue. Le tre varianti
 `_mo` di Sub4 corrispondono alle epoche EEG 151–300. Per il riscontro e
@@ -102,6 +102,6 @@ commentata estrae all'onset. [Verifica sugli originali](allineamento-trial.md#co
 - [Consegna](../sources/consegna-esame.md): §§3-6.
 - [Audit](../sources/audit-dati.md): Protocollo e significato delle etichette; Struttura delle registrazioni XDF; Struttura delle epoche MATLAB.
 - [Codice MATLAB](../sources/codice-matlab.md): `phonemes`, frequenze e `muscle`.
-- [Script di estrazione](../../data/Recordings/Processing/gtec_pipeline_eeg.m): righe 67–114, CAR, filtro e ricampionamento MRCP. Righe 116–177 e 206–217, epoche, outlier e normalizzazione.
+- [Script di estrazione](../../matlab%20code/gtec_pipeline_eeg.m): righe 67–114, CAR, filtro e ricampionamento MRCP. Righe 116–177 e 206–217, epoche, outlier e normalizzazione.
 - [Note](../sources/note-dataset.md): misura di prova Sub0.
 - [Provenienza delle epoche Python](../../README.md#provenienza-delle-epoche-python) per scala e soglia EEG.

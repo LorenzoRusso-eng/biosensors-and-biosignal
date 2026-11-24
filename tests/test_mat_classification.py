@@ -1,11 +1,17 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import sys
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy.io import savemat
 
-from classification import features, mat_data
+# Usa gli stessi import locali del comando `uv run code/main.py`.
+with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "code"), *sys.path]):
+    import features
+    import mat_data
+    import slda
 
 
 class MatlabFeatureTests(unittest.TestCase):
@@ -56,73 +62,204 @@ class MatlabFeatureTests(unittest.TestCase):
             actual = features.bandpower_features(epochs, fs, end, win)
             np.testing.assert_allclose(actual, np.column_stack(expected), rtol=1e-12, atol=1e-12)
 
-    def test_fusion_rounds_matlab_indices_and_keeps_feature_order(self):
+    def test_fusion_converts_elapsed_time_and_keeps_feature_order(self):
         eeg_ends, emg_ends = features.fusion_ends(1025, 9601, 256, 2400, 128, 1200)
-        self.assertEqual((eeg_ends[0], eeg_ends[-1]), (128, 1023))
-        self.assertEqual(emg_ends[3], 1237)  # MATLAB round(132 * 2400 / 256) = 1238
+        self.assertEqual((eeg_ends[0], eeg_ends[-1]), (128, 1024))
+        self.assertEqual((emg_ends[0], emg_ends[-1]), (1200, 9600))
+        self.assertEqual(emg_ends[3], 1228)  # 131 * 2400 / 256, arrotondato al campione
         np.testing.assert_array_equal(
             features.fuse_features(np.array([[3, 2], [1, 6]]), np.array([[7, 9], [8, 0]])),
             [[3, 2, 7, 9], [1, 6, 8, 0]],
         )
 
 
+class MatlabSldaTests(unittest.TestCase):
+    @staticmethod
+    def qis_reference(values):
+        """Formula di QIS.m con autodecomposizione completa di Y'Y/n."""
+        n, p = values.shape
+        ratio = p / n
+        bandwidth = min(ratio**2, 1 / ratio**2)**0.35 / p**0.35
+        eigenvalues, vectors = np.linalg.eigh(values.T @ values / n)
+        inverse = 1 / eigenvalues[-min(n, p):]
+        inverse_columns = np.broadcast_to(inverse, (inverse.size, inverse.size))
+        differences = inverse_columns - inverse_columns.T
+        denominator = differences**2 + bandwidth**2 * inverse_columns**2
+        theta = np.mean(inverse_columns * differences / denominator, axis=1)
+        h_theta = np.mean(bandwidth * inverse_columns**2 / denominator, axis=1)
+        amplitude = theta**2 + h_theta**2
+        if p <= n:
+            delta = 1 / (inverse * ((1 - ratio)**2 + 2 * ratio * (1 - ratio) * theta + ratio**2 * amplitude))
+        else:
+            null = np.full(p - n, 1 / ((ratio - 1) * inverse.mean()))
+            delta = np.r_[null, 1 / (inverse * amplitude)]
+        delta *= eigenvalues.sum() / delta.sum()
+        return vectors @ np.diag(delta) @ vectors.T
+
+    def test_qis_estimator_matches_weighted_matlab_formula(self):
+        rng = np.random.default_rng(42)
+        for n, p in ((9, 5), (5, 5), (5, 9)):
+            with self.subTest(n=n, p=p):
+                values = rng.normal(size=(n, p)) + 2
+                n_trials, n_classes = 2 * n + 1, 2
+                estimator = slda.MatlabQIS(n_trials, n_classes).fit(values)
+                # Il prior uniforme applicato dalla LDA completa il peso MATLAB.
+                actual = estimator.covariance_ / n_classes
+                weight = (n - 1) / (n_trials - n_classes)
+                np.testing.assert_allclose(actual, weight * self.qis_reference(values), rtol=1e-12, atol=1e-12)
+                np.testing.assert_allclose(np.trace(actual), weight * np.sum(values**2) / n, rtol=1e-12)
+
+    def test_qis_estimator_accepts_small_positive_eigenvalue(self):
+        values = np.array([[1.0, 0.0], [0.0, 1e-8], [1.0, 0.0], [0.0, 1e-8]])
+        estimator = slda.MatlabQIS(n_trials=8, n_classes=2).fit(values)
+        np.testing.assert_allclose(
+            estimator.covariance_, self.qis_reference(values), rtol=1e-12, atol=0
+        )
+
+    def test_classifier_matches_matlab_weights_and_scores_with_unequal_class_sizes(self):
+        rng = np.random.default_rng(17)
+        labels = np.repeat([1, 3, 5], [5, 7, 9])
+        classes = np.unique(labels)
+        for p in (3, 9, 25):
+            with self.subTest(p=p):
+                scales = np.linspace(1, 4, p)
+                train = (rng.normal(size=(labels.size, p)) + labels[:, None]) * scales
+                test = (rng.normal(size=(12, p)) + 3) * scales
+                groups = [train[labels == label] for label in classes]
+                means = np.stack([group.mean(axis=0) for group in groups])
+                pooled = sum((len(group) - 1) * self.qis_reference(group) for group in groups)
+                pooled /= len(train) - len(classes)
+                weights = np.linalg.solve(pooled, means.T)
+                bias = -0.5 * (means * weights.T).sum(axis=1) + np.log(1 / len(classes))
+                expected_scores = test @ weights + bias
+
+                model = slda._fit(train, labels)
+                np.testing.assert_array_equal(model.classes_, classes)
+                np.testing.assert_allclose(model.coef_.T, weights, rtol=1e-11, atol=1e-12)
+                np.testing.assert_allclose(model.intercept_, bias, rtol=1e-11, atol=1e-12)
+                np.testing.assert_allclose(model.decision_function(test), expected_scores, rtol=1e-11, atol=1e-12)
+                np.testing.assert_array_equal(slda.predict(train, labels, test), classes[expected_scores.argmax(axis=1)])
+
+
 class MatLoaderTests(unittest.TestCase):
-    """Esercita il percorso dei MAT e la provenienza delle righe ridotte."""
+    """Esercita il caricamento dei MAT, lo screening e il pairing dei trial."""
 
     def test_loads_sub1_and_keeps_ground_out_of_screening(self):
         with TemporaryDirectory() as temp:
-            recordings = Path(temp)
+            recordings = Path(temp) / "data"
+            emg_preproc_dir = Path(temp) / "emg_preproc"
             folder = recordings / "Sub1"
-            folder.mkdir()
-            eeg = np.zeros((64, 1793, 3))
+            emg_folder = emg_preproc_dir / folder.name
+            folder.mkdir(parents=True)
+            emg_folder.mkdir(parents=True)
+            rng = np.random.default_rng(42)
+            eeg = rng.normal(size=(64, 1793, 3))
             eeg[31, :, :] = 5000
             eeg[0, 200, 1] = 200
             mrcp = np.broadcast_to(np.arange(3), (64, 113, 3))
-            savemat(folder / "EEGextracted.mat", {"MATclasseeg": eeg, "MATclassmrcp": mrcp, "markers": [1, 2, 3]})
-            savemat(folder / "EMGextracted.mat", {
-                "MATclass_envrm": np.zeros((8, 2049, 2)), "mark": [3, 1], "markers": [1, 2, 3, 4],
+            savemat(folder / "EEGextracted.mat", {
+                "MATclasseeg": eeg, "MATclassmrcp": mrcp, "markers": [1, 2, 3],
             })
-            loaded = mat_data.load_subject(1, recordings=recordings)
+            savemat(emg_folder / "EMG_preproc.mat", {
+                "MATclass_env": np.zeros((8, 2049, 3)), "markers": [1, 2, 3],
+                "trial_blocks": [1, 1, 1], "Fs": 512,
+            })
+            loaded = mat_data.load_subject(1, recordings=recordings, emg_preproc_dir=emg_preproc_dir)
 
         np.testing.assert_array_equal(loaded.eeg.labels, [1, 3])
         self.assertEqual(loaded.eeg.values.shape, (64, 1793, 2))
         self.assertEqual(loaded.mrcp.values.shape, (64, 113, 2))
         np.testing.assert_array_equal(loaded.mrcp.values[0, 0, :], [0, 2])
-        np.testing.assert_array_equal(loaded.emg.labels, [3, 1])
-        self.assertEqual(loaded.emg.values.shape, (8, 2049, 2))
+        np.testing.assert_array_equal(loaded.emg.labels, [1, 2, 3])
+        self.assertEqual(loaded.emg.values.shape, (8, 2049, 3))
         self.assertEqual((loaded.eeg.fs, loaded.mrcp.fs, loaded.emg.fs), (256, 16, 512))
         self.assertEqual((loaded.eeg.start_s, loaded.emg.start_s), (-3.0, -2.0))
-        self.assertIsNone(loaded.pairs)
+        np.testing.assert_array_equal(loaded.pairs.eeg, [0, 1])
+        np.testing.assert_array_equal(loaded.pairs.emg, [0, 2])
 
-    def test_recovers_original_emg_rows_by_waveform(self):
-        rng = np.random.default_rng(42)
-        full = rng.uniform(size=(8, 101, 6))
-        keep = [0, 2, 5]
-        reduced = full[:, :, keep] * rng.uniform(0.5, 2, size=(8, 1, 3))
-        np.testing.assert_array_equal(mat_data.recover_emg_rows(full, reduced), keep)
-        full[:, :, 1] = full[:, :, 0]
-        with self.assertRaisesRegex(ValueError, "ambigua"):
-            mat_data.recover_emg_rows(full, reduced)
+    def test_iqr_pairs_original_rows_of_second_block_after_eeg_screening(self):
+        labels = np.tile(np.arange(1, 6), 60)
+        eeg = np.zeros((64, 2, 300))
+        eeg[0, 0, 160] = 200
+        env = np.zeros((8, 2, 150))
+        env[0, 1, 5] = 1
+        with TemporaryDirectory() as temp:
+            recordings = Path(temp) / "data"
+            emg_preproc_dir = Path(temp) / "emg_preproc"
+            folder = recordings / "Sub4"
+            emg_folder = emg_preproc_dir / folder.name
+            folder.mkdir(parents=True)
+            emg_folder.mkdir(parents=True)
+            savemat(folder / "EEGextracted2.mat", {
+                "MATclasseeg": eeg, "MATclassmrcp": np.zeros_like(eeg), "markers": labels,
+            })
+            savemat(emg_folder / "EMG_preproc.mat", {
+                "MATclass_env": env, "markers": labels[150:],
+                "trial_blocks": np.full(150, 2), "Fs": 2400,
+            })
+            loaded = mat_data.load_subject(4, recordings=recordings, emg_preproc_dir=emg_preproc_dir)
 
-    def test_onset_shift_recovers_matlab_translation(self):
-        rng = np.random.default_rng(42)
-        continuous = rng.normal(size=(64, 2049, 2))
-        cue = continuous[:, 128 : 128 + 1793, :]
-        onset = np.stack((continuous[:, :1793, 0], continuous[:, 256:, 1]), axis=2)
-        np.testing.assert_array_equal(mat_data.recover_onset_samples(cue, onset), [-128, 128])
-        onset[63, 3, 1] += 1
-        with self.assertRaisesRegex(ValueError, "sovrapposizione"):
-            mat_data.recover_onset_samples(cue, onset)
+        eeg_rows = np.delete(np.arange(300), 160)
+        emg_rows = np.delete(np.arange(150, 300), 5)
+        paired_rows = np.delete(np.arange(150, 300), [5, 10])
+        self.assertEqual(loaded.eeg.values.shape[2], 299)
+        np.testing.assert_array_equal(loaded.emg.labels, labels[emg_rows])
+        np.testing.assert_array_equal(eeg_rows[loaded.pairs.eeg], paired_rows)
+        np.testing.assert_array_equal(emg_rows[loaded.pairs.emg], paired_rows)
 
-    def test_fusion_crops_start_per_trial_without_changing_samples(self):
+    def test_iqr_pools_sub3_blocks_after_temporal_cutoff(self):
+        labels = np.tile(np.arange(1, 6), 60)
+        eeg = np.zeros((64, 2, 300))
+        env = np.zeros((8, 2, 300))
+        # Il taglio temporale rimuove i picchi che alzerebbero la soglia del primo canale.
+        env[0, 1, :83] = 1
+        env[0, 1, 150] = 1
+        # Sul secondo canale il blocco 2 alza la soglia e conserva l'epoca all'indice 85.
+        env[1, 1, 85] = 1
+        env[1, 1, 150:] = 0.5
+        cues = np.r_[np.linspace(700.0, 902.5, 83), np.linspace(903.0, 1090.0, 67)]
+        xdf = [
+            {"info": {"name": ["EEGstreamANTNeuro 000013"]}, "time_stamps": np.array([1000.0])},
+            {"info": {"name": ["Stringstream"]}, "time_series": labels[:150].reshape(-1, 1),
+             "time_stamps": 1000 + cues},
+        ]
+        with TemporaryDirectory() as temp, patch.object(mat_data, "load_xdf", return_value=(xdf, {})) as load:
+            recordings = Path(temp) / "data"
+            emg_preproc_dir = Path(temp) / "emg_preproc"
+            folder = recordings / "Sub3"
+            emg_folder = emg_preproc_dir / folder.name
+            folder.mkdir(parents=True)
+            emg_folder.mkdir(parents=True)
+            savemat(folder / "EEGextracted2.mat", {
+                "MATclasseeg": eeg, "MATclassmrcp": np.zeros_like(eeg), "markers": labels,
+            })
+            savemat(emg_folder / "EMG_preproc.mat", {
+                "MATclass_env": env, "markers": labels, "trial_blocks": np.repeat([1, 2], 150), "Fs": 2400,
+            })
+            loaded = mat_data.load_subject(3, recordings=recordings, emg_preproc_dir=emg_preproc_dir)
+            self.assertEqual(load.call_args.args[0], folder / "block1.xdf")
+
+        emg_rows = np.delete(np.arange(83, 300), 150 - 83)
+        np.testing.assert_array_equal(loaded.eeg.labels, labels[83:])
+        np.testing.assert_array_equal(loaded.emg.values, env[:, :, emg_rows])
+        np.testing.assert_array_equal(loaded.pairs.eeg, emg_rows - 83)
+        np.testing.assert_array_equal(loaded.pairs.emg, np.arange(emg_rows.size))
+
+    def test_iqr_uses_matlab_midpoint_quartiles_and_a_strict_threshold(self):
+        env = np.zeros((2, 2, 16))
+        env[0, 1, :8] = np.r_[np.arange(7), 39.5] / 64
+        env[1, 1, 8:] = np.r_[np.arange(7), 40] / 64
+        labels = np.repeat([1, 2], 8)
+        keep = mat_data._keep_emg_by_iqr(env, labels)
+        np.testing.assert_array_equal(np.flatnonzero(~keep), [15])
+
+    def test_fusion_crops_to_shared_cue_interval_and_keeps_pairs_in_order(self):
         eeg_values = np.arange(2 * 1793 * 3).reshape(2, 1793, 3)
         emg_values = np.arange(3 * 9601 * 2).reshape(3, 9601, 2)
         eeg = mat_data.Epochs(eeg_values, np.array([1, 2, 3]), 256, -3.0)
         emg = mat_data.Epochs(emg_values, np.array([3, 1]), 2400, -2.0)
-        pairs = mat_data.TrialPairs(np.array([0, 2]), np.array([1, 0]), np.array([-0.5, 0.5]))
-        x, env, start = mat_data.align_fusion_epochs(eeg, emg, pairs)
-        self.assertEqual(start, -1.5)
-        np.testing.assert_array_equal(x, eeg_values[:, 384:, [0, 2]])
-        self.assertEqual(env.shape, (3, 7201, 2))
-        np.testing.assert_array_equal(env[:, :, 0], emg_values[:, 2400:, 1])
-        np.testing.assert_array_equal(env[:, :, 1], emg_values[:, :7201, 0])
+        pairs = mat_data.TrialPairs(np.array([0, 2]), np.array([1, 0]))
+        eeg_crops, emg_crops, start = mat_data.align_fusion_epochs(eeg, emg, pairs)
+        self.assertEqual(start, -2.0)
+        np.testing.assert_array_equal(eeg_crops, eeg_values[:, 256:1281, [0, 2]])
+        np.testing.assert_array_equal(emg_crops, emg_values[:, :, [1, 0]])

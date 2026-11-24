@@ -25,7 +25,7 @@ def save(figure, path):
     plt.close(figure)
 
 
-def plot_mrcp_traces(averages, channels, xy, origin_s, reference, output):
+def plot_mrcp_traces(averages, channels, xy, origin_s, output):
     """Disegna le medie MRCP [canale, campione, fonema] delle figure 7.2 e 7.3."""
     times = origin_s + np.arange(averages.shape[1]) / MRCP_FS
     for per_phoneme, filename in (
@@ -51,7 +51,7 @@ def plot_mrcp_traces(averages, channels, xy, origin_s, reference, output):
         if per_phoneme:
             handles = [plt.Line2D([], [], color=color, label=label) for color, label in zip(COLORS, PHONEMES)]
             figure.legend(handles=handles, loc="lower center", ncols=5, frameon=False, bbox_to_anchor=(0.5, 0.045))
-        figure.text(0.5, 0.025, f"Da {origin_s:g} a {times[-1]:+g} s · {reference} a 0 s · Scala comune ±{limit:.1f} µV", ha="center")
+        figure.text(0.5, 0.025, f"Da {origin_s:g} a {times[-1]:+g} s · cue a 0 s · Scala comune ±{limit:.1f} µV", ha="center")
         save(figure, output / filename)
 
 
@@ -65,14 +65,14 @@ def topomap(values, xy, axis, vlim, cmap):
     return image
 
 
-def plot_mrcp_topographies(averages, xy, origin_s, reference, output):
+def plot_mrcp_topographies(averages, xy, origin_s, output):
     """Disegna i campioni MRCP da −0,5 a +1 s ogni 0,125 s, come in figura 7.4."""
     times = np.arange(-4, 9) / 8
     samples = np.rint((times - origin_s) * MRCP_FS).astype(int)
     maps = averages[:, samples, :]
     limit = np.abs(maps).max()
     figure, axes = plt.subplots(maps.shape[2], len(times), figsize=(17, 8), layout="constrained")
-    figure.suptitle(f"Mappe MRCP · {reference} a 0 s")
+    figure.suptitle("Mappe MRCP · cue a 0 s")
     for row, label in enumerate((*PHONEMES, "Tutti")):
         for col, time in enumerate(times):
             axis = axes[row, col]

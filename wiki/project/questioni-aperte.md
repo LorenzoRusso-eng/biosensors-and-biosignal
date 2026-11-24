@@ -1,6 +1,6 @@
 ---
 type: project
-updated: 2026-11-18
+updated: 2026-11-24
 status: active
 ---
 
@@ -21,6 +21,9 @@ esclusione motivata e registrata dei dati non ricostruibili.
 **Epoche `.npz` della baseline:** includono EEG di Sub2/block2 ed EEG di
 entrambi i blocchi di Sub4. L'fEMG di Sub4 proviene dal secondo blocco. Il
 pairing usa i cue XDF.
+**Classificazione dai MAT:** esclude Sub2. Per Sub4 associa l'fEMG
+alle righe cue 151–300, prima di intersecare i trial conservati.
+[Caricatore MAT](../../code/mat_data.py).
 Fonti: [audit](../sources/audit-dati.md), [note](../sources/note-dataset.md),
 [codice](../sources/codice-matlab.md).
 
@@ -31,13 +34,22 @@ lunghezza ma mancano gli ID originali dei trial rimossi.
 **Impatto:** tagliare i vettori non dimostra un pairing corretto con EEG.
 **Chiusura:** derivazione verificabile di etichette e maschere; mantenere distinti
 studio EMG separato e fusione quando gli ID non sono recuperabili.
-**Caricamento MAT:** per Sub5, Sub6, Sub8 e Sub9 il confronto delle forme
-d'onda `envrm`/`env` recupera le righe ridotte, e l'ordine di `env` e EEG è
-stato verificato sui cue XDF. Gli altri soggetti restano fuori da questa
-verifica di fusione. [Evidenza](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
+**Caricamento storico dei MAT distribuiti:** usava `env` e abbinava le
+righe di acquisizione, verificando le etichette fEMG rispetto all'EEG.
+Il confronto fra
+`envrm` ed `env` documenta anche le righe ridotte conservate nella versione
+distribuita. [Evidenza](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
 Ricalcolare la soglia IQR su `env` salvato coincide con la maschera distribuita
 soltanto per Sub6 quando calcolata per blocco. La selezione ricalcolata è
 diversa per tutti e quattro con soglie per soggetto.
+**Replica dagli XDF:** calcolando la soglia per blocco sui picchi prima
+della normalizzazione si riproducono le maschere distribuite per tutti
+i blocchi con riferimento e raw fEMG disponibili.
+[Verifica del preprocessing](../concepts/preprocessing-e-feature.md#replica-degli-inviluppi-femg-dagli-xdf).
+**MAT del progetto:** `EMG_preproc.m` registra blocco e marker di ogni
+epoca. Python ricostruisce gli indici originali e applica il filtro sui
+picchi già normalizzati per la
+[fusione con IQR](../concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr).
 Fonte: [audit, Etichette e allineamento](../sources/audit-dati.md).
 
 ## Q03 - Esclusione temporale di Sub3
@@ -50,8 +62,11 @@ esclusione; non applicare il taglio per analogia.
 **Epoche `.npz` della baseline:** per generarle, sono stati esclusi i primi
 900 s dal primo campione EEG del primo blocco prima di filtrare ed estrarre
 le epoche. [Provenienza delle epoche](../../README.md#provenienza-delle-epoche-python).
-**Classificazione dai MAT:** usa le epoche distribuite di Sub3 nelle modalità
-singole. Il taglio temporale resta da collegare ai trial dei MAT.
+**Classificazione dai MAT:** legge i cue di block1 e li associa alle prime
+150 epoche prima dello screening. Il taglio a 900 s esclude i trial 1–83.
+L'intero trial è escluso se l'inizio di EEG e MRCP a cue −3 s precede
+il limite. Il fEMG al cue inizia a −2 s.
+[Taglio e limiti](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
 Fonti: [note](../sources/note-dataset.md), [audit](../sources/audit-dati.md).
 
 ## Q04 - Coorte e condizioni loud/silent
@@ -74,6 +89,9 @@ e soglie di rifiuto. Il §6.3 fornisce invece la regola principale dell'onset
 il relativo codice sia incompleto. Queste descrizioni permettono una
 reimplementazione dichiarando i dettagli aggiuntivi; la loro ripetibilità
 metodologica va distinta dall'identità numerica con gli artefatti originali.
+**Verifica fEMG:** per i blocchi disponibili il calcolo commentato con
+`0.2*peak_i` consente di ricostruire i centri dei MAT distribuiti.
+[Confronto dagli XDF](../concepts/preprocessing-e-feature.md#replica-degli-inviluppi-femg-dagli-xdf).
 **Impatto:** non si può promettere una replica esatta dei risultati pubblicati
 nella consegna con i soli file locali.
 **Chiusura:** ottenere gli elementi mancanti oppure definire una baseline nuova
@@ -122,11 +140,17 @@ Fonti: [consegna](../sources/consegna-esame.md),
 **Evidenza:** `lda_train.m`, riga 64, chiama `QIS(X_classe,0)` senza centrare
 i dati per classe. Con `k=0`, `QIS.m`, righe 52-58, usa `Y'*Y/N` e non
 sottrae la media; il ramo `standard` impiega invece `cov`.
-**Impatto:** la differenza rispetto a una LDA shrinkage convenzionale non
-si limita allo stimatore degli autovalori. L'effetto quantitativo è ignoto.
-**Chiusura:** verificare con ingressi controllati in MATLAB, scegliere e
-documentare replica esatta o correzione, poi confrontare a split identici.
-Fonte: [report MATLAB, M07-M08](../../reports/report_codice_matlab.md);
+**Decisione adottata.** Il porting usa lo stesso secondo momento per fonema,
+il pooling e i prior del ramo MATLAB. I test su ingressi controllati
+verificano le stime e i discriminanti contro le formule dei sorgenti.
+La verifica nativa su Sub5 ha confrontato MATLAB R2026a e l'adattatore
+scikit-learn con QIS sulle stesse otto finestre e sugli stessi fold.
+Coincidono tutte le 2.352 predizioni fuori campione e le otto accuracy.
+Lo scarto assoluto massimo dei punteggi è 3,12 × 10⁻⁷.
+[Registro del confronto](../log.md#2026-11-23-query--confronto-nativo-della-slda-su-sub5),
+[Decisione D08](decisioni.md#d08---slda-come-nei-sorgenti-matlab),
+[test](../../tests/test_mat_classification.py),
+[report MATLAB, M07-M08](../../reports/report_codice_matlab.md),
 [validazione](../concepts/validazione.md).
 
 ## Q10 - Baseline e inferenza delle mappe ERDS
@@ -154,11 +178,11 @@ anche quando i trial sono correttamente accoppiati.
 controlli degli indici su tutte le rappresentazioni prima del confronto.
 **Baseline Python:** la fusione usa le origini temporali registrate e la
 stessa riga del marker per ogni coppia. [Allineamento](../concepts/allineamento-trial.md).
-**Classificazione dai MAT:** preparazione di un'origine comune per Sub5,
-Sub6, Sub8 e Sub9 prima dell'aritmetica MATLAB. Il confronto con gli XDF
-colloca il riferimento fEMG all'onset, coerente con le varianti EEG `_mo`.
-Per la fusione sugli altri soggetti serve ancora verificare il riferimento
-e la provenienza delle coppie. [Verifica](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
+**Classificazione dai MAT:** usa epoche EEG e fEMG al cue. Ritaglia le
+coppie all'intervallo condiviso da −2 a +2 s prima di convertire gli
+indici delle finestre tra le due frequenze. Il confronto storico con
+gli XDF documenta il riferimento nativo fEMG nei MAT distribuiti.
+[Verifica](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
 Fonte: [report MATLAB, M03-M06](../../reports/report_codice_matlab.md);
 [allineamento](../concepts/allineamento-trial.md).
 

@@ -20,8 +20,8 @@ tmp/
 /results/
 
 # Registrazioni ed epoche dei partecipanti
-/data/Recordings/**/*.xdf
-/data/Recordings/Sub*/**/*.mat
+/data/**/*.xdf
+/data/Sub*/**/*.mat
 
 # Stato locale dell'editor e del sistema
 /wiki/.obsidian/

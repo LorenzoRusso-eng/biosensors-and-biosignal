@@ -1,6 +1,6 @@
 ---
 type: source
-updated: 2026-11-17
+updated: 2026-11-23
 status: active
 ---
 
@@ -11,17 +11,17 @@ non forniscono una mappa completa dei trial o una motivazione delle esclusioni.
 
 | Originale | Indicazione |
 | --- | --- |
-| [Note generali](../../data/Recordings/readme.md) | Sub0 è una misura di prova EMG. |
-| [Processing](../../data/Recordings/Processing/Anleitung.md) | Lo script principale è `combine_data2.m`. |
-| [Sub2](../../data/Recordings/Sub2/Anleitung.md) | EMG mancante nel secondo blocco. |
-| [Sub3](../../data/Recordings/Sub3/Anleitung.md) | Escludere i primi 15 minuti del primo blocco dall'analisi. |
-| [Sub4](../../data/Recordings/Sub4/Anleitung.md) | EMG mancante nel primo blocco. |
+| [Note generali](../../data/readme.md) | Sub0 è una misura di prova EMG. |
+| [Nota MATLAB](../../matlab%20code/Anleitung.md) | Lo script principale è `combine_data2.m`. |
+| [Sub2](../../data/Sub2/Anleitung.md) | EMG mancante nel secondo blocco. |
+| [Sub3](../../data/Sub3/Anleitung.md) | Escludere i primi 15 minuti del primo blocco dall'analisi. |
+| [Sub4](../../data/Sub4/Anleitung.md) | EMG mancante nel primo blocco. |
 
-Il [README di Sub0](../../data/Recordings/Sub0/readme.md) è vuoto: non aggiunge
+Il [README di Sub0](../../data/Sub0/readme.md) è vuoto: non aggiunge
 informazioni alla nota generale. L'[audit](audit-dati.md) conferma gli stream
-EMG vuoti per Sub2/block2 e Sub4/block1. Per Sub3 la conversione dell'esclusione
-temporale in indici delle epoche resta da ricostruire; il taglio nel codice non
-ne costituisce da solo una giustificazione.
+EMG vuoti per Sub2/block2 e Sub4/block1. Il caricatore Python ha ricostruito
+la selezione di Sub3 dai cue XDF del primo blocco. L'esclusione riguarda
+i trial 1–83. [Verifica del taglio](../project/questioni-aperte.md#q03---esclusione-temporale-di-sub3).
 
 ## Pagine interessate
 
@@ -31,6 +31,6 @@ ne costituisce da solo una giustificazione.
 
 ## Fonti
 
-- [Note generali](../../data/Recordings/readme.md) e [Sub0](../../data/Recordings/Sub0/readme.md).
-- [Nota Processing](../../data/Recordings/Processing/Anleitung.md).
-- Note di [Sub2](../../data/Recordings/Sub2/Anleitung.md), [Sub3](../../data/Recordings/Sub3/Anleitung.md), [Sub4](../../data/Recordings/Sub4/Anleitung.md).
+- [Note generali](../../data/readme.md) e [Sub0](../../data/Sub0/readme.md).
+- [Nota MATLAB](../../matlab%20code/Anleitung.md).
+- Note di [Sub2](../../data/Sub2/Anleitung.md), [Sub3](../../data/Sub3/Anleitung.md), [Sub4](../../data/Sub4/Anleitung.md).

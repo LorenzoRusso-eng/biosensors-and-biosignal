@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-11-18
+updated: 2026-11-24
 status: active
 ---
 
@@ -9,9 +9,14 @@ status: active
 Base di conoscenza del progetto sulla classificazione di cinque fonemi da EEG
 e fEMG. Prima compilazione: 17 novembre 2026, a partire dalle fonti locali e
 dall'audit del 12 novembre. La [classificazione Python](sources/progetto-python.md)
-legge i MAT di Sub1–Sub9, conserva gli assi canali × campioni × trial e riprende
-le formule dei classificatori MATLAB.
-Gli `.npz` documentano l'esecuzione storica.
+usa epoche al cue di Sub1 e Sub3–Sub9 e conserva gli assi canali ×
+campioni × trial.
+I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
+L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
+genera un MAT per soggetto. Python applica l'IQR dopo la lettura e
+[abbina i trial](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr)
+per la fusione.
+Il [registro](log.md) documenta l'esecuzione storica dagli `.npz`.
 
 Inizia dalla [sintesi](overview.md), poi consulta lo
 [stato del progetto](project/stato-e-roadmap.md) e le
@@ -38,16 +43,16 @@ la copertura e gli hash; l'esame completo ha aggiunto le questioni Q09-Q11.
 | [Note del dataset](sources/note-dataset.md) | Indicazioni originali su Sub0, Sub2, Sub3, Sub4 e script principale. |
 | [Codice MATLAB](sources/codice-matlab.md) | Esame statico dei 41 file, report dettagliato, scelte e ostacoli alla riproduzione. |
 | [Modello LLM Wiki](sources/modello-llm-wiki.md) | Origine dell'architettura della wiki e adattamenti al progetto. |
-| [Progetto Python](sources/progetto-python.md) | Caricamento MAT, corrispondenza delle feature, figure e ambiente. |
+| [Progetto Python](sources/progetto-python.md) | Caricamento MAT, feature, sLDA con QIS, figure, ambiente e gestione dei thread. |
 
 ## Concetti e metodo
 
 | Pagina | Contenuto |
 | --- | --- |
 | [Protocollo e segnali](concepts/protocollo-e-segnali.md) | Classi, stream, canali, frequenze e dizionario delle variabili MAT. |
-| [Preprocessing e feature](concepts/preprocessing-e-feature.md) | Pipeline descritta, differenze del codice e vincoli dei dati già elaborati. |
-| [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, ritardi cue/onset ricavati dai MAT, copertura comune e maschere fEMG. |
-| [Validazione e reporting](concepts/validazione.md) | Cinque fold, metriche, confronti e separazione training/test. |
+| [Preprocessing e feature](concepts/preprocessing-e-feature.md) | Pipeline descritta, verifica della replica fEMG dagli XDF e vincoli dei dati già elaborati. |
+| [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, intervallo comune al cue, selezione di Sub3 e verifiche storiche sui MAT. |
+| [Validazione e reporting](concepts/validazione.md) | sLDA scikit-learn con QIS, confronto nativo con MATLAB su Sub5, cinque fold e metriche. |
 
 ## Gestione del progetto
 
@@ -65,5 +70,5 @@ la copertura e gli hash; l'esame completo ha aggiunto le questioni Q09-Q11.
 - [Controllo automatico](../scripts/check_wiki.py): eseguire `uv run scripts/check_wiki.py`.
 
 Per cercare nel testo: `rg -n "argomento" wiki`. In Obsidian aprire come vault
-la **radice del progetto**, così anche i link a `docs/`, `data/` e `reports/`
-restano nel vault. Non occorrono plugin o configurazioni aggiuntive.
+la **radice del progetto** per aprire anche i link a `docs/`, `data/`,
+`matlab code/` e `reports/`. Non occorrono plugin o configurazioni aggiuntive.
