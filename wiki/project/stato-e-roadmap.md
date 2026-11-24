@@ -11,19 +11,20 @@ status: active
 | Componente | Stato |
 | --- | --- |
 | Ambiente | Python 3.12 e `uv`, dipendenze della pipeline in `pyproject.toml` e `uv.lock`. |
-| Avvio | `main.py` controlla l'ambiente. `code/main.py` legge i MAT EEG da `data/SubN/` e i MAT fEMG da `results/emg_preproc/SubN/`. |
+| Avvio | `code/main.py` legge i MAT EEG e fEMG dalle cartelle dei soggetti in `data/`. |
 | Originali | Consegna PDF in `docs/`, registrazioni XDF e MAT dei soggetti in `data/`, sorgenti MATLAB in `matlab code/`. |
 | Audit | Script e snapshot del 12 novembre disponibili; non rieseguiti per creare la wiki. |
 | Conoscenza | Wiki inizializzata con schede fonte, concetti, lacune e decisioni; manutenzione descritta nello schema. |
-| Preprocessing fEMG MATLAB | Estrae epoche al cue dai blocchi XDF disponibili e salva un MAT per soggetto in `results/emg_preproc/`. [Script e formato](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab). |
-| Classificazione Python | Feature e sLDA con QIS portate dal MATLAB, epoche al cue per Sub1 e Sub3–Sub9, IQR sul fEMG già elaborato e taglio temporale di Sub3/block1 ricavato dagli XDF. |
-| Risultati | Il registro documenta la prima esecuzione dagli XDF su dieci soggetti con cue e Sub5 con onset. La classificazione dai MAT genera tabelle e figure in `results/`. |
+| Preprocessing fEMG MATLAB | Eseguito con MATLAB R2026a. Otto MAT al cue con 2.100 epoche da Sub1 e Sub3–Sub9 nelle rispettive cartelle in `data/`. [Script e formato](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab). |
+| Classificazione Python | Fusione EEG–fEMG al cue per Sub1 e Sub3–Sub9, con IQR sul fEMG, taglio di Sub3/block1 e sLDA con QIS. |
+| Risultati | Primo run della fusione attuale su 8 soggetti e 1.586 coppie al cue. Tabelle, predizioni e matrici di confusione in `results/run-early-fusion/`. [Registro](../log.md#2026-11-24-ingest--primo-run-della-fusione-al-cue). |
 
 Questa tabella sintetizza [README](../../README.md),
-[configurazione](../../pyproject.toml), [entry point](../../main.py) e
+[configurazione](../../pyproject.toml), [comando di classificazione](../../code/main.py) e
 [audit](../sources/audit-dati.md). Lo snapshot del codice è descritto nella
 [scheda Python](../sources/progetto-python.md).
-I conteggi e le verifiche della prima esecuzione sono nel [registro](../log.md).
+I conteggi e le verifiche delle esecuzioni sono nel [registro](../log.md),
+inclusa la [prova completa della CLI su Sub5](../log.md#2026-11-24-ingest--avvio-python-e-verifica-completa-su-sub5).
 
 ## Sequenza proposta
 
@@ -58,7 +59,7 @@ Per il quadro generale vedi la [sintesi](../overview.md).
 
 - [README](../../README.md): Stato del progetto, Ambiente e avvio.
 - [Progetto Python](../sources/progetto-python.md): file e configurazione dello snapshot.
-- [main.py](../../main.py): comportamento dell'entry point.
+- [Classificazione](../../code/main.py): avvio della fusione e salvataggio dei risultati.
 - [pyproject.toml](../../pyproject.toml): versione Python e dipendenze.
 - [Consegna](../sources/consegna-esame.md): percorsi d'esame e valutazione.
 - [Audit](../sources/audit-dati.md): Indicazioni per le prossime analisi.

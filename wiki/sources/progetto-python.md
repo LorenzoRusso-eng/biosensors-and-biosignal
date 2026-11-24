@@ -10,14 +10,13 @@ Snapshot del 24 novembre 2026 per la classificazione Python del §7.
 
 ## Stato letto nei file
 
-- Il punto d'ingresso radice controlla l'avvio dell'ambiente. [main.py](../../main.py).
 - Lo script storico di preprocessing è stato rimosso. Gli `.npz` generati
   conservavano epoche con assi trial × canale × tempo, frequenze, origini
   temporali, etichette e indici dei marker condivisi.
   [Provenienza delle epoche](../../README.md#provenienza-delle-epoche-python).
-- La classificazione usa le epoche al cue di Sub1 e Sub3–Sub9. Legge
-  EEG e MRCP da `data/SubN/` e gli inviluppi prodotti da `EMG_preproc.m`
-  da `results/emg_preproc/`. Le epoche conservano gli assi
+- Il comando esegue la fusione EEG–fEMG al cue per Sub1 e Sub3–Sub9. Legge
+  l'EEG e gli inviluppi prodotti da `EMG_preproc.m` dalle cartelle
+  `data/SubN/`. Le epoche conservano gli assi
   MATLAB canali × campioni × trial.
   [Comandi](../../README.md#riprodurre-la-baseline-del-problema),
   [caricatore](../../code/mat_data.py).
@@ -27,17 +26,21 @@ Snapshot del 24 novembre 2026 per la classificazione Python del §7.
   usando blocco e ordine dei marker. Il classificatore ritaglia
   tutte le coppie all'intervallo condiviso da EEG e fEMG sul cue.
   [Allineamento](../concepts/allineamento-trial.md).
-- I CSV e le figure sono salvati in `results/classification/mat-iqr/cue/`.
-  I tempi sono riferiti al cue in tutte le modalità. `--seed` ha valore
+- I CSV riportano la fusione a 0,5 e 1 s, con tempi riferiti al cue.
+  Per entrambe le durate si salva una matrice aggregata delle predizioni
+  dalla finestra migliore di ciascun soggetto. Il t-SNE di Sub5 usa 1 s.
+  Gli artefatti sono salvati in `results/classification/mat-iqr/cue/`.
+  `--seed` ha valore
   predefinito 42 e controlla i fold e il t-SNE.
   [Classificazione](../../code/main.py).
 - Le feature riprendono i sorgenti MATLAB. Le verifiche coprono ordine delle
   colonne, statistiche fEMG, potenze di banda, finestre inclusive e pairing.
   La sLDA riceve una riga per trial, usa la LDA di scikit-learn e replica
-  QIS per fonema tramite l'adattatore `MatlabQIS` e il pacchetto `shrinkage`.
+  QIS per fonema tramite `MatlabQIS`. Per matrici con più feature che trial,
+  l'adattatore calcola lo spettro con SVD ridotta e riusa `shrinkage` per
+  gli spettri quasi singolari e le matrici con almeno tanti trial quante feature.
   Le verifiche su dati sintetici confrontano stime QIS, coefficienti,
-  punteggi e predizioni con le formule MATLAB. Le medie per i grafici hanno
-  i fonemi sull'ultimo asse. [Feature](../../code/features.py),
+  punteggi e predizioni con le formule MATLAB. [Feature](../../code/features.py),
   [test](../../tests/test_mat_classification.py), [sLDA](../../code/slda.py),
   [figure](../../code/plots.py).
 - Python >=3.12 e dipendenze scientifiche sono dichiarati nella
@@ -52,9 +55,18 @@ Snapshot del 24 novembre 2026 per la classificazione Python del §7.
 - Il README riporta il comando di classificazione e i parametri della baseline.
   [Riproduzione della baseline](../../README.md#riprodurre-la-baseline-del-problema).
 
-La presenza delle dipendenze nel lockfile non prova che un esperimento sia
-stato eseguito. L'avvio va verificato con `uv run main.py`; un nuovo risultato
-scientifico richiede codice, configurazione e artefatti tracciati.
+Il comando `uv run code/main.py --help` verifica l'avvio della CLI. Per
+documentare un risultato scientifico servono codice, configurazione e
+artefatti tracciati.
+
+## Primo run della fusione al cue
+
+Il 24 novembre 2026 `analyze_fusion` ha valutato 1.586 coppie EEG–fEMG per
+durata su Sub1 e Sub3–Sub9. Le epoche EEG provengono dai MAT distribuiti.
+Per questo run i MAT fEMG intermedi al cue sono stati generati dagli XDF
+con la replica SciPy di `EMG_preproc.m`. I risultati esplorativi per soggetto,
+fold e fonema, le predizioni out-of-fold e le matrici di confusione sono in
+`results/run-early-fusion/`. [Registro del run](../log.md#2026-11-24-ingest--primo-run-della-fusione-al-cue).
 
 ## Pagine interessate
 
@@ -64,7 +76,6 @@ scientifico richiede codice, configurazione e artefatti tracciati.
 
 ## Fonti
 
-- [main.py](../../main.py): `main`.
 - [Configurazione](../../pyproject.toml): `[project]`, `[dependency-groups]`.
 - [Versione Python](../../.python-version) e [lockfile](../../uv.lock).
 - [README](../../README.md): Stato del progetto, Ambiente e avvio, Wiki del progetto.
@@ -73,4 +84,4 @@ scientifico richiede codice, configurazione e artefatti tracciati.
 - [Montaggio](../../matlab%20code/locs.ced): ordine, nome e coordinate polari dei canali letti da `load_montage`.
 - [Feature](../../code/features.py): formule, indici e locatori MATLAB nelle docstring.
 - [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit` e `predict`.
-- [Test](../../tests/test_mat_classification.py): calcoli diretti per fEMG, MRCP e DFT, stima QIS, discriminanti sLDA, MAT temporanei e casi di pairing.
+- [Test](../../tests/test_mat_classification.py): feature fEMG e bandpower EEG, stima QIS, discriminanti sLDA, caricamento dei MAT e abbinamento dei trial.

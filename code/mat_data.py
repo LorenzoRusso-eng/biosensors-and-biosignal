@@ -11,10 +11,8 @@ from scipy.io import loadmat
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORDINGS = ROOT / "data"
-EMG_PREPROC_DIR = ROOT / "results" / "emg_preproc"
 MONTAGE_PATH = ROOT / "matlab code" / "locs.ced"
 EEG_FS = 256
-MRCP_FS = 16
 EEG_START_S = -3.0
 EMG_START_S = -2.0
 SUB3_CUTOFF_S = 15 * 60
@@ -27,7 +25,7 @@ FUSION_SUBJECTS = (1, 3, 4, 5, 6, 7, 8, 9)
 class Epochs:
     """Epoche con assi canale, campione, trial e una classe per trial.
 
-    EEG e MRCP sono in µV. L'inviluppo fEMG è adimensionale. `start_s` è
+    L'EEG è in µV. L'inviluppo fEMG è adimensionale. `start_s` è
     il tempo del primo campione rispetto al cue.
     """
 
@@ -50,7 +48,6 @@ class SubjectEpochs:
     """Modalità di un soggetto e, per la fusione, indici EEG e fEMG accoppiati."""
 
     eeg: Epochs
-    mrcp: Epochs
     emg: Epochs | None
     pairs: TrialPairs | None
 
@@ -81,8 +78,8 @@ def screen_eeg(eeg: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
     Sottrae la media dei canali MATLAB [1:31 33:64] da tutti i canali,
     esclude i trial se uno di quei canali supera ±100 µV e ripete il CAR
-    sui trial conservati. Restituisce anche i loro indici originali,
-    usati per rimuovere le stesse epoche da MRCP ed etichette.
+    sui trial conservati. Restituisce anche gli indici originali dei trial
+    per conservare le etichette corrispondenti.
     """
     referenced = eeg - eeg[SCALP_CHANNELS].mean(axis=0, keepdims=True)
     keep = np.flatnonzero(np.all(np.abs(referenced[SCALP_CHANNELS]) <= 100, axis=(0, 1)))
@@ -141,27 +138,27 @@ def _keep_emg_by_iqr(env: np.ndarray, labels: np.ndarray) -> np.ndarray:
 
 
 def load_subject(
-    subject: int, recordings: Path = RECORDINGS, *, emg_preproc_dir: Path = EMG_PREPROC_DIR,
+    subject: int, recordings: Path = RECORDINGS, *, emg_preproc_dir: Path | None = None,
 ) -> SubjectEpochs:
-    """Carica le epoche al cue, seleziona i trial e abbina EEG e fEMG."""
+    """Carica le epoche al cue dalla cartella del soggetto e abbina EEG e fEMG."""
     if subject == 2:
         raise ValueError("Sub2 escluso per assenza di XDF con fEMG disponibile")
 
     folder = recordings / f"Sub{subject}"
-    variables = loadmat(_eeg_mat_path(folder), variable_names=["MATclasseeg", "MATclassmrcp", "markers"])
+    variables = loadmat(_eeg_mat_path(folder), variable_names=["MATclasseeg", "markers"])
     eeg = _epochs(variables, "MATclasseeg")
-    mrcp = _epochs(variables, "MATclassmrcp")
     labels = _labels(variables["markers"])
     eeg_rows = np.arange(eeg.shape[2])
     del variables
-    env, emg_rows, emg_fs = _load_preprocessed_emg(emg_preproc_dir / folder.name, labels)
+    emg_folder = folder if emg_preproc_dir is None else emg_preproc_dir / folder.name
+    env, emg_rows, emg_fs = _load_preprocessed_emg(emg_folder, labels)
 
     if subject == 3:
         cue_s = _sub3_block1_cues(folder, labels)
         keep = np.ones(eeg_rows.size, dtype=bool)
-        # EEG e MRCP iniziano 3 s prima del cue, un secondo prima del fEMG.
+        # L'EEG inizia 3 s prima del cue, un secondo prima del fEMG.
         keep[:cue_s.size] = cue_s + EEG_START_S >= SUB3_CUTOFF_S
-        eeg, mrcp, eeg_rows = eeg[:, :, keep], mrcp[:, :, keep], eeg_rows[keep]
+        eeg, eeg_rows = eeg[:, :, keep], eeg_rows[keep]
         keep_emg = np.isin(emg_rows, eeg_rows)
         env, emg_rows = env[:, :, keep_emg], emg_rows[keep_emg]
 
@@ -171,12 +168,11 @@ def load_subject(
     eeg_car, screened = screen_eeg(eeg)
     eeg_rows = eeg_rows[screened]
     eeg_epochs = Epochs(eeg_car, labels[eeg_rows], EEG_FS, EEG_START_S)
-    mrcp_epochs = Epochs(mrcp[:, :, screened], labels[eeg_rows], MRCP_FS, EEG_START_S)
     emg_epochs = Epochs(env, labels[emg_rows], emg_fs, EMG_START_S) if emg_rows.size else None
 
     _, paired_eeg, paired_emg = np.intersect1d(eeg_rows, emg_rows, assume_unique=True, return_indices=True)
     pairs = TrialPairs(paired_eeg, paired_emg) if paired_eeg.size else None
-    return SubjectEpochs(eeg_epochs, mrcp_epochs, emg_epochs, pairs)
+    return SubjectEpochs(eeg_epochs, emg_epochs, pairs)
 
 
 def align_fusion_epochs(

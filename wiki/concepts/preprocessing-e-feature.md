@@ -130,10 +130,15 @@ altri. Lo script associa ogni cue al campione fEMG più vicino, estrae ±2 s
 inclusivi e normalizza segnale filtrato e inviluppo RMS per canale e blocco.
 Conserva tutti i cue dei blocchi elaborati.
 
-`preproc` concatena le epoche lungo l'asse dei trial e salva un MAT per
-soggetto in `results/emg_preproc/SubN/`. `markers` e `trial_blocks`
+`preproc` concatena le epoche lungo l'asse dei trial e salva
+`EMG_preproc.mat` in `data/SubN/`. `markers` e `trial_blocks`
 seguono l'ordine delle epoche. `Fs` è espressa in Hz. Segnale e inviluppo
 salvati sono adimensionali. [Comando di avvio](../../README.md#estrarre-le-epoche-femg-in-matlab).
+
+L'esecuzione del 24 novembre con MATLAB R2026a ha generato otto MAT e
+2.100 epoche al cue, prima del taglio di Sub3 e della pulizia IQR. Sono state
+verificate le dimensioni, le frequenze di campionamento e la corrispondenza dei
+marker con il MAT EEG di ogni soggetto. [Registro dell'esecuzione](../log.md#2026-11-24-ingest--preprocessing-femg-in-matlab).
 
 ### Pulizia IQR dopo il preprocessing
 
@@ -153,11 +158,9 @@ selezionate con le classi note. [Abbinamento dopo il filtro](allineamento-trial.
 - **fEMG:** media, massimo, slope e varianza dell'envelope per canale e finestra.
   Nel codice `FeatureSlope` è ultimo campione meno primo campione, senza
   divisione per il tempo: documentare la formula se la si riproduce.
-- **EEG MRCP:** campioni temporali nella finestra di analisi.
 - **EEG bandpower:** potenze delle bande, con trasformazioni da dichiarare;
   nel classificatore combinato è usato `log10` della potenza assoluta.
-- **Early fusion:** concatenazione delle feature fEMG e bandpower EEG, senza
-  MRCP nella baseline della consegna.
+- **Early fusion:** concatenazione delle feature fEMG e della bandpower EEG.
 
 La tabella 7.1 della consegna usa theta 4–7 e alpha 8–12 Hz. Il porting usa
 le bande MATLAB 0,5–4, 4–8, 8–13, 13–30 e 30–70 Hz. La potenza per canale
@@ -165,13 +168,12 @@ si ottiene dal periodogramma monolatero di Hamming, con DFT lunga quanto la
 finestra, integrazione per rettangoli sui bin più vicini e `log10`.
 La varianza fEMG usa il divisore `N−1`, dove `N` include entrambi gli estremi
 di `n-win:n`. Le finestre si ritagliano sul secondo asse delle epoche
-`canali × campioni × trial`. Nella matrice di feature MRCP, ogni trial ha i
-canali di ciascun campione nell'ordine di `permute(X,[3 1 2]); X(:,:)`.
+`canali × campioni × trial`.
 [Q06](../project/questioni-aperte.md), [feature](../../code/features.py),
 [MathWorks, `bandpower`](https://www.mathworks.com/help/signal/ref/bandpower.html).
 
 Il caricatore usa `MATclass_env` e i marker corrispondenti dei MAT generati
-da `EMG_preproc.m` per l'fEMG singolo e la fusione. Il codice distribuito
+da `EMG_preproc.m` per la fusione. Il codice distribuito
 `combine_data2.m` effettua anche selezione
 e riscalatura prima di invocare il classificatore. L'equivalenza delle
 formule vale a parità di epoche, ampiezze, campioni e ordine in ingresso.

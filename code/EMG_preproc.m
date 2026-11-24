@@ -2,18 +2,18 @@ clear all, clc, close all
 
 project_dir = fileparts(fileparts(mfilename('fullpath')));
 data_dir = fullfile(project_dir, 'data');
-output_dir = fullfile(project_dir, 'results', 'emg_preproc');
 matlab_dir = fullfile(project_dir, 'matlab code');
 addpath(matlab_dir, fullfile(matlab_dir, 'load_xdf-1.11'));
 
 subjects = [1, 3, 4, 5, 6, 7, 8, 9];
 
 for sub = subjects
-    preproc(sub, data_dir, output_dir);
+    preproc(sub, data_dir);
 end
 
-function preproc(sub, data_dir, output_dir)
+function preproc(sub, data_dir)
     subject = sprintf('Sub%d', sub);
+    subject_dir = fullfile(data_dir, subject);
     if sub == 1
         Fs = 512;
     else
@@ -26,7 +26,7 @@ function preproc(sub, data_dir, output_dir)
     trial_blocks = [];
 
     for block = 1:2
-        xdf_path = fullfile(data_dir, subject, sprintf('block%d.xdf', block));
+        xdf_path = fullfile(subject_dir, sprintf('block%d.xdf', block));
         if ~isfile(xdf_path)
             continue
         end
@@ -44,10 +44,6 @@ function preproc(sub, data_dir, output_dir)
 
     if isempty(markers)
         return
-    end
-    subject_dir = fullfile(output_dir, subject);
-    if ~isfolder(subject_dir)
-        mkdir(subject_dir);
     end
     output_file = fullfile(subject_dir, 'EMG_preproc.mat');
     save(output_file, 'MATclass', 'MATclass_env', 'markers', 'trial_blocks', 'Fs', '-v7');

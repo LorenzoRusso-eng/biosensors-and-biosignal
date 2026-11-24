@@ -88,9 +88,9 @@ La regola di taglio per Sub3 è stata aggiornata da [D07](#d07---esclusione-dei-
 
 **Data:** 2026-11-19. **Stato:** adottata su richiesta dell'utente.
 
-Un trial di Sub3/block1 è escluso per intero se almeno un'epoca inizia
-prima di 900 s. Nel percorso al cue EEG e MRCP iniziano a −3 s,
-prima del fEMG che inizia a −2 s. La selezione si applica prima
+Un trial di Sub3/block1 è escluso per intero se l'epoca EEG inizia prima
+di 900 s. Nel percorso al cue l'EEG inizia a −3 s e il fEMG a −2 s.
+La selezione si applica prima
 dello screening EEG e dell'IQR.
 [Dettagli del filtro](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
 
@@ -111,8 +111,10 @@ successiva adotta l'adattatore di scikit-learn per le stesse formule.
 
 Decisione adottata il 2026-11-23 su richiesta dell'utente, dopo il confronto
 con MATLAB R2026a su Sub5. La pipeline usa `LinearDiscriminantAnalysis` con
-risolutore `lsqr` e `MatlabQIS` come stimatore della covarianza. Il pacchetto
-`shrinkage` calcola `QIS(Y, 0)` a partire dalla matrice delle feature.
+risolutore `lsqr` e `MatlabQIS` come stimatore della covarianza. Lo stimatore
+calcola `QIS(Y, 0)` con la SVD ridotta per matrici con più feature che trial.
+Usa la routine di `shrinkage` per gli altri rapporti dimensionali e quando
+il minimo valore singolare è al più `10⁻⁴` del massimo.
 L'adattatore riscalda la stima di ogni fonema per riprodurre il pooling
 MATLAB con prior uniformi. `uv.lock` fissa la revisione `4211a408`.
 Questa revisione usa la formula QIS anche per gli autovalori positivi
@@ -128,7 +130,7 @@ riprodotto le predizioni di quel fold.
 
 **Data:** 2026-11-24. **Stato:** adottata su richiesta dell'utente.
 
-Python classifica le epoche EEG e MRCP dei MAT distribuiti e gli inviluppi
+Python classifica le epoche EEG dei MAT distribuiti e gli inviluppi
 fEMG al cue prodotti da `EMG_preproc.m`. Applica l'IQR al fEMG dopo la
 lettura e usa il cue come origine dei tempi per tutte le modalità.
 La fusione usa i trial accoppiati dopo lo screening EEG e l'IQR fEMG,

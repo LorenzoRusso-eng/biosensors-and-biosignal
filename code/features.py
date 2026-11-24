@@ -19,11 +19,10 @@ BANDS = {
 
 
 def sliding_ends(n_samples: int, win: int) -> range:
-    """Traduce `n=win+1:size(data,2)-1` di `classifydata*.m` in indici da zero.
+    """Traduce `n=win+1:size(data,2)-1` di `classifydata_emg.m` in indici da zero.
 
-    `win` è la distanza in campioni fra gli estremi. L'ultimo campione
-    dell'epoca è escluso dalla scansione di `classifydata.m` e
-    `classifydata_emg.m`.
+    `win` è la distanza in campioni fra gli estremi. La scansione esclude
+    l'ultimo campione dell'epoca.
     """
     return range(win, n_samples - 1)
 
@@ -33,19 +32,6 @@ def _window(epochs: np.ndarray, end: int, win: int) -> np.ndarray:
     if win < 0 or not win <= end < epochs.shape[1]:
         raise ValueError(f"Finestra [{end - win}, {end}] fuori dall'epoca")
     return epochs[:, end - win : end + 1, :]
-
-
-def mrcp_features(epochs: np.ndarray, end: int, win: int) -> np.ndarray:
-    """Riproduce `classifydata.m` righe 91–100 sui MRCP salvati a 16 Hz.
-
-    MATLAB fa `permute(X,[3 1 2])` e `X(:,:)`, ottenendo una riga per trial
-    e tutte le colonne dei canali del primo campione, poi del secondo e così
-    via. Le feature sono i campioni in µV. Il passa-basso a 5 Hz e il
-    ricampionamento sono già rappresentati in `MATclassmrcp`.
-    """
-    samples = _window(epochs, end, win)
-    n_channels, n_samples, n_trials = samples.shape
-    return samples.reshape(n_channels * n_samples, n_trials, order="F").T
 
 
 def femg_windows(epochs: np.ndarray, ends: Iterable[int], win: int) -> Iterator[np.ndarray]:

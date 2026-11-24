@@ -237,7 +237,7 @@
         },
         {
           "path": "code/EMG_preproc.m",
-          "sha256": "77c6f931beb3fa973abea59c29cf7e5f4455eaf8d1e2a90b17cd000c31d151f1"
+          "sha256": "3db00bd5dd804940f5c396f16139c45b6dec4883e13ac3cf1935470677d8f5da"
         }
       ]
     },
@@ -256,10 +256,6 @@
       "ingested": "2026-11-24",
       "files": [
         {
-          "path": "main.py",
-          "sha256": "dd15baaa28787c4e17ed8952640ce39452682c5ed8714ff557b21a631e3cbcdc"
-        },
-        {
           "path": "pyproject.toml",
           "sha256": "6903448030dfa7fdd7778875e88ef36e3161594de3c1fef5b2f08e55a4e35a5d"
         },
@@ -273,31 +269,31 @@
         },
         {
           "path": "README.md",
-          "sha256": "e674087362b946cdd0d7fa08fdbe27992c1ef6fda94a71ae83878e1f8360929a"
+          "sha256": "4e63dbe37acf23a652557a3e5fb5cc4415e5fdd3d2a59467a12d899a1473ddc4"
         },
         {
           "path": "code/main.py",
-          "sha256": "c29777474d77839533345879aca50f4ccd3f723f75d3f1a4bbd2f88ddb17f40f"
+          "sha256": "966fae20311f7942b6b516674d5f6a0ac78f8b999e6091f9698af465173c2567"
         },
         {
           "path": "code/features.py",
-          "sha256": "d0a57bf7a9decda8a1736e92f780f6ea8ab3ce579e4821053618ceb31976e1e1"
+          "sha256": "fa028e14b73a9f9840331c702c2e94f3987d259d3631d38bb9e03a2b0bfdea42"
         },
         {
           "path": "code/slda.py",
-          "sha256": "e2d8b600f0c299fa5baeb24339ddd94263c3ca1df36c006d8dc5518345eca983"
+          "sha256": "6fc565a6fe6fac549ee462460f0a334e24434b560c90a0d8734498579cb41f33"
         },
         {
           "path": "code/plots.py",
-          "sha256": "9adcf9ada039d4a4716cc5de57a4417c5d4b64f4db211afae22973408a86b266"
+          "sha256": "c994dde5b70c4a112645d2101f88390c22b0db7871c7ac33aafe518a536839bf"
         },
         {
           "path": "code/mat_data.py",
-          "sha256": "b99be267367676b9c200553b12c48ffe57c8b5accc061ad265573f9e2ba32107"
+          "sha256": "f62536479334bf793d69b02e32dd64c7cdb89264f555d4e1c607708084d43ff1"
         },
         {
           "path": "tests/test_mat_classification.py",
-          "sha256": "181da2f801d55ce207efef1e442f1b89e960e11ed34d8e68d9a0c692e3d7bc71"
+          "sha256": "0fb96e8e522e7aa2fa304d843fc47b5ff7847f96ed072d27c4d91533f5e9c270"
         },
         {
           "path": "matlab code/locs.ced",

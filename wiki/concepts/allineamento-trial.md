@@ -205,7 +205,7 @@ conservate, gli offset sono quelli dei rispettivi trial originali.
 **Taglio temporale di Sub3.** I 150 cue di `block1.xdf` sono in ordine
 cronologico e le loro etichette coincidono con le prime 150 del MAT EEG.
 Il limite è il primo campione EEG sincronizzato più 900 s. Il caricatore
-scarta l'intero trial quando l'EEG o il MRCP iniziano prima del limite
+scarta l'intero trial quando l'epoca EEG inizia prima del limite
 (cue −3 s). L'epoca fEMG inizia un secondo dopo, a cue −2 s.
 I trial 1–83 risultano esclusi.
 Il trial 83 ha cue a 897,046 s e fEMG interamente prima del limite. Il cue

@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-11-23
+updated: 2026-11-24
 status: active
 ---
 
@@ -27,9 +27,12 @@ La sLDA replica il ramo predefinito MATLAB. Per ciascun fonema, QIS
 regolarizza il secondo momento calcolato sulle feature del training
 nella scala di estrazione. Il peso di ciascuna stima nel modello comune è
 `(n_c - 1) / (n - k)`. I discriminanti usano prior uguali e le predizioni
-scelgono la classe con punteggio massimo. L'adattatore `MatlabQIS` chiama
-`shrinkage` e riscalda le matrici per ottenere il pooling MATLAB con
-i prior uniformi di scikit-learn.
+scelgono la classe con punteggio massimo. Per matrici con più feature che
+trial, `MatlabQIS` usa la SVD ridotta della matrice delle feature. Le
+direzioni del nucleo condividono l'autovalore QIS per gli autovalori
+campionari nulli. `shrinkage` gestisce gli spettri quasi singolari e le
+matrici con almeno tanti trial quante feature. L'adattatore riscalda le
+matrici per ottenere il pooling MATLAB con i prior uniformi di scikit-learn.
 [Decisione D09](../project/decisioni.md#d09---slda-scikit-learn-con-matlabqis),
 [`lda_train`](../../matlab%20code/lda_train.m),
 [`lda_predict`](../../matlab%20code/lda_predict.m).

@@ -109,7 +109,7 @@ il controllo della wiki verifica tracciabilità e integrità, non MATLAB.
 
 Dagli XDF dei blocchi disponibili, `preproc` e `preproc_block` estraggono
 epoche fEMG al cue e salvano segnale, inviluppo, etichette e provenienza dei
-trial in un MAT per soggetto.
+trial in `data/SubN/EMG_preproc.mat`.
 [Script fEMG](../../code/EMG_preproc.m), [formato delle epoche](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab).
 
 ## Fonti

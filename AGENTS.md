@@ -36,7 +36,7 @@ cambiano i comandi di avvio o la struttura del progetto.
 
 ## Struttura e convenzioni
 
-- `main.py` è il punto di ingresso iniziale.
+- `code/main.py` è il punto di ingresso della classificazione.
 - Usa nomi descrittivi, indentazione di quattro spazi e annotazioni di tipo
   nelle nuove funzioni quando utili.
 - Proteggi il codice eseguibile con `if __name__ == "__main__":`.
@@ -50,7 +50,7 @@ cambiano i comandi di avvio o la struttura del progetto.
 ## Verifica delle modifiche
 
 - Dopo modifiche all'ambiente, esegui `uv sync --locked`.
-- Per controllare l'avvio, esegui `uv run main.py`.
+- Per controllare l'avvio, esegui `uv run code/main.py --help`.
 - Verifica il comportamento modificato con controlli mirati; introduci test
   quando aiutano a validare logica significativa.
 - Nel resoconto finale indica cosa hai cambiato e quali verifiche hai eseguito.

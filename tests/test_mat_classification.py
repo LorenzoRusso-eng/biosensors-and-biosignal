@@ -17,12 +17,7 @@ with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "code"
 class MatlabFeatureTests(unittest.TestCase):
     """Confronti con le formule MATLAB espresse direttamente su piccoli input."""
 
-    def test_mrcp_preserves_matlab_column_order(self):
-        matlab = np.arange(3 * 6 * 2).reshape(3, 6, 2, order="F")
-        matlab_window = matlab[:, 1:5, :].transpose(2, 0, 1)
-        expected = matlab_window.reshape(2, -1, order="F")
-        actual = features.mrcp_features(matlab, end=4, win=3)
-        np.testing.assert_array_equal(actual, expected)
+    def test_femg_sliding_ends_exclude_final_sample(self):
         self.assertEqual(list(features.sliding_ends(6, 3)), [3, 4])
 
     def test_femg_matches_mean_max_difference_and_sample_variance(self):
@@ -110,11 +105,15 @@ class MatlabSldaTests(unittest.TestCase):
                 np.testing.assert_allclose(np.trace(actual), weight * np.sum(values**2) / n, rtol=1e-12)
 
     def test_qis_estimator_accepts_small_positive_eigenvalue(self):
-        values = np.array([[1.0, 0.0], [0.0, 1e-8], [1.0, 0.0], [0.0, 1e-8]])
-        estimator = slda.MatlabQIS(n_trials=8, n_classes=2).fit(values)
-        np.testing.assert_allclose(
-            estimator.covariance_, self.qis_reference(values), rtol=1e-12, atol=0
-        )
+        for values in (
+            np.array([[1.0, 0.0], [0.0, 1e-8], [1.0, 0.0], [0.0, 1e-8]]),
+            np.array([[1.0, 0.0, 0.0], [0.0, 1e-8, 0.0]]),
+        ):
+            with self.subTest(shape=values.shape):
+                estimator = slda.MatlabQIS(n_trials=2 * len(values), n_classes=2).fit(values)
+                np.testing.assert_allclose(
+                    estimator.covariance_, self.qis_reference(values), rtol=1e-12, atol=0
+                )
 
     def test_classifier_matches_matlab_weights_and_scores_with_unequal_class_sizes(self):
         rng = np.random.default_rng(17)
@@ -147,32 +146,26 @@ class MatLoaderTests(unittest.TestCase):
     def test_loads_sub1_and_keeps_ground_out_of_screening(self):
         with TemporaryDirectory() as temp:
             recordings = Path(temp) / "data"
-            emg_preproc_dir = Path(temp) / "emg_preproc"
             folder = recordings / "Sub1"
-            emg_folder = emg_preproc_dir / folder.name
             folder.mkdir(parents=True)
-            emg_folder.mkdir(parents=True)
             rng = np.random.default_rng(42)
             eeg = rng.normal(size=(64, 1793, 3))
             eeg[31, :, :] = 5000
             eeg[0, 200, 1] = 200
-            mrcp = np.broadcast_to(np.arange(3), (64, 113, 3))
             savemat(folder / "EEGextracted.mat", {
-                "MATclasseeg": eeg, "MATclassmrcp": mrcp, "markers": [1, 2, 3],
+                "MATclasseeg": eeg, "markers": [1, 2, 3],
             })
-            savemat(emg_folder / "EMG_preproc.mat", {
+            savemat(folder / "EMG_preproc.mat", {
                 "MATclass_env": np.zeros((8, 2049, 3)), "markers": [1, 2, 3],
                 "trial_blocks": [1, 1, 1], "Fs": 512,
             })
-            loaded = mat_data.load_subject(1, recordings=recordings, emg_preproc_dir=emg_preproc_dir)
+            loaded = mat_data.load_subject(1, recordings=recordings)
 
         np.testing.assert_array_equal(loaded.eeg.labels, [1, 3])
         self.assertEqual(loaded.eeg.values.shape, (64, 1793, 2))
-        self.assertEqual(loaded.mrcp.values.shape, (64, 113, 2))
-        np.testing.assert_array_equal(loaded.mrcp.values[0, 0, :], [0, 2])
         np.testing.assert_array_equal(loaded.emg.labels, [1, 2, 3])
         self.assertEqual(loaded.emg.values.shape, (8, 2049, 3))
-        self.assertEqual((loaded.eeg.fs, loaded.mrcp.fs, loaded.emg.fs), (256, 16, 512))
+        self.assertEqual((loaded.eeg.fs, loaded.emg.fs), (256, 512))
         self.assertEqual((loaded.eeg.start_s, loaded.emg.start_s), (-3.0, -2.0))
         np.testing.assert_array_equal(loaded.pairs.eeg, [0, 1])
         np.testing.assert_array_equal(loaded.pairs.emg, [0, 2])
@@ -191,7 +184,7 @@ class MatLoaderTests(unittest.TestCase):
             folder.mkdir(parents=True)
             emg_folder.mkdir(parents=True)
             savemat(folder / "EEGextracted2.mat", {
-                "MATclasseeg": eeg, "MATclassmrcp": np.zeros_like(eeg), "markers": labels,
+                "MATclasseeg": eeg, "markers": labels,
             })
             savemat(emg_folder / "EMG_preproc.mat", {
                 "MATclass_env": env, "markers": labels[150:],
@@ -231,7 +224,7 @@ class MatLoaderTests(unittest.TestCase):
             folder.mkdir(parents=True)
             emg_folder.mkdir(parents=True)
             savemat(folder / "EEGextracted2.mat", {
-                "MATclasseeg": eeg, "MATclassmrcp": np.zeros_like(eeg), "markers": labels,
+                "MATclasseeg": eeg, "markers": labels,
             })
             savemat(emg_folder / "EMG_preproc.mat", {
                 "MATclass_env": env, "markers": labels, "trial_blocks": np.repeat([1, 2], 150), "Fs": 2400,

@@ -27,6 +27,37 @@ def make_folds(labels: np.ndarray, seed: int):
     return list(StratifiedKFold(n_splits=5, shuffle=True, random_state=seed).split(labels, labels))
 
 
+def _qis_covariance(values: np.ndarray) -> np.ndarray:
+    """Calcola QIS(Y, 0) con SVD ridotta quando le feature superano i trial."""
+    n_trials, n_features = values.shape
+    if not 0 < n_trials < n_features:
+        return nonlinear_shrinkage(values, k=0)
+
+    _, singular_values, directions = np.linalg.svd(values, full_matrices=False)
+    if singular_values[-1] <= 1e-4 * singular_values[0]:
+        # Mantiene il calcolo di riferimento per gli spettri quasi singolari.
+        return nonlinear_shrinkage(values, k=0)
+
+    eigenvalues = singular_values**2 / n_trials
+    inverse = 1 / eigenvalues
+    ratio = n_features / n_trials
+    bandwidth = (1 / ratio**2)**0.35 / n_features**0.35
+    columns = inverse[:, None]
+    differences = columns - inverse
+    denominator = differences**2 + (columns * bandwidth)**2
+    theta = np.mean(columns * differences / denominator, axis=0)
+    htheta = np.mean(bandwidth * columns**2 / denominator, axis=0)
+
+    null_eigenvalue = 1 / ((ratio - 1) * inverse.mean())
+    shrunk = 1 / (inverse * (theta**2 + htheta**2))
+    trace_scale = eigenvalues.sum() / ((n_features - n_trials) * null_eigenvalue + shrunk.sum())
+
+    # Le direzioni omesse dalla SVD condividono lo stesso autovalore QIS.
+    covariance = (directions.T * (trace_scale * (shrunk - null_eigenvalue))) @ directions
+    covariance.flat[::n_features + 1] += trace_scale * null_eigenvalue
+    return covariance
+
+
 class MatlabQIS(BaseEstimator):
     """Stima QIS(Y, 0) per fonema con il peso di pooling di lda_train.m."""
 
@@ -38,7 +69,7 @@ class MatlabQIS(BaseEstimator):
         n_class_trials = len(values)
         # La LDA applica poi il prior uniforme 1 / n_classes.
         pooling_factor = self.n_classes * (n_class_trials - 1) / (self.n_trials - self.n_classes)
-        self.covariance_ = pooling_factor * nonlinear_shrinkage(values, k=0)
+        self.covariance_ = pooling_factor * _qis_covariance(values)
         return self
 
 

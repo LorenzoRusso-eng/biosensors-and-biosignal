@@ -64,7 +64,7 @@ esclusione; non applicare il taglio per analogia.
 le epoche. [Provenienza delle epoche](../../README.md#provenienza-delle-epoche-python).
 **Classificazione dai MAT:** legge i cue di block1 e li associa alle prime
 150 epoche prima dello screening. Il taglio a 900 s esclude i trial 1–83.
-L'intero trial è escluso se l'inizio di EEG e MRCP a cue −3 s precede
+L'intero trial è escluso se l'inizio dell'epoca EEG a cue −3 s precede
 il limite. Il fEMG al cue inizia a −2 s.
 [Taglio e limiti](../concepts/allineamento-trial.md#coppie-nella-classificazione-dai-mat).
 Fonti: [note](../sources/note-dataset.md), [audit](../sources/audit-dati.md).
@@ -191,7 +191,8 @@ Fonte: [report MATLAB, M03-M06](../../reports/report_codice_matlab.md);
 **Evidenza:** l'header riporta `microvolts`. Nei trial confrontati di Sub5, la
 scala dei campioni filtrati va moltiplicata di circa `10⁶` per corrispondere
 alle epoche MAT nei canali con forme d'onda concordanti.
-**Impatto:** cambia l'applicazione della soglia ±100 µV e la scala dei MRCP.
+**Impatto:** cambia la scala delle ampiezze EEG e quindi l'applicazione della
+soglia di ±100 µV.
 **Decisione operativa:** volt in ingresso, µV in uscita dall'ICA.
 **Chiusura:** riscontro della scala con documentazione o calibrazione della
 specifica acquisizione. [Protocollo e confronto su Sub5](../concepts/protocollo-e-segnali.md).

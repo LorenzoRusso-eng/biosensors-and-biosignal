@@ -618,3 +618,144 @@ Passano tutti i 24 test, l'avvio Python e la CLI. Una prova con MAT
 sintetici su Sub1 e una finestra per scansione ha generato due CSV con
 tempi al cue e cinque PNG. Il controllo wiki segnala la difformità
 preesistente di `combine_data2.m`.
+
+## [2026-11-24] decision | Avvio della sola fusione EEG–fEMG
+
+`code/main.py` valuta le coppie di epoche al cue con finestre di 0,5 e 1 s.
+Salva i CSV di fusione, la matrice di confusione a 1 s e, per Sub5, il
+t-SNE a 1 s. I soggetti privi di coppie utilizzabili sono esclusi.
+[Comando](../README.md#riprodurre-la-baseline-del-problema),
+[classificazione](../code/main.py) e [figure](../code/plots.py).
+
+Passano i 24 test e l'avvio Python. La prova con MAT sintetici per
+Sub5 e una finestra per durata produce due CSV di fusione e i due
+grafici attesi. Verificata l'uscita senza scritture quando mancano
+coppie. Il controllo wiki segnala la difformità preesistente
+di `combine_data2.m`.
+
+## [2026-11-24] ingest | Primo run della fusione al cue
+
+Il run della pipeline attuale ha usato 1.586 coppie di trial da Sub1 e
+Sub3–Sub9 per ciascuna durata. I MAT EEG distribuiti sono stati elaborati
+con CAR e soglia ±100 µV. La replica SciPy 1.18.1 e PyXDF 1.18.0 di
+`EMG_preproc.m` ha generato i MAT fEMG al cue dagli XDF. Il caricatore ha
+applicato il taglio per Sub3 e la pulizia IQR per fonema e canale.
+[Caricamento](../code/mat_data.py), [preprocessing fEMG](../code/EMG_preproc.m).
+
+La scansione ha valutato 897 finestre di 0,5 s e 769 finestre di 1 s per
+soggetto con sLDA, QIS e pooling MATLAB. I cinque fold stratificati hanno
+usato seed 42. L'accuracy media per soggetto è del 61,07% con DS di 9,98
+punti percentuali a 0,5 s e del 66,10% con DS di 13,22 punti a 1 s. Le
+predizioni out-of-fold corrette sono rispettivamente 988 e 1.078 su 1.586.
+Le stime sono esplorative perché `tmax` è scelto sugli stessi fold valutati
+e l'IQR usa le etichette prima della partizione.
+[Classificazione](../code/main.py), [sLDA](../code/slda.py).
+
+In `results/run-early-fusion/` sono salvati il file `prestazioni.xlsx`,
+il CSV delle predizioni e tre PNG con le matrici per coorte e soggetto.
+La QIS è stata calcolata sulla matrice di Gram dei trial e il sistema sLDA
+risolto con Cholesky. Il confronto con il percorso standard conferma
+tutte le 3.172 predizioni delle 16 finestre selezionate.
+
+Il controllo sugli artefatti esportati riconcilia le 18 matrici Excel con
+il CSV e verifica i totali, le frazioni per riga e le formule del riepilogo.
+I tre PNG sono leggibili. Il controllo della wiki segnala la difformità
+preesistente dell'hash di `matlab code/combine_data2.m`.
+
+## [2026-11-24] ingest | Preprocessing fEMG in MATLAB
+
+Installati Signal Processing Toolbox e Statistics and Machine Learning
+Toolbox 26.1 nell'installazione MATLAB R2026a con MATLAB Package Manager.
+Il comando `run('code/EMG_preproc.m')` dalla radice del progetto è terminato
+con codice di uscita 0. Ha salvato un MAT in `results/emg_preproc/SubN/`
+per ciascuno degli otto soggetti previsti. [Script](../code/EMG_preproc.m).
+
+Le epoche al cue sono 2.100 prima del taglio temporale e dell'IQR. Sub1 ha
+150 epoche dal blocco 1 a 512 Hz, Sub4 ne ha 150 dal blocco 2 a 2.400 Hz
+e gli altri sei soggetti ne hanno 300 ciascuno da entrambi i blocchi a
+2.400 Hz. Il caricatore Python conferma le coppie blocco-marker rispetto
+alle righe EEG originali. Controllate anche le dimensioni degli array e
+la presenza di valori finiti negli inviluppi.
+[Caricatore](../code/mat_data.py), [formato](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab).
+
+Il controllo della wiki segnala i riferimenti al `main.py` di radice,
+assente nel checkout, e la difformità già registrata per
+`matlab code/combine_data2.m`.
+
+## [2026-11-24] ingest | MAT fEMG nelle cartelle dei soggetti
+
+Spostati gli otto MAT del preprocessing MATLAB in
+`data/SubN/EMG_preproc.mat`. Lo script MATLAB scrive nella cartella da
+cui legge gli XDF. Il caricatore cerca il MAT fEMG accanto ai MAT EEG
+e MRCP. [Script](../code/EMG_preproc.m), [caricatore](../code/mat_data.py),
+[comandi](../README.md#estrarre-le-epoche-femg-in-matlab).
+
+Il caricamento con i percorsi predefiniti è riuscito per tutti gli otto
+soggetti e ha prodotto 1.586 coppie dopo le selezioni. Passano tutti i
+24 test e l'help della CLI. Il controllo wiki segnala i riferimenti al
+`main.py` di radice assente e l'hash preesistente di `combine_data2.m`.
+
+## [2026-11-24] decision | Rimozione del ramo EEG a 16 Hz
+
+La pipeline Python carica `MATclasseeg` e `markers` dai MAT EEG. Rimossi
+la struttura dati, l'estrazione delle feature temporali e le figure del
+ramo a 16 Hz. Le fixture EEG dei test contengono le due variabili lette
+dal caricatore. [Caricatore](../code/mat_data.py), [feature](../code/features.py),
+[figure](../code/plots.py), [test](../tests/test_mat_classification.py).
+
+Il confronto prima e dopo la rimozione conferma campioni, etichette, frequenze
+e indici delle 1.586 coppie allineate negli otto soggetti. Passano i 24 test
+e l'help della CLI. Il controllo della wiki segnala i riferimenti al
+`main.py` di radice assente e la difformità preesistente di `combine_data2.m`.
+
+## [2026-11-24] decision | Matrici di confusione per entrambe le durate
+
+Il comando di fusione esporta una matrice aggregata per durata. Ogni matrice
+somma i conteggi delle predizioni out-of-fold della miglior finestra di
+quella durata per ciascun soggetto. I PNG sono `fig_7_6_confusione_0p5s.png`
+per 0,5 s e `fig_7_6_confusione.png` per 1 s.
+[Comando](../code/main.py), [grafici](../code/plots.py).
+
+Una prova dell'esportazione con predizioni sintetiche per due soggetti
+verifica i conteggi e la presenza dei due PNG. Passano tutti i 24 test.
+Il controllo wiki segnala i riferimenti al `main.py` di radice assente e
+l'hash preesistente di `combine_data2.m`.
+
+## [2026-11-24] ingest | Avvio Python e verifica completa su Sub5
+
+I comandi d'avvio nel README, in `AGENTS.md` e nella wiki usano
+`code/main.py`. Rimossa dal manifesto la voce del precedente script di
+controllo dell'ambiente. [README](../README.md#ambiente-e-avvio),
+[istruzioni di progetto](../AGENTS.md), [comando Python](../code/main.py).
+
+Il comando standard di fusione è stato eseguito su Sub5 con i MAT reali
+e i pool BLAS limitati a un thread. Ha classificato 224 coppie per durata
+e ha terminato con codice 0 dopo circa 34 minuti. Verificati i due CSV,
+le due matrici di confusione e il t-SNE in
+`results/classification/mat-iqr/cue/Sub5/`. L'accuracy media dei fold è
+del 57,55% a 0,5 s e del 63,40% a 1 s.
+
+Passano i 24 test, il controllo delle dipendenze richieste e l'help della
+CLI. Verificato anche l'export delle topografie con dati di prova e una
+configurazione MNE temporanea. Il controllo wiki segnala soltanto la
+difformità preesistente dell'hash di `combine_data2.m`.
+
+## [2026-11-24] ingest | Accelerazione della QIS nella fusione
+
+Lo stimatore `MatlabQIS` ottiene lo spettro positivo dalla SVD ridotta
+quando la matrice contiene più feature che trial. Applica il contributo
+QIS delle direzioni nulle tramite un termine diagonale. La routine
+`shrinkage` gestisce le matrici con almeno tanti trial quante feature e
+gli spettri quasi singolari. [sLDA](../code/slda.py),
+[validazione](concepts/validazione.md), [README](../README.md#scelte-della-classificazione-e-delle-figure).
+
+Confrontate 48 finestre reali, tre per durata su ciascuno degli otto
+soggetti, con i cinque fold a seme 42. Coincidono le 9.516 predizioni
+out-of-fold e i massimi fra le finestre campionate. Con un thread BLAS,
+il tempo della sLDA è passato da 47,45 a 12,58 s. Le scansioni campionate,
+inclusa l'estrazione delle feature, sono passate da 77,88 a 43,71 s.
+Su una finestra reale di Sub5 il tempo mediano della sLDA aggiornata è
+0,289 s con un thread OpenBLAS e 0,475 s con i 16 predefiniti, su tre prove.
+
+Passano i 24 test e l'help della CLI. Il controllo wiki segnala soltanto
+la difformità preesistente dell'hash di `combine_data2.m`.

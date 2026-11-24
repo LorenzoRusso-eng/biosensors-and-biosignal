@@ -37,12 +37,11 @@ registra file, righe e hash dello snapshot analizzato il 17 novembre 2026.
 ├── pyproject.toml            # Metadati e dipendenze Python
 ├── uv.lock
 ├── .python-version          # Python 3.12
-├── main.py                   # Punto di ingresso iniziale
 ├── code/
 │   ├── EMG_preproc.m         # Estrazione delle epoche fEMG dagli XDF
 │   ├── main.py               # Avvio della baseline e salvataggio dei risultati
 │   ├── mat_data.py           # Epoche, etichette, controllo EEG e coppie di trial
-│   ├── features.py           # fEMG, MRCP e bandpower
+│   ├── features.py           # Feature fEMG, bandpower EEG e fusione
 │   ├── slda.py               # sLDA a finestre scorrevoli e cinque fold
 │   └── plots.py              # Figure 7.2–7.7 della baseline
 ├── docs/
@@ -78,8 +77,9 @@ registra file, righe e hash dello snapshot analizzato il 17 novembre 2026.
 
 ## Dati disponibili
 
-`data/` contiene 21 registrazioni XDF e 18 MAT di epoche EEG/EMG. Le epoche
-sono disponibili per Sub1–Sub9. La colormap del toolbox ERDS si trova in
+`data/` contiene 21 registrazioni XDF e 18 MAT di epoche EEG/EMG distribuite
+per Sub1–Sub9. Il preprocessing salva `EMG_preproc.mat` nella cartella di
+ciascun soggetto elaborato. La colormap del toolbox ERDS si trova in
 `matlab code/`.
 Sub10 dispone dei due XDF ma non delle epoche estratte; Sub0 è indicato come
 misura di prova.
@@ -107,12 +107,12 @@ progetto:
 
 ```powershell
 uv sync --locked
-uv run main.py
+uv run code/main.py --help
 ```
 
 `uv sync` crea o aggiorna `.venv` usando `uv.lock`; `uv run` usa l'ambiente
-automaticamente, senza attivazione manuale. L'avvio di `main.py` stampa un
-messaggio di conferma.
+automaticamente. L'opzione `--help` mostra gli argomenti del comando di
+classificazione.
 
 ## Estrarre le epoche fEMG in MATLAB
 
@@ -127,7 +127,7 @@ Lo script elabora Sub1 e Sub3–Sub9. Cerca `block1.xdf` e `block2.xdf` in
 acquisizione. Richiede Signal Processing Toolbox per i filtri e l'inviluppo
 e Statistics and Machine Learning Toolbox per il lettore XDF incluso.
 
-Per ogni soggetto elaborato scrive `results/emg_preproc/SubN/EMG_preproc.mat`.
+Per ogni soggetto elaborato scrive `data/SubN/EMG_preproc.mat`.
 `MATclass` contiene il segnale filtrato e `MATclass_env` l'inviluppo RMS da 100 ms.
 Gli array sono normalizzati per canale e blocco e hanno assi canali × campioni
 × trial, con epoche da −2 a +2 s rispetto al cue. `markers` e `trial_blocks`
@@ -136,7 +136,7 @@ campionamento in Hz, 512 per Sub1 e 2.400 per gli altri soggetti.
 
 ## Riprodurre la baseline del problema
 
-`code/main.py` classifica le epoche al cue di un soggetto per volta.
+`code/main.py` classifica le coppie EEG–fEMG al cue di un soggetto per volta.
 Dopo avere generato i MAT fEMG con `EMG_preproc.m`, avvia la classificazione
 dalla radice del progetto. Senza argomenti usa Sub5.
 [Descrizione del problema](docs/Exam_B&B_2026.pdf#page=4).
@@ -151,18 +151,17 @@ Per elaborare la coorte completa della fusione, passa i numeri dei soggetti.
 uv run code/main.py 1 3 4 5 6 7 8 9
 ```
 
-Il [caricatore](code/mat_data.py) legge `MATclasseeg`, `MATclassmrcp` e
-`markers` dai file `EEGextracted*.mat` in `data/SubN/`. Per il fEMG usa
-`MATclass_env` e i metadati da `results/emg_preproc/SubN/EMG_preproc.mat`.
+Il [caricatore](code/mat_data.py) legge `MATclasseeg` e `markers` dai file
+`EEGextracted*.mat` in `data/SubN/`. Per il fEMG usa
+`MATclass_env` e i metadati da `data/SubN/EMG_preproc.mat`.
 Le epoche mantengono gli assi MATLAB `canali × campioni × trial` fino
 all'estrazione delle feature. La sLDA riceve una matrice `trial × feature`.
-EEG e MRCP iniziano a −3 s dal cue e hanno frequenza 256 e 16 Hz.
+L'EEG inizia a −3 s dal cue e ha frequenza 256 Hz.
 L'inviluppo fEMG inizia a −2 s dal cue, è adimensionale e ha frequenza
 512 Hz in Sub1 e 2.400 Hz negli altri soggetti. Il CAR e il rifiuto a
 ±100 µV seguono `combine_data2.m` escludendo GND dalla media e dalla soglia.
-Lo stesso rifiuto viene applicato a MRCP ed etichette. GND mantiene la sua
-colonna nelle feature EEG, come nel percorso attivo del MATLAB, e viene
-escluso dalle mappe perché `locs.ced` non gli assegna una posizione.
+Lo screening conserva le etichette dei trial EEG accettati. GND mantiene la sua
+colonna nelle feature EEG, come nel percorso attivo del MATLAB.
 
 Sub2 viene saltato per l'assenza di XDF con campioni fEMG. Per Sub4 il
 fEMG proviene dal blocco 2 e corrisponde ai trial EEG 151–300.
@@ -236,10 +235,8 @@ e finestra in ingresso.
 
 | Funzione Python | Operazione del MATLAB fornito | Sorgente MATLAB |
 | --- | --- | --- |
-| `sliding_ends`, `_window` | `n=win+1:size(data,2)-1` con finestra `n-win:n` inclusiva. Ad esempio 0,5 s a 256 Hz coprono 128 intervalli e 129 campioni. | [classifydata.m](matlab%20code/classifydata.m), righe 19–33 e 91–100 |
-| `mrcp_features` | `permute(X,[3 1 2])` seguito da `X(:,:)`. Ogni riga è un trial, con tutti i canali del primo campione, poi del secondo e così via. Il ritaglio per la classificazione usa `Fsmrcp+1:5*Fsmrcp`. | [classifydata.m](matlab%20code/classifydata.m), righe 91–100, e [combine_data2.m](matlab%20code/combine_data2.m), righe 37–39 |
 | `femg_windows` | Media, massimo, ultimo meno primo campione e varianza campionaria con divisore `N−1`. Le colonne sono raggruppate per statistica, con 32 feature per otto canali. | [classifydata_emg.m](matlab%20code/classifydata_emg.m), righe 50–74 e 116–142 |
-| `fixed_bandpower_end`, `bandpower_features` | `n=round(3.74*Fs)` e `log10` delle potenze assolute per canale nelle bande 0,5–4, 4–8, 8–13, 13–30 e 30–70 Hz. Periodogramma monolatero di Hamming con DFT lunga quanto la finestra e somma dei bin più vicini ai limiti, estremi inclusi. | [classifydata_bp2.m](matlab%20code/classifydata_bp2.m), righe 31–43, e [MathWorks, `bandpower`](https://www.mathworks.com/help/signal/ref/bandpower.html) |
+| `bandpower_features` | `log10` delle potenze assolute per canale nelle bande 0,5–4, 4–8, 8–13, 13–30 e 30–70 Hz. Periodogramma monolatero di Hamming con DFT lunga quanto la finestra e somma dei bin più vicini ai limiti, estremi inclusi. | [classifydata_emg_eeg.m](matlab%20code/classifydata_emg_eeg.m) e [MathWorks, `bandpower`](https://www.mathworks.com/help/signal/ref/bandpower.html) |
 | `fusion_ends`, `fuse_features` | Conversione degli estremi tra frequenze e concatenazione delle quattro statistiche fEMG con le cinque log-potenze EEG. Python arrotonda il tempo trascorso dall'origine comune usando indici da zero. | [classifydata_emg_eeg.m](matlab%20code/classifydata_emg_eeg.m), righe 28–84 |
 
 La fusione ritaglia le epoche EEG e fEMG accoppiate all'intervallo comune
@@ -249,16 +246,19 @@ Le finestre complete usano gli stessi trial e gli stessi fold.
 
 Per Sub3 il caricatore legge anche `block1.xdf`, confronta i 150 marker con
 le prime etichette EEG del MAT e calcola il taglio a 900 s dal primo campione
-EEG sincronizzato. Scarta l'intero trial se almeno un'epoca inizia prima
-dei 900 s. L'EEG e il MRCP iniziano a cue −3 s e l'fEMG a cue −2 s.
+EEG sincronizzato. Scarta l'intero trial se l'epoca EEG inizia prima dei
+900 s. L'EEG inizia a cue −3 s e l'fEMG a cue −2 s.
 Il filtro seleziona solo trial interi. Nei dati distribuiti esclude i
 trial 1–83 di block1.
 [Taglio di Sub3](wiki/project/questioni-aperte.md#q03---esclusione-temporale-di-sub3).
 
 La sLDA riproduce il ramo predefinito di `lda_train.m` con la LDA
-`lsqr` di scikit-learn e l'adattatore `MatlabQIS`. Per ogni fonema,
-l'adattatore chiama `nonlinear_shrinkage(Y, k=0)` di `shrinkage` sulle
-feature nella scala di estrazione. L'adattatore moltiplica la stima per
+`lsqr` di scikit-learn e l'adattatore `MatlabQIS`. Per ogni fonema applica
+`QIS(Y, 0)` alle feature nella scala di estrazione. Quando le feature
+superano i trial del fonema, usa la SVD ridotta di `Y` per ricavare gli
+autovalori positivi di `Y.T @ Y / n_c`. Per gli spettri quasi singolari e
+quando i trial sono almeno tanti quanto le feature usa `shrinkage`.
+L'adattatore moltiplica la stima per
 `k * (n_c - 1) / (n - k)`. Con i prior uniformi `1/k` della LDA, il
 peso effettivo è quello MATLAB `(n_c - 1) / (n - k)`, dove `n_c` è il
 numero di trial del fonema, `n` è il totale dei trial di training e `k`
@@ -268,18 +268,17 @@ quasi singolare di Sub5. Le partizioni sono cinque fold stratificati per
 soggetto, riusati nelle finestre scorrevoli.
 [sLDA](code/slda.py), [validazione](wiki/concepts/validazione.md).
 
-In `tmax_s` è riportato il centro della migliore finestra per fEMG, MRCP e
-fusione. Per EEG-BP è riportato il centro della finestra fissa di
-`classifydata_bp2.m` perché il codice distribuito richiama `classifydata2` per
-la scansione e quella funzione manca. La colonna `time_reference` riporta
-`cue` per tutte le modalità.
+Con OpenBLAS, impostare `$env:OPENBLAS_NUM_THREADS = '1'` nella shell prima
+del comando può ridurre il tempo di addestramento per queste dimensioni.
+[Misure sugli input reali](wiki/log.md#2026-11-24-ingest--accelerazione-della-qis-nella-fusione).
 
-I topoplot MRCP usano campioni da −0,5 a +1 s a passi di 0,125 s. Nelle mappe
-EEG-BP la potenza di ogni banda è divisa per la somma delle cinque potenze
-nella finestra di 1 s. Le matrici sommano i conteggi dei fold per i soggetti
-elaborati (MRCP 0,5 s, altre modalità 1 s).
-Il t-SNE mostra Sub5 alle stesse durate con feature standardizzate,
-inizializzazione PCA e perplexity 30.
+I CSV riportano i risultati di fusione a 0,5 e 1 s. `tmax_s` indica il
+centro della migliore finestra rispetto al cue. Per ciascuna durata, la matrice
+di confusione somma i conteggi dei fold della migliore finestra di ogni
+soggetto elaborato. I file sono `fig_7_6_confusione_0p5s.png` per 0,5 s
+e `fig_7_6_confusione.png` per 1 s.
+Quando si elabora Sub5, il t-SNE mostra le feature di fusione della
+finestra di 1 s, con standardizzazione, inizializzazione PCA e perplexity 30.
 
 Il [test delle feature](tests/test_mat_classification.py) verifica l'ordine
 MATLAB delle colonne, gli estremi delle finestre, le statistiche fEMG e le
