@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-11-24
+updated: 2026-11-27
 status: active
 ---
 
@@ -163,20 +163,29 @@ selezionate con le classi note. [Abbinamento dopo il filtro](allineamento-trial.
 - **Early fusion:** concatenazione delle feature fEMG e della bandpower EEG.
 
 La tabella 7.1 della consegna usa theta 4–7 e alpha 8–12 Hz. Il porting usa
-le bande MATLAB 0,5–4, 4–8, 8–13, 13–30 e 30–70 Hz. La potenza per canale
-si ottiene dal periodogramma monolatero di Hamming, con DFT lunga quanto la
-finestra, integrazione per rettangoli sui bin più vicini e `log10`.
+le bande MATLAB 0,5–4, 4–8, 8–13, 13–30 e 30–70 Hz. In Python la potenza
+per canale si ottiene dal periodogramma monolatero di Hamming, con DFT lunga
+quanto la finestra. L'integrale somma la densità fra i bin più vicini ai
+limiti e la moltiplica per `Fs/N` prima di applicare `log10`.
 La varianza fEMG usa il divisore `N−1`, dove `N` include entrambi gli estremi
 di `n-win:n`. Le finestre si ritagliano sul secondo asse delle epoche
 `canali × campioni × trial`.
 [Q06](../project/questioni-aperte.md), [feature](../../code/features.py),
 [MathWorks, `bandpower`](https://www.mathworks.com/help/signal/ref/bandpower.html).
 
+Il sorgente di `bandpower` in MATLAB R2026a parte dall'ultimo bin con
+`f ≤ fMin` e arriva al primo con `f ≥ fMax`. Con gli stessi
+campioni, la log-potenza può quindi variare in base alla griglia. A 256 Hz
+con 129 campioni la banda 0,5–4 Hz arriva a 3,969 Hz in Python e a
+5,953 Hz nella regola del sorgente MATLAB. `errstate(divide="ignore")`
+gestisce l'avviso di NumPy su `log10(0)`. Entrambi i logaritmi danno
+`−Inf` per potenza zero. [Registro del confronto](../log.md#2026-11-27-query--estremi-delle-bande-nella-bandpower).
+
 Il caricatore usa `MATclass_env` e i marker corrispondenti dei MAT generati
 da `EMG_preproc.m` per la fusione. Il codice distribuito
 `combine_data2.m` effettua anche selezione
-e riscalatura prima di invocare il classificatore. L'equivalenza delle
-formule vale a parità di epoche, ampiezze, campioni e ordine in ingresso.
+e riscalatura prima di invocare il classificatore. Il confronto fra le
+estrazioni richiede le stesse epoche, ampiezze, frequenze e ordine in ingresso.
 [Mappa delle funzioni](../../README.md#scelte-della-classificazione-e-delle-figure).
 
 ## Vincoli dei dati già elaborati

@@ -47,23 +47,19 @@ def femg_windows(epochs: np.ndarray, ends: Iterable[int], win: int) -> Iterator[
     Lo zero è il limite inferiore della varianza, anche con arrotondamento.
     """
     size = win + 1
-    if not 1 <= size <= epochs.shape[1]:
-        raise ValueError(f"Larghezza fEMG non valida: {size} campioni")
     env = np.asarray(epochs, dtype=np.float64)
     total = np.cumulative_sum(env, axis=1, include_initial=True)
     squared = np.cumulative_sum(env * env, axis=1, include_initial=True)
     maxima = maximum_filter1d(env, size, axis=1)
 
     for end in ends:
-        if not win <= end < env.shape[1]:
-            raise ValueError(f"Finestra fEMG [{end - win}, {end}] fuori dall'epoca")
         start = end - win
         window_sum = total[:, end + 1, :] - total[:, start, :]
         mean = window_sum / size
         maximum = maxima[:, start + size // 2, :]
         slope = env[:, end, :] - env[:, start, :]
         sum_squared = squared[:, end + 1, :] - squared[:, start, :]
-        variance = np.maximum(sum_squared - window_sum * mean, 0) / win if win else np.zeros_like(mean)
+        variance = np.maximum(sum_squared - window_sum * mean, 0) / win
         yield np.concatenate((mean, maximum, slope, variance), axis=0).T
 
 

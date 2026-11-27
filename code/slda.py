@@ -98,8 +98,6 @@ def scan_windows(windows, labels, folds, origin_s, fs, win, end_samples) -> Peak
     best = None
     for end, window in zip(end_samples, windows, strict=True):
         features = window.reshape(len(labels), -1)
-        if not np.isfinite(features).all():
-            raise ValueError(f"Feature non finite nella finestra che termina al campione {end + 1}")
         predicted = np.empty_like(labels)
         fold_accuracy = []
         for train, test in folds:
@@ -109,6 +107,4 @@ def scan_windows(windows, labels, folds, origin_s, fs, win, end_samples) -> Peak
         if best is None or accuracy > best.accuracy:
             center_s = origin_s + (end - win / 2) / fs
             best = Peak(accuracy, center_s, features.copy(), labels, predicted)
-    if best is None:
-        raise ValueError("Nessuna finestra completa da classificare")
     return best

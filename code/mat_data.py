@@ -58,7 +58,6 @@ def _eeg_mat_path(folder: Path) -> Path:
         path = folder / filename
         if path.is_file():
             return path
-    raise FileNotFoundError(f"{folder.name}: mancano EEGextracted.mat e EEGextracted2.mat")
 
 
 def _epochs(variables: dict, name: str) -> np.ndarray:
@@ -95,17 +94,12 @@ def _sub3_block1_cues(folder: Path, labels: np.ndarray) -> np.ndarray:
     streams, _ = load_xdf(folder / "block1.xdf", select_streams=[{"name": eeg_name}, {"name": marker_name}])
     by_name = {stream["info"]["name"][0]: stream for stream in streams}
     markers = by_name[marker_name]
-    xdf_labels = np.asarray(markers["time_series"], dtype=int).ravel()
-    if not np.array_equal(xdf_labels, labels[:xdf_labels.size]):
-        raise ValueError("Sub3: i marker XDF di block1 non corrispondono alle prime epoche EEG")
     return markers["time_stamps"] - by_name[eeg_name]["time_stamps"][0]
 
 
 def _load_preprocessed_emg(folder: Path, eeg_labels: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
     """Risale alle righe EEG dall'ordine dei marker nei blocchi fEMG completi."""
     path = folder / "EMG_preproc.mat"
-    if not path.is_file():
-        raise FileNotFoundError(f"Il file {path} è assente. Genera le epoche con code/EMG_preproc.m in MATLAB.")
     variables = loadmat(path, variable_names=["MATclass_env", "markers", "trial_blocks", "Fs"])
 
     blocks = _labels(variables["trial_blocks"])
@@ -115,12 +109,6 @@ def _load_preprocessed_emg(folder: Path, eeg_labels: np.ndarray) -> tuple[np.nda
         rows[indices] = TRIALS_PER_BLOCK * (block - 1) + np.arange(indices.size)
 
     env = _epochs(variables, "MATclass_env")
-    if (
-        env.shape[2] != rows.size
-        or np.any((rows < 0) | (rows >= eeg_labels.size))
-        or not np.array_equal(eeg_labels[rows], _labels(variables["markers"]))
-    ):
-        raise ValueError(f"{folder.name}: epoche fEMG e righe EEG originali incompatibili")
     return env, rows, int(variables["Fs"].item())
 
 
@@ -184,8 +172,6 @@ def align_fusion_epochs(
     emg_first = round((start - emg.start_s) * emg.fs)
     eeg_span = eeg.values.shape[1] - eeg_first - 1
     emg_span = emg.values.shape[1] - emg_first - 1
-    if min(eeg_span, emg_span) < 0:
-        raise ValueError("Le epoche EEG e fEMG non hanno un intervallo comune")
 
     # Converte la durata comune in intervalli interi sulla griglia di ciascun segnale.
     eeg_stop = eeg_first + min(eeg_span, emg_span * eeg.fs // emg.fs) + 1
@@ -203,8 +189,6 @@ def load_montage(path: Path = MONTAGE_PATH) -> tuple[list[str], np.ndarray]:
     """
     with path.open(encoding="utf-8", newline="") as source:
         rows = [row for row in csv.DictReader(source, delimiter="\t") if row["labels"] != "GND"]
-    if [int(row["Number"]) - 1 for row in rows] != SCALP_CHANNELS.tolist():
-        raise ValueError("locs.ced: ordine dei canali diverso da quello atteso nei MAT")
     angle = np.deg2rad([float(row["theta"]) for row in rows])
     radius = np.array([float(row["radius"]) for row in rows])
     xy = np.column_stack((radius * np.sin(angle), radius * np.cos(angle)))

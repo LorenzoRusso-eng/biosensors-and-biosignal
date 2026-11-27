@@ -1,6 +1,6 @@
 ---
 type: project
-updated: 2026-11-24
+updated: 2026-11-27
 status: active
 ---
 
@@ -107,10 +107,17 @@ implementata come differenza tra estremi senza divisione per la durata.
 **Impatto:** feature con lo stesso nome possono avere formule e dimensioni diverse.
 **Chiusura:** configurazione esplicita con bande, trasformazioni, formule,
 canali, Fs e finestre della baseline scelta.
-**Classificazione dai MAT:** adotta le bande e le formule dei sorgenti
-MATLAB, incluse slope come differenza fra gli estremi e varianza con
-divisore N−1. La discrepanza con la tabella del PDF resta documentata.
+**Classificazione dai MAT:** adotta le bande dei sorgenti MATLAB, la slope
+come differenza fra gli estremi e la varianza con divisore N−1.
 [Configurazione](../../README.md#scelte-della-classificazione-e-delle-figure).
+
+**Estremi della bandpower:** Python aggancia ciascun limite al bin più
+vicino. Il sorgente di MATLAB R2026a parte dall'ultimo bin con
+`f ≤ fMin` e arriva al primo con `f ≥ fMax`.
+Le log-potenze possono differire anche su una PSD identica. Il confronto
+di equivalenza richiede la stessa regola sui bin.
+[Verifica](../log.md#2026-11-27-query--estremi-delle-bande-nella-bandpower).
+
 Fonti: [preprocessing e feature](../concepts/preprocessing-e-feature.md),
 [consegna](../sources/consegna-esame.md), [codice](../sources/codice-matlab.md).
 

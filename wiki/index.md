@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-11-24
+updated: 2026-11-27
 status: active
 ---
 
@@ -31,6 +31,10 @@ Per studiare il codice, leggi il [report MATLAB in due parti](../reports/report_
 panoramica della pipeline e schede dettagliate di tutti i 41 file `.m`.
 Lo [snapshot del codice](../reports/matlab_code_inventory.json) ne registra
 la copertura e gli hash; l'esame completo ha aggiunto le questioni Q09-Q11.
+
+Il [report dei controlli](../reports/report_controlli.md) documenta dove
+vengono verificate struttura, dimensioni, selezione dei trial e integrità
+delle fonti, con l'esito di ciascun controllo e i riferimenti al codice.
 
 ## Sintesi
 

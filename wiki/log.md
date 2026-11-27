@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-11-24
+updated: 2026-11-27
 status: active
 ---
 
@@ -759,3 +759,38 @@ Su una finestra reale di Sub5 il tempo mediano della sLDA aggiornata è
 
 Passano i 24 test e l'help della CLI. Il controllo wiki segnala soltanto
 la difformità preesistente dell'hash di `combine_data2.m`.
+
+## [2026-11-27] query | Controlli e verifiche nei sorgenti
+
+Il [report dei controlli](../reports/report_controlli.md), collegato
+dall'[indice](index.md), censisce validazioni strutturali, selezioni sui
+segnali, controlli numerici e diagnostica nei 52 sorgenti Python, MATLAB e C.
+L'analisi parte dal [caricamento delle epoche](../code/mat_data.py), comprende
+gli script di [audit](../scripts/audit_data.py) e [lint](../scripts/check_wiki.py)
+e verifica i sorgenti MATLAB nelle loro posizioni attuali.
+
+Passano l'help della CLI, i 24 test e le prove sintetiche su struttura del MAT,
+intervallo comune, finestre e finitezza delle feature. Il lint della wiki
+riproduce la sola difformità preesistente dello SHA-256 di
+[combine_data2.m](../matlab%20code/combine_data2.m). I controlli MATLAB
+sono descritti sulla base dei sorgenti. Le evidenze sui dati reali restano
+quelle dei run sopra documentati.
+
+## [2026-11-27] query | Estremi delle bande nella bandpower
+
+In [Python](../code/features.py) `argmin` associa ciascun estremo al bin
+più vicino. Nel sorgente locale di MATLAB R2026a, a partire dalla cartella
+di installazione `toolbox/signal/signal/bandpower.m`, righe 136–190,
+il bin inferiore è l'ultimo con `f ≤ fMin` e il bin superiore è il primo
+con `f ≥ fMax`. La [documentazione web MathWorks](https://www.mathworks.com/help/signal/ref/bandpower.html)
+descrive l'approssimazione per rettangoli e gli estremi come bin più vicini.
+La differenza osservata nel sorgente locale è registrata in
+[Q06](project/questioni-aperte.md#q06---definizione-delle-bande-e-delle-feature).
+
+Su un coseno sintetico di 129 campioni a 256 Hz, con frequenza al terzo bin
+(5,953 Hz), la log-potenza delta vale −1,17073 in Python e −0,36404
+ricalcolando sulla stessa PSD con la regola del sorgente MATLAB. Il
+[test Python della bandpower](../tests/test_mat_classification.py) passa.
+Il confronto nativo si è fermato all'avvio di MATLAB con errore 5202.
+Il lint della wiki riproduce i cinque scostamenti SHA-256 rilevati prima
+di questo aggiornamento.

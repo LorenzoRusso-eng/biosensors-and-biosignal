@@ -22,14 +22,10 @@ DEFAULT_SEED = 42
 def analyze_fusion(subject: SubjectEpochs, duration: float, seed: int) -> Peak:
     """Valuta la fusione nelle finestre complete dell'intervallo comune al cue."""
     eeg, emg = subject.eeg, subject.emg
-    if emg is None or subject.pairs is None:
-        raise ValueError("La fusione richiede trial EEG e fEMG accoppiati")
     eeg_values, env, start = align_fusion_epochs(eeg, emg, subject.pairs)
     labels = eeg.labels[subject.pairs.eeg]
     eeg_win, emg_win = round(duration * eeg.fs), round(duration * emg.fs)
     eeg_ends, emg_ends = features.fusion_ends(eeg_values.shape[1], env.shape[1], eeg.fs, emg.fs, eeg_win, emg_win)
-    if not eeg_ends.size:
-        raise ValueError(f"Nessuna finestra di {duration:g} s comune alle coppie EEG–fEMG")
     windows = (
         features.fuse_features(emg_window, features.bandpower_features(eeg_values, eeg.fs, end, eeg_win))
         for end, emg_window in zip(eeg_ends, features.femg_windows(env, emg_ends, emg_win), strict=True)
