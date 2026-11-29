@@ -1,12 +1,12 @@
 ---
 type: project
-updated: 2026-11-24
+updated: 2026-11-29
 status: active
 ---
 
 # Stato e roadmap
 
-## Stato al 24 novembre 2026
+## Stato al 29 novembre 2026
 
 | Componente | Stato |
 | --- | --- |
@@ -16,15 +16,17 @@ status: active
 | Audit | Script e snapshot del 12 novembre disponibili; non rieseguiti per creare la wiki. |
 | Conoscenza | Wiki inizializzata con schede fonte, concetti, lacune e decisioni; manutenzione descritta nello schema. |
 | Preprocessing fEMG MATLAB | Eseguito con MATLAB R2026a. Otto MAT al cue con 2.100 epoche da Sub1 e Sub3–Sub9 nelle rispettive cartelle in `data/`. [Script e formato](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab). |
-| Classificazione Python | Fusione EEG–fEMG al cue per Sub1 e Sub3–Sub9, con IQR sul fEMG, taglio di Sub3/block1 e sLDA con QIS. |
-| Risultati | Primo run della fusione attuale su 8 soggetti e 1.586 coppie al cue. Tabelle, predizioni e matrici di confusione in `results/run-early-fusion/`. [Registro](../log.md#2026-11-24-ingest--primo-run-della-fusione-al-cue). |
+| Classificazione Python | Early e mid fusion EEG–fEMG al cue per Sub1 e Sub3–Sub9, con IQR sul fEMG, taglio di Sub3/block1 e sLDA con QIS. [Metodo](../concepts/validazione.md#mid-fusion-con-latenti-slda). |
+| Risultati | Primo run della early fusion su 8 soggetti e 1.586 coppie al cue. Tabelle, predizioni e matrici di confusione in `results/run-early-fusion/`. [Registro](../log.md#2026-11-24-ingest--primo-run-della-fusione-al-cue). |
 
 Questa tabella sintetizza [README](../../README.md),
 [configurazione](../../pyproject.toml), [comando di classificazione](../../code/main.py) e
 [audit](../sources/audit-dati.md). Lo snapshot del codice è descritto nella
 [scheda Python](../sources/progetto-python.md).
-I conteggi e le verifiche delle esecuzioni sono nel [registro](../log.md),
-inclusa la [prova completa della CLI su Sub5](../log.md#2026-11-24-ingest--avvio-python-e-verifica-completa-su-sub5).
+Il registro riporta conteggi e verifiche della
+[prova completa della CLI su Sub5](../log.md#2026-11-24-ingest--avvio-python-e-verifica-completa-su-sub5)
+e del [confronto dei tempi di mid ed early fusion su Sub9](../log.md#2026-11-28-query--tempi-di-mid-ed-early-fusion-su-sub9),
+[ripetuto con l'alimentatore collegato](../log.md#2026-11-29-query--ripetizione-su-sub9-con-alimentatore).
 
 ## Sequenza proposta
 

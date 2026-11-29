@@ -52,9 +52,11 @@ def plot_bp_topographies(averages, xy, output):
     save(figure, output / "fig_7_5_mappe_bandpower.png")
 
 
-def plot_confusions(peaks_by_subject, subjects, output, *, duration: float = FUSION_WINDOW[1]):
+def plot_confusions(
+    peaks_by_subject, subjects, output, *, duration: float = FUSION_WINDOW[1], method: str = FUSION_WINDOW[0],
+):
     """Somma i conteggi per la durata della finestra sui soggetti elaborati."""
-    window = ("Fusione", duration)
+    window = (method, duration)
     figure, axis = plt.subplots(figsize=(5.5, 5), layout="constrained")
     figure.suptitle("Matrice di confusione · " + ", ".join(f"Sub{s}" for s in subjects))
     matrix = np.zeros((len(CLASSES), len(CLASSES)), dtype=int)
@@ -63,20 +65,20 @@ def plot_confusions(peaks_by_subject, subjects, output, *, duration: float = FUS
         matrix += confusion_matrix(peak.labels, peak.predicted, labels=CLASSES)
     ConfusionMatrixDisplay(matrix, display_labels=PHONEMES).plot(ax=axis, colorbar=False, cmap="Blues")
     seconds = f"{duration:g}"
-    axis.set(title=f"Fusione · {seconds.replace('.', ',')} s", xlabel="Predetto", ylabel="Reale")
-    suffix = "" if window == FUSION_WINDOW else f"_{seconds.replace('.', 'p')}s"
+    axis.set(title=f"{method} · {seconds.replace('.', ',')} s", xlabel="Predetto", ylabel="Reale")
+    suffix = "" if duration == FUSION_WINDOW[1] else f"_{seconds.replace('.', 'p')}s"
     save(figure, output / f"fig_7_6_confusione{suffix}.png")
 
 
-def plot_tsne(peaks, seed, output):
-    """Visualizza in 2D le feature di fusione di Sub5 nella finestra di 1 s."""
+def plot_tsne(peaks, seed, output, *, method: str = FUSION_WINDOW[0]):
+    """Visualizza in 2D le feature in ingresso di Sub5 nella finestra di 1 s."""
     figure, axis = plt.subplots(figsize=(6, 5), layout="constrained")
-    peak = peaks[FUSION_WINDOW]
+    peak = peaks[method, FUSION_WINDOW[1]]
     standardized = StandardScaler().fit_transform(peak.features)
     embedding = TSNE(perplexity=30, init="pca", random_state=seed, n_jobs=1).fit_transform(standardized)
     for label, name, color in zip(CLASSES, PHONEMES, COLORS):
         x, y = embedding[peak.labels == label].T
         axis.scatter(x, y, color=color, label=name, s=14, alpha=0.8)
-    axis.set(title="t-SNE · Fusione · Sub5 · 1 s", xlabel="Dimensione 1", ylabel="Dimensione 2")
+    axis.set(title=f"t-SNE · {method} · Sub5 · 1 s", xlabel="Dimensione 1", ylabel="Dimensione 2")
     axis.legend(frameon=False, fontsize=8, ncols=2)
     save(figure, output / "fig_7_7_tsne_sub5.png")

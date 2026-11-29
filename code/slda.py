@@ -1,4 +1,4 @@
-"""sLDA dei sorgenti MATLAB e ricerca di tmax con le partizioni del §7.6."""
+"""sLDA, proiezioni discriminanti e ricerca di tmax con le partizioni del §7.6."""
 
 from dataclasses import dataclass
 
@@ -89,7 +89,39 @@ def predict(train: np.ndarray, labels: np.ndarray, test: np.ndarray) -> np.ndarr
     return _fit(train, labels).predict(test)
 
 
-def scan_windows(windows, labels, folds, origin_s, fs, win, end_samples) -> Peak:
+def slda_latents(
+    train: np.ndarray, labels: np.ndarray, test: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Proietta train e test nello spazio discriminante dei cinque fonemi."""
+    model = _fit(train, labels)
+    contrasts = model.coef_[1:] - model.coef_[0]
+    _, singular_values, axes = np.linalg.svd(contrasts, full_matrices=False)
+    tolerance = (
+        singular_values[0] * max(contrasts.shape) * np.finfo(singular_values.dtype).eps
+    )
+    projection = axes[singular_values > tolerance].T
+    center = model.priors_ @ model.means_
+    return (train - center) @ projection, (test - center) @ projection
+
+
+def predict_mid_fusion(
+    train: np.ndarray, labels: np.ndarray, test: np.ndarray, *, n_femg_features: int,
+) -> np.ndarray:
+    """Proietta i blocchi fEMG ed EEG separatamente e classifica i latenti uniti."""
+    femg_train, femg_test = slda_latents(
+        train[:, :n_femg_features], labels, test[:, :n_femg_features],
+    )
+    eeg_train, eeg_test = slda_latents(
+        train[:, n_femg_features:], labels, test[:, n_femg_features:],
+    )
+    latent_train = np.column_stack((femg_train, eeg_train))
+    latent_test = np.column_stack((femg_test, eeg_test))
+    return predict(latent_train, labels, latent_test)
+
+
+def scan_windows(
+    windows, labels, folds, origin_s, fs, win, end_samples, *, predict_fold=predict,
+) -> Peak:
     """Classifica le finestre fornite e misura il centro fra i due estremi inclusi.
 
     `end_samples` contiene gli indici finali da zero. Il miglior risultato
@@ -101,7 +133,7 @@ def scan_windows(windows, labels, folds, origin_s, fs, win, end_samples) -> Peak
         predicted = np.empty_like(labels)
         fold_accuracy = []
         for train, test in folds:
-            predicted[test] = predict(features[train], labels[train], features[test])
+            predicted[test] = predict_fold(features[train], labels[train], features[test])
             fold_accuracy.append(np.mean(predicted[test] == labels[test]))
         accuracy = float(np.mean(fold_accuracy))
         if best is None or accuracy > best.accuracy:

@@ -1,12 +1,12 @@
 ---
 type: source
-updated: 2026-11-24
+updated: 2026-11-28
 status: active
 ---
 
 # Fonte: stato del progetto Python
 
-Snapshot del 24 novembre 2026 per la classificazione Python del §7.
+Snapshot del 28 novembre 2026 per la baseline Python del §7 e la mid fusion.
 
 ## Stato letto nei file
 
@@ -29,10 +29,17 @@ Snapshot del 24 novembre 2026 per la classificazione Python del §7.
 - I CSV riportano la fusione a 0,5 e 1 s, con tempi riferiti al cue.
   Per entrambe le durate si salva una matrice aggregata delle predizioni
   dalla finestra migliore di ciascun soggetto. Il t-SNE di Sub5 usa 1 s.
-  Gli artefatti sono salvati in `results/classification/mat-iqr/cue/`.
+  Gli artefatti della early fusion sono salvati in
+  `results/classification/mat-iqr/cue/` e quelli della mid fusion in
+  `results/classification/mat-iqr/cue/mid/`.
   `--seed` ha valore
   predefinito 42 e controlla i fold e il t-SNE.
   [Classificazione](../../code/main.py).
+- Il comando accetta `--fusion mid`. `slda_latents` proietta le feature
+  EEG e fEMG separatamente, con un fit per modalità sul training di ogni
+  fold e finestra. `predict_mid_fusion` classifica i latenti concatenati.
+  I test verificano la ricostruzione dei contrasti sul test e i tre fit
+  sul training. [Validazione](../concepts/validazione.md#mid-fusion-con-latenti-slda).
 - Le feature riprendono i sorgenti MATLAB. Le verifiche coprono ordine delle
   colonne, statistiche fEMG, potenze di banda, finestre inclusive e pairing.
   La sLDA riceve una riga per trial, usa la LDA di scikit-learn e replica
@@ -79,9 +86,9 @@ fold e fonema, le predizioni out-of-fold e le matrici di confusione sono in
 - [Configurazione](../../pyproject.toml): `[project]`, `[dependency-groups]`.
 - [Versione Python](../../.python-version) e [lockfile](../../uv.lock).
 - [README](../../README.md): Stato del progetto, Ambiente e avvio, Wiki del progetto.
-- [Classificazione](../../code/main.py): `analyze_subject`, `write_tables` e scelta della coorte.
+- [Classificazione](../../code/main.py): `analyze_fusion`, `write_tables`, scelta del metodo e coorte.
 - [Caricamento e fusione](../../code/mat_data.py), funzioni `load_subject`, `screen_eeg`, `_keep_emg_by_iqr` e `align_fusion_epochs`.
 - [Montaggio](../../matlab%20code/locs.ced): ordine, nome e coordinate polari dei canali letti da `load_montage`.
 - [Feature](../../code/features.py): formule, indici e locatori MATLAB nelle docstring.
-- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit` e `predict`.
+- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit`, `slda_latents`, `predict_mid_fusion` e `scan_windows`.
 - [Test](../../tests/test_mat_classification.py): feature fEMG e bandpower EEG, stima QIS, discriminanti sLDA, caricamento dei MAT e abbinamento dei trial.

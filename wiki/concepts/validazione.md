@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-11-24
+updated: 2026-11-29
 status: active
 ---
 
@@ -42,6 +42,47 @@ predizioni e accuracy con feature e fold comuni. Il confronto usa le
 finestre a `tmax` selezionate dal porting Python della decisione D08 e
 l'estremo fisso per EEG-BP.
 [Protocollo e risultati della prova](../log.md#2026-11-23-query--confronto-nativo-della-slda-su-sub5).
+
+## Mid fusion con latenti sLDA
+
+Per ogni finestra e fold, `slda_latents` usa `MatlabQIS` per stimare la
+sLDA sulle feature di una modalità del training. La SVD dei contrasti
+fra `coef_` e la riga del primo fonema fornisce una base ortonormale.
+Conserva gli assi con valore singolare superiore a
+`s_max * max(contrasts.shape) * eps`, fino a quattro per modalità. Le
+feature di train e test vengono proiettate dopo avere sottratto lo stesso
+baricentro dei centroidi, pesato sui prior del training.
+`predict_mid_fusion` concatena le coordinate fEMG ed EEG e usa una terza
+sLDA per classificare il test dopo il fit sui latenti del training.
+[Implementazione](../../code/slda.py),
+[D11](../project/decisioni.md#d11---mid-fusion-con-latenti-slda).
+
+Con lo stesso seme, early e mid fusion usano le stesse coppie, posizioni
+e partizioni. Per ogni metodo e durata, `scan_windows` sceglie la finestra
+con la media delle accuracy dei cinque fold più alta, prendendo la prima
+in caso di parità. `tmax_s` è il centro della finestra rispetto al cue.
+L'accuracy a `tmax` descrive il massimo esplorativo sulla scansione.
+Il t-SNE di Sub5 usa le feature in ingresso alla migliore finestra di 1 s.
+[Avvio](../../README.md#eseguire-la-mid-fusion).
+
+Le scansioni complete della CLI con entrambi i metodi su Sub9 usano 268
+coppie. I tempi e la configurazione sono nel
+[registro del primo confronto](../log.md#2026-11-28-query--tempi-di-mid-ed-early-fusion-su-sub9)
+e nella [ripetizione con alimentatore](../log.md#2026-11-29-query--ripetizione-su-sub9-con-alimentatore).
+
+Su un campione di 12 finestre di Sub9 con alimentatore, la scansione di
+entrambi i metodi ha avuto il tempo mediano più breve con un thread per
+pool numerico fra i limiti provati da 1 a 16. Finestre e fold vengono
+elaborati in sequenza. [Confronto dei thread](../log.md#2026-11-29-query--effetto-dei-thread-numerici-su-sub9).
+
+La [misura della RAM su Sub9](../log.md#2026-11-29-query--picco-di-ram-su-sub9)
+registra circa 1,45 GiB di picco residente per ciascun metodo nella prova
+campionata con un thread per pool.
+
+Il [confronto fra uno e due processi](../log.md#2026-11-29-query--due-processi-in-parallelo-per-la-fusione)
+misura il tempo complessivo di mid ed early fusion su Sub9 con un thread
+per pool in ciascun processo. Due comandi sulla coorte completa salvano
+gli aggregati in cartelle distinte per metodo.
 
 ## Requisiti documentati
 

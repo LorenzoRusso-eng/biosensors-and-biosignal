@@ -169,9 +169,26 @@ Sub10 dispone dei soli XDF.
 [Epoche e allineamento](wiki/concepts/allineamento-trial.md).
 
 `--seed` imposta il seme dei fold e del t-SNE. Il valore predefinito è 42.
-Le tabelle `accuracies.csv`, `summary.csv` e i PNG sono scritti in
+La baseline usa `--fusion early` per impostazione predefinita. Le tabelle
+`accuracies.csv`, `summary.csv` e i PNG della early fusion sono scritti in
 `results/classification/mat-iqr/cue/<soggetti>/`, con cartella `all`
 per Sub1 e Sub3–Sub9. Il comando crea `results/` al primo salvataggio.
+
+### Eseguire la mid fusion
+
+```powershell
+uv run code/main.py 5 --fusion mid
+```
+
+Per ogni finestra e fold, la mid fusion proietta le feature EEG e fEMG
+separatamente con due sLDA addestrate sul training. Le proiezioni ricavano
+fino a quattro coordinate per modalità dai contrasti dei discriminanti.
+Una terza sLDA classifica i latenti concatenati. A parità di seme, i due
+metodi usano gli stessi trial, le stesse finestre e gli stessi cinque fold.
+[Metodo e validazione](wiki/concepts/validazione.md#mid-fusion-con-latenti-slda).
+
+I risultati della mid fusion vengono scritti in
+`results/classification/mat-iqr/cue/mid/<soggetti>/`.
 
 ### Classificazione con fEMG ripulito via IQR
 
@@ -244,10 +261,9 @@ da −2 a +2 s rispetto al cue, alle rispettive frequenze di campionamento.
 Le finestre complete usano gli stessi trial e gli stessi fold.
 [Verifica delle coppie](wiki/concepts/allineamento-trial.md).
 
-Per Sub3 il caricatore legge anche `block1.xdf`, confronta i 150 marker con
-le prime etichette EEG del MAT e calcola il taglio a 900 s dal primo campione
-EEG sincronizzato. Scarta l'intero trial se l'epoca EEG inizia prima dei
-900 s. L'EEG inizia a cue −3 s e l'fEMG a cue −2 s.
+Per Sub3 il caricatore legge i cue di `block1.xdf` e calcola il taglio a
+900 s dal primo campione EEG sincronizzato. Scarta l'intero trial se
+l'epoca EEG inizia prima dei 900 s. L'EEG inizia a cue −3 s e l'fEMG a cue −2 s.
 Il filtro seleziona solo trial interi. Nei dati distribuiti esclude i
 trial 1–83 di block1.
 [Taglio di Sub3](wiki/project/questioni-aperte.md#q03---esclusione-temporale-di-sub3).
@@ -272,13 +288,15 @@ Con OpenBLAS, impostare `$env:OPENBLAS_NUM_THREADS = '1'` nella shell prima
 del comando può ridurre il tempo di addestramento per queste dimensioni.
 [Misure sugli input reali](wiki/log.md#2026-11-24-ingest--accelerazione-della-qis-nella-fusione).
 
-I CSV riportano i risultati di fusione a 0,5 e 1 s. `tmax_s` indica il
-centro della migliore finestra rispetto al cue. Per ciascuna durata, la matrice
+I CSV riportano i risultati di fusione a 0,5 e 1 s. Per ciascun metodo e
+durata, `tmax_s` indica il centro, rispetto al cue, della finestra con
+accuracy media più alta sui cinque fold. Per ciascuna durata, la matrice
 di confusione somma i conteggi dei fold della migliore finestra di ogni
 soggetto elaborato. I file sono `fig_7_6_confusione_0p5s.png` per 0,5 s
 e `fig_7_6_confusione.png` per 1 s.
-Quando si elabora Sub5, il t-SNE mostra le feature di fusione della
-finestra di 1 s, con standardizzazione, inizializzazione PCA e perplexity 30.
+Quando si elabora Sub5, il t-SNE mostra le feature in ingresso della migliore
+finestra di 1 s del metodo scelto, con standardizzazione, inizializzazione
+PCA e perplexity 30.
 
 Il [test delle feature](tests/test_mat_classification.py) verifica l'ordine
 MATLAB delle colonne, gli estremi delle finestre, le statistiche fEMG e le

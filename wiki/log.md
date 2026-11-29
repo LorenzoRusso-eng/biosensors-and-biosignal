@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-11-27
+updated: 2026-11-29
 status: active
 ---
 
@@ -794,3 +794,174 @@ ricalcolando sulla stessa PSD con la regola del sorgente MATLAB. Il
 Il confronto nativo si è fermato all'avvio di MATLAB con errore 5202.
 Il lint della wiki riproduce i cinque scostamenti SHA-256 rilevati prima
 di questo aggiornamento.
+
+## [2026-11-28] ingest | Mid fusion con latenti sLDA
+
+Aggiunta l'opzione `--fusion mid` al [comando di classificazione](../code/main.py).
+Per ciascun fold e finestra, i contrasti della sLDA producono una base per
+modalità. La sLDA finale classifica la concatenazione dei latenti fEMG ed
+EEG. Documentati [D11](project/decisioni.md#d11---mid-fusion-con-latenti-slda),
+[validazione](concepts/validazione.md#mid-fusion-con-latenti-slda),
+[snapshot Python](sources/progetto-python.md) e
+[avvio](../README.md#eseguire-la-mid-fusion). La rilettura delle fonti Python
+include le rimozioni dei controlli nel commit `5d20d5c`.
+
+Passano 26 test e l'help della CLI. Verificati entrambi i metodi sui MAT
+di Sub5 con 224 coppie, cinque fold comuni a seme 42 e tre finestre per
+ciascuna durata. La prova ha controllato la selezione di `tmax` come massimo
+fra le finestre campionate e la scrittura dei due CSV e dei tre PNG in
+cartelle temporanee.
+
+Il lint della wiki rileva la sola difformità SHA-256 preesistente di
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-11-28] query | Tempi di mid ed early fusion su Sub9
+
+Il conteggio di `load_subject` dopo le selezioni ha dato 129 coppie per
+Sub1, 178 per Sub3, 125 per Sub4, 224 per Sub5, 230 per Sub6, 225 per Sub7,
+207 per Sub8 e 268 per Sub9. Il massimo è Sub9, con 288 epoche EEG dopo
+lo screening e 280 fEMG dopo la pulizia IQR. [Caricatore](../code/mat_data.py).
+
+Su Intel Core i5-1240P, la mid fusion è partita alle 22:59:38 e la early
+fusion alle 23:17:11, dopo la chiusura della mid fusion. I due comandi
+hanno usato le stesse 268 coppie al cue, EEG a 256 Hz, fEMG a 2.400 Hz,
+finestre di 0,5 e 1 s e cinque fold stratificati con seme 42. OpenBLAS e
+OpenMP sono stati limitati a un thread. I tempi comprendono l'avvio del
+comando, il caricamento dei MAT, la classificazione e il salvataggio.
+[Validazione](concepts/validazione.md#mid-fusion-con-latenti-slda).
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+uv --cache-dir .uv-cache run --locked --offline code/main.py 9 --fusion mid --seed 42
+uv --cache-dir .uv-cache run --locked --offline code/main.py 9 --fusion early --seed 42
+```
+
+| Metodo | Tempo totale | Accuracy a 0,5 s | Accuracy a 1 s | Cartella dei risultati |
+| --- | ---: | ---: | ---: | --- |
+| Mid fusion | 1.053,021 s | 79,11% | 86,93% | `results/classification/mat-iqr/cue/mid/Sub9/` |
+| Early fusion | 1.088,375 s | 69,41% | 79,49% | `results/classification/mat-iqr/cue/Sub9/` |
+
+Entrambi i comandi sono terminati con codice 0. Per ciascun metodo sono
+stati verificati i conteggi e la coerenza di `accuracies.csv` e
+`summary.csv` e l'integrità dei due PNG delle matrici di confusione.
+Il controllo della wiki rileva la difformità SHA-256 già registrata per
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-11-29] query | Ripetizione su Sub9 con alimentatore
+
+La mid fusion è partita alle 00:09:47 e la early fusion alle 00:20:30,
+dopo la chiusura della mid fusion. Windows riportava alimentazione da
+rete all'avvio, dopo il caricamento, alla fine di ogni scansione e a
+chiusura di entrambi i run. Il report storico della batteria ha restituito
+accesso negato e l'alimentazione del run di riferimento resta da confermare.
+[Prima misura](#2026-11-28-query--tempi-di-mid-ed-early-fusion-su-sub9).
+
+La prova ha usato le stesse 268 coppie al cue, le finestre di 0,5 e 1 s,
+cinque fold stratificati con seme 42 e un thread per OpenBLAS e OpenMP.
+È stata invocata `main.main()` con `9 --fusion mid --seed 42` e poi
+`9 --fusion early --seed 42`. `RESULTS` è stato impostato nel processo su
+`results/classification/mat-iqr/cue/ac-2026-11-29_000947/`. I tempi
+includono avvio, caricamento dei MAT, classificazione e salvataggio.
+[Classificazione](../code/main.py).
+
+| Metodo | Riferimento del 28 novembre | Con alimentatore | Riduzione misurata |
+| --- | ---: | ---: | ---: |
+| Mid fusion | 1.053,021 s | 642,710 s | 410,311 s (38,97%) |
+| Early fusion | 1.088,375 s | 355,240 s | 733,135 s (67,36%) |
+| Totale | 2.141,396 s | 997,950 s | 1.143,446 s (53,40%) |
+
+Entrambi i run sono terminati con codice 0. I due CSV di ciascun metodo
+coincidono con quelli precedenti e i quattro PNG delle matrici di
+confusione sono integri. Il controllo della wiki rileva la difformità
+SHA-256 già registrata per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-11-29] query | Effetto dei thread numerici su Sub9
+
+Sul portatile alimentato da rete, `analyze_fusion` ha usato le 268 coppie
+EEG–fEMG di Sub9 con cinque fold stratificati e seme 42. Per ciascuna
+durata di 0,5 e 1 s sono state prese sei finestre a posizioni distribuite
+con `np.linspace(0, len(eeg_ends) - 1, 6, dtype=int)`. I tempi misurano
+estrazione delle feature e classificazione dopo il caricamento e
+l'allineamento delle epoche. [Classificazione](../code/main.py).
+
+Ogni configurazione è stata misurata tre volte variando l'ordine.
+`threadpoolctl` ha impostato e verificato il limite di entrambi i pool
+OpenBLAS e del pool OpenMP VCOMP. La tabella riporta il tempo mediano per
+le 12 finestre di ciascun metodo.
+
+| Thread per pool | Mid fusion | Early fusion |
+| ---: | ---: | ---: |
+| 1 | 4,032 s | 4,002 s |
+| 2 | 4,315 s | 4,317 s |
+| 4 | 4,477 s | 4,479 s |
+| 8 | 4,533 s | 4,559 s |
+| 16 | 4,622 s | 4,604 s |
+
+Un thread è stato il più rapido per entrambi i metodi in ogni replica.
+Il tempo mediano con 16 thread è aumentato del 14,6% per la mid fusion
+e del 15,0% per la early fusion. Per ogni metodo e durata coincidono
+`tmax` e le predizioni della finestra selezionata in tutte le prove.
+[Scansione](../code/slda.py).
+
+Il controllo della wiki rileva la difformità SHA-256 già registrata per
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-11-29] query | Picco di RAM su Sub9
+
+Mid ed early fusion sono state avviate in processi Python distinti e
+sequenziali con `main.main()`, un thread per pool numerico, seme 42 e i MAT
+reali di Sub9. Ogni processo ha caricato le 268 coppie, classificato sei
+finestre per durata con i cinque fold della pipeline e salvato CSV e
+figure in una cartella temporanea. Le finestre sono quelle del
+[confronto sui thread](#2026-11-29-query--effetto-dei-thread-numerici-su-sub9).
+
+La misura usa il working set del processo Python. Windows riporta la RAM
+residente corrente in `WorkingSetSize` e il massimo dall'avvio del
+processo in `PeakWorkingSetSize`.
+[Contatori di Windows](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters).
+
+| Metodo | RAM a fine caricamento | Picco fino al caricamento | Picco della prova |
+| --- | ---: | ---: | ---: |
+| Mid fusion | 566,34 MiB | 1.356,56 MiB | 1.487,39 MiB |
+| Early fusion | 566,57 MiB | 1.356,79 MiB | 1.487,32 MiB |
+
+In entrambi i processi il picco finale è stato raggiunto nelle scansioni
+e il contatore ha mantenuto quel valore fino al termine del salvataggio.
+I due processi sono terminati con codice 0. I valori sono misure delle
+esecuzioni campionate dedicate alla RAM. [Elaborazione](../code/main.py).
+
+Il controllo della wiki rileva la difformità SHA-256 già registrata per
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-11-29] query | Due processi in parallelo per la fusione
+
+Sul portatile con 15,71 GiB di RAM fisica utilizzabile e 16 processori
+logici, `main.main()` ha elaborato Sub9 con mid ed early fusion in
+processi distinti e un thread per OpenBLAS e OpenMP. Ciascun processo ha
+caricato le stesse 268 coppie, valutato 16 finestre distribuite lungo
+la scansione per ciascuna durata, usato seme 42 e salvato i CSV e i PNG.
+La prova ha impiegato cartelle temporanee e ha incluso avvio, caricamento,
+classificazione e salvataggio. [Comando](../code/main.py).
+
+| Processi contemporanei | Tempo per completare entrambi i metodi | Mediana | RAM di sistema disponibile minima osservata |
+| ---: | --- | ---: | ---: |
+| 1 | 33,470 s e 33,073 s | 33,271 s | 3,058 GiB |
+| 2 | 18,841 s e 18,244 s | 18,543 s | 1,840 GiB |
+
+L'ordine delle prove era 1, 2, 2, 1. Il tempo mediano con due processi
+si è ridotto del 44,3%. I CSV coincidono per metodo fra tutte le prove.
+Il picco residente per processo era circa 1,45 GiB. Nel controllo di Sub3
+con early fusion, il caricamento dell'XDF e la scansione campionata delle
+178 coppie hanno raggiunto 1,022 GiB di picco residente.
+[Caricatore](../code/mat_data.py).
+
+Con la disponibilità di RAM osservata all'avvio delle prove, circa
+4,5 GiB, il confronto supporta due processi simultanei. La CLI attuale
+può eseguire un comando per metodo sulla coorte, scorrendo Sub1 e Sub3–Sub9
+in ciascun processo. Gli aggregati sono salvati in `cue/all/` e
+`cue/mid/all/` sotto `results/classification/mat-iqr/`.
+[Salvataggio](../code/main.py).
+
+Il controllo della wiki rileva la difformità SHA-256 già registrata per
+[combine_data2.m](../matlab%20code/combine_data2.m).

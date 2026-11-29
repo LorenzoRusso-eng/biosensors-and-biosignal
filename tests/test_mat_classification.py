@@ -140,6 +140,49 @@ class MatlabSldaTests(unittest.TestCase):
                 np.testing.assert_array_equal(slda.predict(train, labels, test), classes[expected_scores.argmax(axis=1)])
 
 
+class MidFusionTests(unittest.TestCase):
+    def test_latents_preserve_score_contrasts_on_test_trials(self):
+        rng = np.random.default_rng(42)
+        labels = np.repeat(slda.CLASSES, 10)
+        train = rng.normal(size=(len(labels), 12))
+        test = rng.normal(size=(7, 12))
+        latent_train, latent_test = slda.slda_latents(train, labels, test)
+        self.assertEqual(latent_train.shape, (len(train), 4))
+        self.assertEqual(latent_test.shape, (len(test), 4))
+
+        model = slda._fit(train, labels)
+        train_scores = model.decision_function(train)
+        test_scores = model.decision_function(test)
+        train_with_intercept = np.column_stack((latent_train, np.ones(len(train))))
+        test_with_intercept = np.column_stack((latent_test, np.ones(len(test))))
+        reconstructed_weights = np.linalg.lstsq(
+            train_with_intercept, train_scores[:, 1:] - train_scores[:, :1], rcond=None,
+        )[0]
+        np.testing.assert_allclose(
+            test_with_intercept @ reconstructed_weights,
+            test_scores[:, 1:] - test_scores[:, :1],
+            atol=1e-12,
+        )
+
+    def test_mid_fusion_fits_each_modality_then_the_combined_latents(self):
+        rng = np.random.default_rng(42)
+        labels = np.repeat(slda.CLASSES, 10)
+        train = rng.normal(size=(len(labels), 18))
+        test = rng.normal(size=(7, 18))
+        n_femg_features = 6
+        with patch.object(slda, "_fit", wraps=slda._fit) as fit:
+            predicted = slda.predict_mid_fusion(train, labels, test, n_femg_features=n_femg_features)
+
+        femg_fit, eeg_fit, latent_fit = fit.call_args_list
+        np.testing.assert_array_equal(femg_fit.args[0], train[:, :n_femg_features])
+        np.testing.assert_array_equal(eeg_fit.args[0], train[:, n_femg_features:])
+        self.assertEqual(latent_fit.args[0].shape, (len(train), 8))
+        for call in fit.call_args_list:
+            np.testing.assert_array_equal(call.args[1], labels)
+        self.assertEqual(predicted.shape, (len(test),))
+        self.assertTrue(np.isin(predicted, slda.CLASSES).all())
+
+
 class MatLoaderTests(unittest.TestCase):
     """Esercita il caricamento dei MAT, lo screening e il pairing dei trial."""
 

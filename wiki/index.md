@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-11-27
+updated: 2026-11-29
 status: active
 ---
 
@@ -10,17 +10,27 @@ Base di conoscenza del progetto sulla classificazione di cinque fonemi da EEG
 e fEMG. Prima compilazione: 17 novembre 2026, a partire dalle fonti locali e
 dall'audit del 12 novembre. La [classificazione Python](sources/progetto-python.md)
 esegue la fusione EEG–fEMG al cue per Sub1 e Sub3–Sub9 e conserva gli
-assi canali × campioni × trial. La fusione concatena la
-bandpower EEG con le statistiche dell'inviluppo fEMG.
+assi canali × campioni × trial. La early fusion concatena la bandpower EEG
+con le statistiche dell'inviluppo fEMG. La [mid fusion](concepts/validazione.md#mid-fusion-con-latenti-slda)
+classifica i latenti ottenuti dalle due proiezioni sLDA per fold.
 I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
 L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
 genera un MAT per soggetto. Python applica l'IQR dopo la lettura e
 [abbina i trial](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr)
 per la fusione.
 Il [registro](log.md) documenta l'esecuzione storica dagli `.npz` e il primo
-run della fusione attuale su 1.586 coppie al cue in `results/run-early-fusion/`.
+run della early fusion su 1.586 coppie al cue in `results/run-early-fusion/`.
 Documenta anche il preprocessing nativo in MATLAB, con otto MAT fEMG al cue
 nelle cartelle dei soggetti in `data/`.
+La [misura dei tempi su Sub9](log.md#2026-11-28-query--tempi-di-mid-ed-early-fusion-su-sub9)
+confronta mid ed early fusion sulle 268 coppie utilizzabili del soggetto.
+Le due scansioni sono state [ripetute con l'alimentatore collegato](log.md#2026-11-29-query--ripetizione-su-sub9-con-alimentatore).
+Un [confronto dei thread numerici](log.md#2026-11-29-query--effetto-dei-thread-numerici-su-sub9)
+misura l'effetto dei limiti da 1 a 16 su un campione di finestre di Sub9.
+Una [misura della RAM](log.md#2026-11-29-query--picco-di-ram-su-sub9)
+riporta i picchi residenti dei due metodi su Sub9.
+Una [prova con due processi](log.md#2026-11-29-query--due-processi-in-parallelo-per-la-fusione)
+confronta mid ed early fusion eseguite in sequenza e in parallelo.
 
 Inizia dalla [sintesi](overview.md), poi consulta lo
 [stato del progetto](project/stato-e-roadmap.md) e le
@@ -60,7 +70,7 @@ delle fonti, con l'esito di ciascun controllo e i riferimenti al codice.
 | [Protocollo e segnali](concepts/protocollo-e-segnali.md) | Classi, stream, canali, frequenze e dizionario delle variabili MAT. |
 | [Preprocessing e feature](concepts/preprocessing-e-feature.md) | Pipeline descritta, verifica della replica fEMG dagli XDF e vincoli dei dati già elaborati. |
 | [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, intervallo comune al cue, selezione di Sub3 e verifiche storiche sui MAT. |
-| [Validazione e reporting](concepts/validazione.md) | sLDA scikit-learn con QIS e SVD ridotta, confronto nativo con MATLAB su Sub5, cinque fold e metriche. |
+| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, latenti della mid fusion e selezione di `tmax`. |
 
 ## Gestione del progetto
 

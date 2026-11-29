@@ -1,6 +1,6 @@
 ---
 type: project
-updated: 2026-11-24
+updated: 2026-11-28
 status: active
 ---
 
@@ -137,6 +137,17 @@ La fusione usa i trial accoppiati dopo lo screening EEG e l'IQR fEMG,
 ritagliati al loro intervallo comune.
 [Comando di avvio](../../README.md#riprodurre-la-baseline-del-problema),
 [abbinamento](../concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr).
+
+## D11 - Mid fusion con latenti sLDA
+
+Decisione adottata il 2026-11-28 su richiesta dell'utente. Per ogni fold
+e finestra, EEG e fEMG vengono proiettati separatamente sulle basi SVD
+dei contrasti sLDA appresi sul training, con centratura sul baricentro
+dei fonemi a prior uniformi. Si concatenano fino a otto latenti per
+trial e si addestra una sLDA finale. La mid fusion usa la stessa scansione
+e seleziona il proprio `tmax` per ciascuna durata.
+[Validazione](../concepts/validazione.md#mid-fusion-con-latenti-slda),
+[comando](../../README.md#eseguire-la-mid-fusion).
 
 ## P01 - Percorso d'esame
 
