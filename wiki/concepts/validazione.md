@@ -12,14 +12,10 @@ d'esame. [Consegna](../sources/consegna-esame.md).
 
 ## Baseline Python
 
-La classificazione dai MAT usa cinque fold stratificati per soggetto, con
-seme 42 configurabile e finestre di 0,5 e 1 s. Per EEG-BP valuta le finestre
-con estremo fissato da `classifydata_bp2.m`. Per le modalità con scansione,
-i punteggi a `tmax` riusano i fold con cui si seleziona la finestra e
-descrivono i massimi della scansione. Le modalità singole usano i rispettivi
-trial accettati e la fusione usa la loro intersezione. La colonna
-`time_reference` descrive lo zero temporale dei picchi. Il riepilogo
-aggrega i tempi solo su riferimenti omogenei.
+La classificazione dai MAT usa i trial EEG–fEMG accoppiati, finestre di
+0,5 e 1 s e cinque fold stratificati per soggetto, con seme configurabile
+e valore predefinito 42. La colonna `time_reference` riporta il cue come
+riferimento temporale dei picchi.
 [Implementazione](../../code/slda.py),
 [configurazione delle figure](../../README.md#scelte-della-classificazione-e-delle-figure).
 
@@ -57,15 +53,7 @@ sLDA per classificare il test dopo il fit sui latenti del training.
 [Implementazione](../../code/slda.py),
 [D11](../project/decisioni.md#d11---mid-fusion-con-latenti-slda).
 
-Con lo stesso seme, early e mid fusion usano le stesse coppie, posizioni
-e partizioni. Per ogni metodo e durata, `scan_windows` sceglie la finestra
-con la media delle accuracy dei cinque fold più alta, prendendo la prima
-in caso di parità. `tmax_s` è il centro della finestra rispetto al cue.
-L'accuracy a `tmax` descrive il massimo esplorativo sulla scansione.
-Il t-SNE di Sub5 usa le feature in ingresso alla migliore finestra di 1 s.
-[Avvio](../../README.md#eseguire-la-mid-fusion).
-
-Le scansioni complete della CLI con entrambi i metodi su Sub9 usano 268
+Le scansioni complete di early e mid fusion su Sub9 usano 268
 coppie. I tempi e la configurazione sono nel
 [registro del primo confronto](../log.md#2026-11-28-query--tempi-di-mid-ed-early-fusion-su-sub9)
 e nella [ripetizione con alimentatore](../log.md#2026-11-29-query--ripetizione-su-sub9-con-alimentatore).
@@ -83,6 +71,28 @@ Il [confronto fra uno e due processi](../log.md#2026-11-29-query--due-processi-i
 misura il tempo complessivo di mid ed early fusion su Sub9 con un thread
 per pool in ciascun processo. Due comandi sulla coorte completa salvano
 gli aggregati in cartelle distinte per metodo.
+
+## Late fusion con soft voting
+
+Per ogni finestra e fold, `predict_late_fusion` addestra una sLDA con QIS
+sulla bandpower EEG del training e una sulle statistiche dell'inviluppo
+fEMG del training. I modelli usano le stesse etichette, quindi le colonne
+di `predict_proba` hanno lo stesso ordine. Per il trial di test il punteggio
+di ogni fonema è la media aritmetica delle due probabilità. Si predice il
+fonema con il punteggio più alto.
+[Implementazione](../../code/slda.py),
+[D12](../project/decisioni.md#d12---late-fusion-con-soft-voting).
+
+## Scansione delle finestre
+
+Con lo stesso seme, early, mid e late fusion usano le stesse coppie al cue,
+posizioni e partizioni. Per ogni metodo e durata, `scan_windows` sceglie
+la finestra con la media delle accuracy dei cinque fold più alta,
+prendendo la prima in caso di parità. `tmax_s` è il centro della finestra
+rispetto al cue e la relativa accuracy è un massimo esplorativo sulla
+scansione. Il t-SNE di Sub5 usa le feature in ingresso alla migliore
+finestra di 1 s.
+[Avvio](../../README.md#riprodurre-la-baseline-del-problema).
 
 ## Requisiti documentati
 

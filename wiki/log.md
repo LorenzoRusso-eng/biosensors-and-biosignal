@@ -965,3 +965,26 @@ in ciascun processo. Gli aggregati sono salvati in `cue/all/` e
 
 Il controllo della wiki rileva la difformità SHA-256 già registrata per
 [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-11-29] ingest | Late fusion con soft voting
+
+Il comando `uv run code/main.py 5 --fusion late` usa due sLDA con QIS
+per fold e finestra e assegna ogni trial al fonema con la probabilità
+media più alta. Le probabilità EEG e fEMG hanno peso 0,5 ciascuna.
+La valutazione usa le coppie al cue e la scansione comune delle finestre.
+[Classificazione](../code/main.py), [predittore](../code/slda.py),
+[decisione D12](project/decisioni.md#d12---late-fusion-con-soft-voting).
+
+Verificati l'help della CLI e i 27 test automatici, incluso un caso in cui
+il fonema scelto dal voto è il secondo più probabile per entrambe le
+modalità. La prova della CLI con i MAT reali di Sub5 ha usato 224 coppie,
+sei finestre distribuite lungo la scansione per ciascuna durata di
+0,5 e 1 s, cinque fold e seme 42. Verificati i due CSV e i tre PNG
+delle matrici di confusione e del t-SNE in una cartella temporanea.
+
+Aggiornati [README](../README.md#eseguire-la-late-fusion),
+[validazione](concepts/validazione.md#late-fusion-con-soft-voting),
+[stato](project/stato-e-roadmap.md), [scheda Python](sources/progetto-python.md),
+[manifesto](sources/manifest.json) e [indice](index.md).
+Il controllo della wiki rileva la difformità SHA-256 già presente
+prima della modifica per [combine_data2.m](../matlab%20code/combine_data2.m).

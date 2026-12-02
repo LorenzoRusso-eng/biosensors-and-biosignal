@@ -16,7 +16,7 @@ status: active
 | Audit | Script e snapshot del 12 novembre disponibili; non rieseguiti per creare la wiki. |
 | Conoscenza | Wiki inizializzata con schede fonte, concetti, lacune e decisioni; manutenzione descritta nello schema. |
 | Preprocessing fEMG MATLAB | Eseguito con MATLAB R2026a. Otto MAT al cue con 2.100 epoche da Sub1 e Sub3–Sub9 nelle rispettive cartelle in `data/`. [Script e formato](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab). |
-| Classificazione Python | Early e mid fusion EEG–fEMG al cue per Sub1 e Sub3–Sub9, con IQR sul fEMG, taglio di Sub3/block1 e sLDA con QIS. [Metodo](../concepts/validazione.md#mid-fusion-con-latenti-slda). |
+| Classificazione Python | Early, mid e late fusion EEG–fEMG al cue per Sub1 e Sub3–Sub9, con IQR sul fEMG, taglio di Sub3/block1 e sLDA con QIS. [Metodo](../concepts/validazione.md). |
 | Risultati | Primo run della early fusion su 8 soggetti e 1.586 coppie al cue. Tabelle, predizioni e matrici di confusione in `results/run-early-fusion/`. [Registro](../log.md#2026-11-24-ingest--primo-run-della-fusione-al-cue). |
 
 Questa tabella sintetizza [README](../../README.md),

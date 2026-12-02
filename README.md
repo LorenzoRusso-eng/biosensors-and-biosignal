@@ -190,6 +190,23 @@ metodi usano gli stessi trial, le stesse finestre e gli stessi cinque fold.
 I risultati della mid fusion vengono scritti in
 `results/classification/mat-iqr/cue/mid/<soggetti>/`.
 
+### Eseguire la late fusion
+
+```powershell
+uv run code/main.py 5 --fusion late
+```
+
+Per ogni finestra e fold, due sLDA con QIS sono addestrate sul training,
+una sulla bandpower EEG e una sulle statistiche dell'inviluppo fEMG.
+Per ogni trial di test si fa la media 50/50 delle probabilità dei cinque
+fonemi e si sceglie il fonema con probabilità media più alta.
+A parità di seme, la late fusion usa le stesse coppie, finestre di 0,5 e
+1 s e partizioni di early e mid fusion.
+[Metodo e validazione](wiki/concepts/validazione.md#late-fusion-con-soft-voting).
+
+I CSV e le figure sono salvati in
+`results/classification/mat-iqr/cue/late/<soggetti>/`.
+
 ### Classificazione con fEMG ripulito via IQR
 
 Python applica a `MATclass_env` la regola IQR di `combine_data2.m`.

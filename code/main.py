@@ -12,13 +12,13 @@ import plots
 from mat_data import (
     FUSION_SUBJECTS, SubjectEpochs, align_fusion_epochs, load_subject,
 )
-from slda import Peak, make_folds, predict, predict_mid_fusion, scan_windows
+from slda import Peak, make_folds, predict, predict_late_fusion, predict_mid_fusion, scan_windows
 
 
 RESULTS = Path(__file__).resolve().parents[1] / "results" / "classification" / "mat-iqr" / "cue"
 DURATIONS = (0.5, 1.0)
 DEFAULT_SEED = 42
-FUSION_METHODS = {"early": "Fusione", "mid": "Mid fusion"}
+FUSION_METHODS = {"early": "Fusione", "mid": "Mid fusion", "late": "Late fusion"}
 
 
 def analyze_fusion(
@@ -34,9 +34,12 @@ def analyze_fusion(
         features.fuse_features(emg_window, features.bandpower_features(eeg_values, eeg.fs, end, eeg_win))
         for end, emg_window in zip(eeg_ends, features.femg_windows(env, emg_ends, emg_win), strict=True)
     )
+    n_femg_features = 4 * env.shape[0]
     predict_fold = predict
     if fusion == "mid":
-        predict_fold = partial(predict_mid_fusion, n_femg_features=4 * env.shape[0])
+        predict_fold = partial(predict_mid_fusion, n_femg_features=n_femg_features)
+    elif fusion == "late":
+        predict_fold = partial(predict_late_fusion, n_femg_features=n_femg_features)
 
     return scan_windows(
         windows, labels, make_folds(labels, seed), start, eeg.fs, eeg_win, eeg_ends,
@@ -108,7 +111,7 @@ def main() -> None:
         parser.exit(1, "Nessuna coppia EEG–fEMG disponibile per i soggetti richiesti.\n")
 
     folder = "all" if set(peaks_by_subject) == set(FUSION_SUBJECTS) else "-".join(f"Sub{s}" for s in peaks_by_subject)
-    results_root = RESULTS / "mid" if args.fusion == "mid" else RESULTS
+    results_root = RESULTS if args.fusion == "early" else RESULTS / args.fusion
     output = results_root / folder
     method = FUSION_METHODS[args.fusion]
     output.mkdir(parents=True, exist_ok=True)

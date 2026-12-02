@@ -1,6 +1,6 @@
 ---
 type: project
-updated: 2026-11-28
+updated: 2026-11-29
 status: active
 ---
 
@@ -148,6 +148,16 @@ trial e si addestra una sLDA finale. La mid fusion usa la stessa scansione
 e seleziona il proprio `tmax` per ciascuna durata.
 [Validazione](../concepts/validazione.md#mid-fusion-con-latenti-slda),
 [comando](../../README.md#eseguire-la-mid-fusion).
+
+## D12 - Late fusion con soft voting
+
+Decisione adottata il 2026-11-29 su richiesta dell'utente. I due modelli
+sLDA con QIS si addestrano per modalità sul training di ogni fold e
+finestra. La media 50/50 delle loro probabilità sul test determina il
+fonema predetto. La scansione usa le stesse coppie, finestre e
+partizioni di early e mid fusion a parità di seme.
+[Validazione](../concepts/validazione.md#late-fusion-con-soft-voting),
+[comando](../../README.md#eseguire-la-late-fusion).
 
 ## P01 - Percorso d'esame
 

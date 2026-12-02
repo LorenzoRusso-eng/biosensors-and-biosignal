@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 from scipy.io import savemat
@@ -181,6 +181,34 @@ class MidFusionTests(unittest.TestCase):
             np.testing.assert_array_equal(call.args[1], labels)
         self.assertEqual(predicted.shape, (len(test),))
         self.assertTrue(np.isin(predicted, slda.CLASSES).all())
+
+
+class LateFusionTests(unittest.TestCase):
+    def test_predicts_from_mean_probabilities_of_two_modality_models(self):
+        labels = np.repeat(slda.CLASSES, 2)
+        train = np.arange(labels.size * 9).reshape(-1, 9)
+        test = np.arange(100, 127).reshape(3, 9)
+        femg = Mock(classes_=slda.CLASSES)
+        eeg = Mock(classes_=slda.CLASSES)
+        femg.predict_proba.return_value = np.array([
+            [0.53, 0.03, 0.42, 0.01, 0.01],
+            [0.60, 0.35, 0.03, 0.01, 0.01],
+            [0.34, 0.61, 0.03, 0.01, 0.01],
+        ])
+        eeg.predict_proba.return_value = np.array([
+            [0.03, 0.53, 0.42, 0.01, 0.01],
+            [0.34, 0.61, 0.03, 0.01, 0.01],
+            [0.60, 0.35, 0.03, 0.01, 0.01],
+        ])
+
+        with patch.object(slda, "_fit", side_effect=[femg, eeg]) as fit:
+            predicted = slda.predict_late_fusion(train, labels, test, n_femg_features=4)
+
+        for model, call, columns in zip((femg, eeg), fit.call_args_list, (slice(4), slice(4, None)), strict=True):
+            np.testing.assert_array_equal(call.args[0], train[:, columns])
+            np.testing.assert_array_equal(call.args[1], labels)
+            np.testing.assert_array_equal(model.predict_proba.call_args.args[0], test[:, columns])
+        np.testing.assert_array_equal(predicted, [3, 2, 2])
 
 
 class MatLoaderTests(unittest.TestCase):

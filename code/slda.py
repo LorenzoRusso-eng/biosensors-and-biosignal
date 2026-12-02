@@ -119,6 +119,18 @@ def predict_mid_fusion(
     return predict(latent_train, labels, latent_test)
 
 
+def predict_late_fusion(
+    train: np.ndarray, labels: np.ndarray, test: np.ndarray, *, n_femg_features: int,
+) -> np.ndarray:
+    """Combina le probabilità delle sLDA fEMG ed EEG con pesi uguali."""
+    femg = _fit(train[:, :n_femg_features], labels)
+    eeg = _fit(train[:, n_femg_features:], labels)
+    p_femg = femg.predict_proba(test[:, :n_femg_features])
+    p_eeg = eeg.predict_proba(test[:, n_femg_features:])
+    mean_proba = (p_femg + p_eeg) / 2
+    return femg.classes_[mean_proba.argmax(axis=1)]
+
+
 def scan_windows(
     windows, labels, folds, origin_s, fs, win, end_samples, *, predict_fold=predict,
 ) -> Peak:

@@ -1,12 +1,13 @@
 ---
 type: source
-updated: 2026-11-28
+updated: 2026-11-29
 status: active
 ---
 
 # Fonte: stato del progetto Python
 
-Snapshot del 28 novembre 2026 per la baseline Python del §7 e la mid fusion.
+Snapshot del 29 novembre 2026 per la baseline Python del §7, la mid fusion
+e la late fusion.
 
 ## Stato letto nei file
 
@@ -29,9 +30,8 @@ Snapshot del 28 novembre 2026 per la baseline Python del §7 e la mid fusion.
 - I CSV riportano la fusione a 0,5 e 1 s, con tempi riferiti al cue.
   Per entrambe le durate si salva una matrice aggregata delle predizioni
   dalla finestra migliore di ciascun soggetto. Il t-SNE di Sub5 usa 1 s.
-  Gli artefatti della early fusion sono salvati in
-  `results/classification/mat-iqr/cue/` e quelli della mid fusion in
-  `results/classification/mat-iqr/cue/mid/`.
+  Gli artefatti di early, mid e late fusion sono salvati rispettivamente
+  sotto `results/classification/mat-iqr/cue/`, `cue/mid/` e `cue/late/`.
   `--seed` ha valore
   predefinito 42 e controlla i fold e il t-SNE.
   [Classificazione](../../code/main.py).
@@ -40,6 +40,11 @@ Snapshot del 28 novembre 2026 per la baseline Python del §7 e la mid fusion.
   fold e finestra. `predict_mid_fusion` classifica i latenti concatenati.
   I test verificano la ricostruzione dei contrasti sul test e i tre fit
   sul training. [Validazione](../concepts/validazione.md#mid-fusion-con-latenti-slda).
+- Il comando accetta `--fusion late`. `predict_late_fusion` fa la media
+  con pesi uguali delle probabilità delle sLDA EEG e fEMG sul test.
+  Il test verifica i blocchi di feature passati ai due modelli e la
+  classe risultante quando le modalità sono in disaccordo.
+  [Validazione](../concepts/validazione.md#late-fusion-con-soft-voting).
 - Le feature riprendono i sorgenti MATLAB. Le verifiche coprono ordine delle
   colonne, statistiche fEMG, potenze di banda, finestre inclusive e pairing.
   La sLDA riceve una riga per trial, usa la LDA di scikit-learn e replica
@@ -90,5 +95,5 @@ fold e fonema, le predizioni out-of-fold e le matrici di confusione sono in
 - [Caricamento e fusione](../../code/mat_data.py), funzioni `load_subject`, `screen_eeg`, `_keep_emg_by_iqr` e `align_fusion_epochs`.
 - [Montaggio](../../matlab%20code/locs.ced): ordine, nome e coordinate polari dei canali letti da `load_montage`.
 - [Feature](../../code/features.py): formule, indici e locatori MATLAB nelle docstring.
-- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit`, `slda_latents`, `predict_mid_fusion` e `scan_windows`.
+- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit`, `slda_latents`, `predict_mid_fusion`, `predict_late_fusion` e `scan_windows`.
 - [Test](../../tests/test_mat_classification.py): feature fEMG e bandpower EEG, stima QIS, discriminanti sLDA, caricamento dei MAT e abbinamento dei trial.

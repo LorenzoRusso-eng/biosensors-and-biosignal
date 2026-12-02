@@ -13,6 +13,8 @@ esegue la fusione EEG–fEMG al cue per Sub1 e Sub3–Sub9 e conserva gli
 assi canali × campioni × trial. La early fusion concatena la bandpower EEG
 con le statistiche dell'inviluppo fEMG. La [mid fusion](concepts/validazione.md#mid-fusion-con-latenti-slda)
 classifica i latenti ottenuti dalle due proiezioni sLDA per fold.
+La [late fusion](concepts/validazione.md#late-fusion-con-soft-voting)
+fa la media delle probabilità prodotte dalle sLDA delle due modalità.
 I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
 L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
 genera un MAT per soggetto. Python applica l'IQR dopo la lettura e
@@ -70,7 +72,7 @@ delle fonti, con l'esito di ciascun controllo e i riferimenti al codice.
 | [Protocollo e segnali](concepts/protocollo-e-segnali.md) | Classi, stream, canali, frequenze e dizionario delle variabili MAT. |
 | [Preprocessing e feature](concepts/preprocessing-e-feature.md) | Pipeline descritta, verifica della replica fEMG dagli XDF e vincoli dei dati già elaborati. |
 | [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, intervallo comune al cue, selezione di Sub3 e verifiche storiche sui MAT. |
-| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, latenti della mid fusion e selezione di `tmax`. |
+| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, mid e late fusion e selezione di `tmax`. |
 
 ## Gestione del progetto
 
