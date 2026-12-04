@@ -12,13 +12,26 @@ import plots
 from mat_data import (
     FUSION_SUBJECTS, SubjectEpochs, align_fusion_epochs, load_subject,
 )
-from slda import Peak, make_folds, predict, predict_late_fusion, predict_mid_fusion, scan_windows
+from slda import (
+    Peak,
+    make_folds,
+    predict,
+    predict_eeg_latent_fusion,
+    predict_late_fusion,
+    predict_mid_fusion,
+    scan_windows,
+)
 
 
 RESULTS = Path(__file__).resolve().parents[1] / "results" / "classification" / "mat-iqr" / "cue"
 DURATIONS = (0.5, 1.0)
 DEFAULT_SEED = 42
-FUSION_METHODS = {"early": "Fusione", "mid": "Mid fusion", "late": "Late fusion"}
+FUSION_METHODS = {
+    "early": "Fusione",
+    "mid": "Mid fusion",
+    "late": "Late fusion",
+    "eeg-latent": "Fusione con latenti EEG",
+}
 
 
 def analyze_fusion(
@@ -40,6 +53,8 @@ def analyze_fusion(
         predict_fold = partial(predict_mid_fusion, n_femg_features=n_femg_features)
     elif fusion == "late":
         predict_fold = partial(predict_late_fusion, n_femg_features=n_femg_features)
+    elif fusion == "eeg-latent":
+        predict_fold = partial(predict_eeg_latent_fusion, n_femg_features=n_femg_features)
 
     return scan_windows(
         windows, labels, make_folds(labels, seed), start, eeg.fs, eeg_win, eeg_ends,

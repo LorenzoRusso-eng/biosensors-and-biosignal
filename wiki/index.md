@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-11-29
+updated: 2026-12-02
 status: active
 ---
 
@@ -15,6 +15,8 @@ con le statistiche dell'inviluppo fEMG. La [mid fusion](concepts/validazione.md#
 classifica i latenti ottenuti dalle due proiezioni sLDA per fold.
 La [late fusion](concepts/validazione.md#late-fusion-con-soft-voting)
 fa la media delle probabilità prodotte dalle sLDA delle due modalità.
+La [fusione con latenti EEG](concepts/validazione.md#fusione-con-latenti-eeg)
+classifica le coordinate EEG insieme alle feature fEMG originali.
 I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
 L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
 genera un MAT per soggetto. Python applica l'IQR dopo la lettura e
@@ -24,6 +26,8 @@ Il [registro](log.md) documenta l'esecuzione storica dagli `.npz` e il primo
 run della early fusion su 1.586 coppie al cue in `results/run-early-fusion/`.
 Documenta anche il preprocessing nativo in MATLAB, con otto MAT fEMG al cue
 nelle cartelle dei soggetti in `data/`.
+La [scansione completa della fusione con latenti EEG](log.md#2026-12-02-query--scansione-completa-della-fusione-con-latenti-eeg)
+riporta i risultati di Sub1 e Sub3–Sub9 per le due durate.
 La [misura dei tempi su Sub9](log.md#2026-11-28-query--tempi-di-mid-ed-early-fusion-su-sub9)
 confronta mid ed early fusion sulle 268 coppie utilizzabili del soggetto.
 Le due scansioni sono state [ripetute con l'alimentatore collegato](log.md#2026-11-29-query--ripetizione-su-sub9-con-alimentatore).
@@ -72,7 +76,7 @@ delle fonti, con l'esito di ciascun controllo e i riferimenti al codice.
 | [Protocollo e segnali](concepts/protocollo-e-segnali.md) | Classi, stream, canali, frequenze e dizionario delle variabili MAT. |
 | [Preprocessing e feature](concepts/preprocessing-e-feature.md) | Pipeline descritta, verifica della replica fEMG dagli XDF e vincoli dei dati già elaborati. |
 | [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, intervallo comune al cue, selezione di Sub3 e verifiche storiche sui MAT. |
-| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, mid e late fusion e selezione di `tmax`. |
+| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, metodi di fusione e selezione di `tmax`. |
 
 ## Gestione del progetto
 

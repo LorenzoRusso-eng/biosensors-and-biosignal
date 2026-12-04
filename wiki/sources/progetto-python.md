@@ -1,13 +1,13 @@
 ---
 type: source
-updated: 2026-11-29
+updated: 2026-12-02
 status: active
 ---
 
 # Fonte: stato del progetto Python
 
-Snapshot del 29 novembre 2026 per la baseline Python del §7, la mid fusion
-e la late fusion.
+Snapshot del 2 dicembre 2026 per la baseline Python del §7 e i metodi di
+fusione al cue.
 
 ## Stato letto nei file
 
@@ -30,8 +30,9 @@ e la late fusion.
 - I CSV riportano la fusione a 0,5 e 1 s, con tempi riferiti al cue.
   Per entrambe le durate si salva una matrice aggregata delle predizioni
   dalla finestra migliore di ciascun soggetto. Il t-SNE di Sub5 usa 1 s.
-  Gli artefatti di early, mid e late fusion sono salvati rispettivamente
-  sotto `results/classification/mat-iqr/cue/`, `cue/mid/` e `cue/late/`.
+  Gli artefatti della early fusion sono sotto
+  `results/classification/mat-iqr/cue/`. Le altre varianti usano le
+  sottocartelle `mid`, `late` ed `eeg-latent`.
   `--seed` ha valore
   predefinito 42 e controlla i fold e il t-SNE.
   [Classificazione](../../code/main.py).
@@ -45,12 +46,20 @@ e la late fusion.
   Il test verifica i blocchi di feature passati ai due modelli e la
   classe risultante quando le modalità sono in disaccordo.
   [Validazione](../concepts/validazione.md#late-fusion-con-soft-voting).
+- Il comando accetta `--fusion eeg-latent`. `predict_eeg_latent_fusion`
+  proietta l'EEG con la sLDA stimata sul training e concatena i latenti alle
+  feature fEMG originali per il fit e la predizione della seconda sLDA.
+  Il test verifica i blocchi di feature passati a entrambe le funzioni.
+  [Validazione](../concepts/validazione.md#fusione-con-latenti-eeg).
 - Le feature riprendono i sorgenti MATLAB. Le verifiche coprono ordine delle
   colonne, statistiche fEMG, potenze di banda, finestre inclusive e pairing.
   La sLDA riceve una riga per trial, usa la LDA di scikit-learn e replica
   QIS per fonema tramite `MatlabQIS`. Per matrici con più feature che trial,
   l'adattatore calcola lo spettro con SVD ridotta e riusa `shrinkage` per
   gli spettri quasi singolari e le matrici con almeno tanti trial quante feature.
+  Se la stima sul prodotto Gram ha valori non finiti, la routine applica
+  QIS nella base dei vettori singolari e riporta la stima nella base delle
+  feature.
   Le verifiche su dati sintetici confrontano stime QIS, coefficienti,
   punteggi e predizioni con le formule MATLAB. [Feature](../../code/features.py),
   [test](../../tests/test_mat_classification.py), [sLDA](../../code/slda.py),
@@ -95,5 +104,5 @@ fold e fonema, le predizioni out-of-fold e le matrici di confusione sono in
 - [Caricamento e fusione](../../code/mat_data.py), funzioni `load_subject`, `screen_eeg`, `_keep_emg_by_iqr` e `align_fusion_epochs`.
 - [Montaggio](../../matlab%20code/locs.ced): ordine, nome e coordinate polari dei canali letti da `load_montage`.
 - [Feature](../../code/features.py): formule, indici e locatori MATLAB nelle docstring.
-- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit`, `slda_latents`, `predict_mid_fusion`, `predict_late_fusion` e `scan_windows`.
+- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit`, `slda_latents`, `predict_mid_fusion`, `predict_late_fusion`, `predict_eeg_latent_fusion` e `scan_windows`.
 - [Test](../../tests/test_mat_classification.py): feature fEMG e bandpower EEG, stima QIS, discriminanti sLDA, caricamento dei MAT e abbinamento dei trial.

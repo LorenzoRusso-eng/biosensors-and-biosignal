@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-11-29
+updated: 2026-12-02
 status: active
 ---
 
@@ -988,3 +988,52 @@ Aggiornati [README](../README.md#eseguire-la-late-fusion),
 [manifesto](sources/manifest.json) e [indice](index.md).
 Il controllo della wiki rileva la difformità SHA-256 già presente
 prima della modifica per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-02] ingest | Fusione con latenti EEG
+
+Il comando `uv run code/main.py 5 --fusion eeg-latent` stima la
+proiezione EEG sul training di ogni finestra e fold. La sLDA finale
+classifica i latenti EEG insieme alle feature fEMG originali.
+[Predittore](../code/slda.py), [validazione](concepts/validazione.md#fusione-con-latenti-eeg),
+[decisione D13](project/decisioni.md#d13---fusione-con-latenti-eeg).
+
+Verificati l'help della CLI e i 28 test automatici. La prova della CLI
+su 50 coppie sintetiche usa una finestra per durata di 0,5 e 1 s e cinque
+fold con seme 42. Verificati i due fit per fold, due CSV e tre PNG
+prodotti in una cartella temporanea.
+
+Aggiornati [README](../README.md#eseguire-la-fusione-con-latenti-eeg),
+[stato](project/stato-e-roadmap.md), [scheda Python](sources/progetto-python.md),
+[manifesto](sources/manifest.json) e [indice](index.md).
+Il controllo della wiki segnala la difformità SHA-256 già registrata
+per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-02] query | Scansione completa della fusione con latenti EEG
+
+La CLI ha valutato 1.586 coppie al cue per durata su Sub1 e Sub3–Sub9,
+con cinque fold stratificati, seme 42 e un thread per OpenBLAS e OpenMP.
+L'EEG è campionato a 256 Hz e l'fEMG a 512 Hz per Sub1 e a 2.400 Hz
+per gli altri soggetti. [Comando](../code/main.py),
+[preparazione delle epoche](../README.md#riprodurre-la-baseline-del-problema).
+
+Il primo avvio si è fermato sulla prima finestra da 0,5 s di Sub5.
+La matrice di un fonema, con 39 trial e 36 feature, aveva un valore
+singolare minimo di circa 5,13 × 10⁻⁸. L'autovalore minimo del suo
+secondo momento risultava negativo per arrotondamento. La correzione
+ripete QIS nella base dei vettori singolari quando la stima di riferimento
+restituisce valori non finiti. Verificati 29 test e la finestra di Sub5.
+[Stimatore](../code/slda.py), [test](../tests/test_mat_classification.py).
+
+Il rilancio è terminato con codice 0. Le accuracy a `tmax` sono massimi
+esplorativi della scansione, riassunti tra i soggetti.
+
+| Finestra | Accuracy media | Deviazione standard | `tmax` medio dal cue |
+| ---: | ---: | ---: | ---: |
+| 0,5 s | 62,55% | 11,89 punti percentuali | 0,220 s |
+| 1 s | 67,26% | 13,58 punti percentuali | 0,260 s |
+
+Verificati 16 record in `accuracies.csv`, i corrispondenti aggregati in
+`summary.csv` e l'integrità dei due PNG delle confusioni e del t-SNE di
+Sub5. I file sono in `results/classification/mat-iqr/cue/eeg-latent/all/`.
+Il controllo della wiki segnala la difformità SHA-256 già registrata
+per [combine_data2.m](../matlab%20code/combine_data2.m).

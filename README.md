@@ -207,6 +207,21 @@ A parità di seme, la late fusion usa le stesse coppie, finestre di 0,5 e
 I CSV e le figure sono salvati in
 `results/classification/mat-iqr/cue/late/<soggetti>/`.
 
+### Eseguire la fusione con latenti EEG
+
+```powershell
+uv run code/main.py 5 --fusion eeg-latent
+```
+
+Per ogni finestra e fold, una sLDA con QIS ricava dalla bandpower EEG del
+training fino a quattro coordinate discriminanti. La stessa proiezione
+si applica al training e al test. Una seconda sLDA con QIS classifica le
+coordinate EEG concatenate alle feature fEMG originali.
+[Metodo e validazione](wiki/concepts/validazione.md#fusione-con-latenti-eeg).
+
+I CSV e le figure sono salvati in
+`results/classification/mat-iqr/cue/eeg-latent/<soggetti>/`.
+
 ### Classificazione con fEMG ripulito via IQR
 
 Python applica a `MATclass_env` la regola IQR di `combine_data2.m`.

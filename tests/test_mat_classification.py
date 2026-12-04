@@ -115,6 +115,14 @@ class MatlabSldaTests(unittest.TestCase):
                     estimator.covariance_, self.qis_reference(values), rtol=1e-12, atol=0
                 )
 
+    def test_qis_recovers_positive_eigenvalue_lost_in_gram_matrix(self):
+        spectral_values = np.array([[1.0, 0.0], [0.0, 1e-9], [1.0, 0.0], [0.0, 1e-9]])
+        directions = np.array([[1.0, 1.0], [1.0, -1.0]]) / np.sqrt(2)
+        values = spectral_values @ directions
+        expected = directions.T @ self.qis_reference(spectral_values) @ directions
+
+        np.testing.assert_allclose(slda._qis_covariance(values), expected, rtol=1e-12, atol=1e-12)
+
     def test_classifier_matches_matlab_weights_and_scores_with_unequal_class_sizes(self):
         rng = np.random.default_rng(17)
         labels = np.repeat([1, 3, 5], [5, 7, 9])
@@ -181,6 +189,38 @@ class MidFusionTests(unittest.TestCase):
             np.testing.assert_array_equal(call.args[1], labels)
         self.assertEqual(predicted.shape, (len(test),))
         self.assertTrue(np.isin(predicted, slda.CLASSES).all())
+
+
+class EegLatentFusionTests(unittest.TestCase):
+    def test_projects_only_eeg_and_classifies_with_original_femg(self):
+        labels = np.repeat(slda.CLASSES, 2)
+        train = np.arange(labels.size * 9).reshape(-1, 9)
+        test = np.arange(100, 127).reshape(3, 9)
+        n_femg_features = 4
+        eeg_train = np.arange(len(train) * 4).reshape(-1, 4) / 10
+        eeg_test = np.arange(len(test) * 4).reshape(-1, 4) / 20
+        expected = np.array([3, 2, 2])
+
+        with (
+            patch.object(slda, "slda_latents", return_value=(eeg_train, eeg_test)) as project,
+            patch.object(slda, "predict", return_value=expected) as classify,
+        ):
+            predicted = slda.predict_eeg_latent_fusion(
+                train, labels, test, n_femg_features=n_femg_features,
+            )
+
+        project.assert_called_once()
+        train_eeg, project_labels, test_eeg = project.call_args.args
+        np.testing.assert_array_equal(train_eeg, train[:, n_femg_features:])
+        np.testing.assert_array_equal(test_eeg, test[:, n_femg_features:])
+        np.testing.assert_array_equal(project_labels, labels)
+
+        classify.assert_called_once()
+        fused_train, classify_labels, fused_test = classify.call_args.args
+        np.testing.assert_array_equal(fused_train, np.column_stack((train[:, :n_femg_features], eeg_train)))
+        np.testing.assert_array_equal(fused_test, np.column_stack((test[:, :n_femg_features], eeg_test)))
+        np.testing.assert_array_equal(classify_labels, labels)
+        np.testing.assert_array_equal(predicted, expected)
 
 
 class LateFusionTests(unittest.TestCase):

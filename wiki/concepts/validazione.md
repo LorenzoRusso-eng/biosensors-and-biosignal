@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-11-29
+updated: 2026-12-02
 status: active
 ---
 
@@ -27,8 +27,11 @@ scelgono la classe con punteggio massimo. Per matrici con più feature che
 trial, `MatlabQIS` usa la SVD ridotta della matrice delle feature. Le
 direzioni del nucleo condividono l'autovalore QIS per gli autovalori
 campionari nulli. `shrinkage` gestisce gli spettri quasi singolari e le
-matrici con almeno tanti trial quante feature. L'adattatore riscalda le
-matrici per ottenere il pooling MATLAB con i prior uniformi di scikit-learn.
+matrici con almeno tanti trial quante feature. Se la stima sul prodotto
+`Y.T @ Y` restituisce valori non finiti, l'adattatore ripete QIS nella
+base dei vettori singolari di `Y` e riporta il risultato nella base
+delle feature. L'adattatore applica i pesi di pooling MATLAB tenendo
+conto dei prior uniformi di scikit-learn.
 [Decisione D09](../project/decisioni.md#d09---slda-scikit-learn-con-matlabqis),
 [`lda_train`](../../matlab%20code/lda_train.m),
 [`lda_predict`](../../matlab%20code/lda_predict.m).
@@ -83,10 +86,24 @@ fonema con il punteggio più alto.
 [Implementazione](../../code/slda.py),
 [D12](../project/decisioni.md#d12---late-fusion-con-soft-voting).
 
+## Fusione con latenti EEG
+
+Per ogni finestra e fold, `predict_eeg_latent_fusion` chiama
+`slda_latents` con la sola bandpower EEG. La proiezione appresa sul
+training restituisce fino a quattro coordinate per trial ed è la stessa
+per training e test. Le coordinate EEG seguono le feature fEMG sulla
+loro scala di estrazione. Una seconda sLDA con QIS si addestra sulla
+matrice congiunta del training e predice le classi del test.
+[Implementazione](../../code/slda.py),
+[D13](../project/decisioni.md#d13---fusione-con-latenti-eeg).
+
+La [scansione completa](../log.md#2026-12-02-query--scansione-completa-della-fusione-con-latenti-eeg)
+usa 1.586 coppie al cue su Sub1 e Sub3–Sub9 per ciascuna durata.
+
 ## Scansione delle finestre
 
-Con lo stesso seme, early, mid e late fusion usano le stesse coppie al cue,
-posizioni e partizioni. Per ogni metodo e durata, `scan_windows` sceglie
+Con lo stesso seme, i quattro metodi di fusione usano le stesse coppie al
+cue, posizioni e partizioni. Per ogni metodo e durata, `scan_windows` sceglie
 la finestra con la media delle accuracy dei cinque fold più alta,
 prendendo la prima in caso di parità. `tmax_s` è il centro della finestra
 rispetto al cue e la relativa accuracy è un massimo esplorativo sulla

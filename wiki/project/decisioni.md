@@ -1,6 +1,6 @@
 ---
 type: project
-updated: 2026-11-29
+updated: 2026-12-02
 status: active
 ---
 
@@ -158,6 +158,15 @@ fonema predetto. La scansione usa le stesse coppie, finestre e
 partizioni di early e mid fusion a parità di seme.
 [Validazione](../concepts/validazione.md#late-fusion-con-soft-voting),
 [comando](../../README.md#eseguire-la-late-fusion).
+
+## D13 - Fusione con latenti EEG
+
+Decisione adottata il 2026-12-02 su richiesta dell'utente. Una sLDA
+con QIS apprende la proiezione EEG sul training di ogni finestra e fold.
+Una seconda sLDA riceve i latenti EEG e le feature fEMG sulla loro
+scala di estrazione. La CLI espone la variante con `--fusion eeg-latent`.
+[Validazione](../concepts/validazione.md#fusione-con-latenti-eeg),
+[comando](../../README.md#eseguire-la-fusione-con-latenti-eeg).
 
 ## P01 - Percorso d'esame
 

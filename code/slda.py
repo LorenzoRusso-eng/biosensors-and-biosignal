@@ -27,16 +27,30 @@ def make_folds(labels: np.ndarray, seed: int):
     return list(StratifiedKFold(n_splits=5, shuffle=True, random_state=seed).split(labels, labels))
 
 
+def _reference_qis(values: np.ndarray) -> np.ndarray:
+    """Usa la SVD se il prodotto Y'Y perde un autovalore positivo."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        covariance = nonlinear_shrinkage(values, k=0)
+    if np.isfinite(covariance).all():
+        return covariance
+
+    _, singular_values, directions = np.linalg.svd(values, full_matrices=True)
+    spectral_values = np.zeros_like(values)
+    np.fill_diagonal(spectral_values, singular_values)
+    spectral_covariance = nonlinear_shrinkage(spectral_values, k=0)
+    return directions.T @ spectral_covariance @ directions
+
+
 def _qis_covariance(values: np.ndarray) -> np.ndarray:
     """Calcola QIS(Y, 0) con SVD ridotta quando le feature superano i trial."""
     n_trials, n_features = values.shape
     if not 0 < n_trials < n_features:
-        return nonlinear_shrinkage(values, k=0)
+        return _reference_qis(values)
 
     _, singular_values, directions = np.linalg.svd(values, full_matrices=False)
     if singular_values[-1] <= 1e-4 * singular_values[0]:
         # Mantiene il calcolo di riferimento per gli spettri quasi singolari.
-        return nonlinear_shrinkage(values, k=0)
+        return _reference_qis(values)
 
     eigenvalues = singular_values**2 / n_trials
     inverse = 1 / eigenvalues
@@ -117,6 +131,18 @@ def predict_mid_fusion(
     latent_train = np.column_stack((femg_train, eeg_train))
     latent_test = np.column_stack((femg_test, eeg_test))
     return predict(latent_train, labels, latent_test)
+
+
+def predict_eeg_latent_fusion(
+    train: np.ndarray, labels: np.ndarray, test: np.ndarray, *, n_femg_features: int,
+) -> np.ndarray:
+    """Classifica le feature fEMG originali e i latenti EEG appresi sul training del fold."""
+    eeg_train, eeg_test = slda_latents(
+        train[:, n_femg_features:], labels, test[:, n_femg_features:],
+    )
+    fused_train = np.column_stack((train[:, :n_femg_features], eeg_train))
+    fused_test = np.column_stack((test[:, :n_femg_features], eeg_test))
+    return predict(fused_train, labels, fused_test)
 
 
 def predict_late_fusion(
