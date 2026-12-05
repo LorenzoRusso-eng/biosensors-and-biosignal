@@ -238,6 +238,32 @@ coordinate EEG concatenate alle feature fEMG originali.
 I CSV e le figure sono salvati in
 `results/classification/mat-iqr/cue/eeg-latent/<soggetti>/`.
 
+### Valutare tutte le finestre per fold
+
+```powershell
+uv run code/main.py 5 --all-windows
+uv run code/main.py 5 --modality emg --all-windows
+```
+
+`--all-windows` si combina con `--fusion` o `--modality`. Per ciascun soggetto
+e durata (0,5 e 1 s), i cinque fold stratificati si costruiscono sui trial
+accoppiati con `--seed` (42 di default). La pipeline si addestra una volta
+per fold, usando tutte le finestre dei trial di training. Tutte le finestre
+di un trial di test sono valutate insieme nello stesso fold.
+
+`window_predictions.csv` conserva una riga per finestra fuori campione,
+con soggetto, metodo, durata, indice del trial tra le coppie del soggetto
+(a partire da 1), fold, centro in secondi dal cue e fonemi reale e predetto.
+`accuracies.csv` riporta l'accuracy su tutte le finestre per soggetto e
+`summary.csv` la media e la deviazione standard tra soggetti, con conteggi
+di trial e predizioni. I due PNG `confusione_finestre_0p5s.png` e
+`confusione_finestre_1s.png` contano le finestre fuori campione.
+
+I risultati della early fusion sono in
+`results/classification/mat-iqr/cue/all-windows/<soggetti>/`. Per gli altri
+metodi, `all-windows/` è nella sottocartella del metodo.
+[Validazione](wiki/concepts/validazione.md#valutazione-di-tutte-le-finestre).
+
 ### Classificazione con fEMG ripulito via IQR
 
 Python applica a `MATclass_env` la regola IQR di `combine_data2.m`.
@@ -326,7 +352,7 @@ quando i trial sono almeno tanti quanto le feature usa `shrinkage`.
 L'adattatore moltiplica la stima per
 `k * (n_c - 1) / (n - k)`. Con i prior uniformi `1/k` della LDA, il
 peso effettivo è quello MATLAB `(n_c - 1) / (n - k)`, dove `n_c` è il
-numero di trial del fonema, `n` è il totale dei trial di training e `k`
+numero di righe di training del fonema, `n` è il totale delle righe e `k`
 è il numero di classi. Il lockfile fissa `shrinkage` alla revisione
 `4211a408`, confrontata con MATLAB anche sulla prima finestra fEMG
 quasi singolare di Sub5. Le partizioni sono cinque fold stratificati per
@@ -337,8 +363,8 @@ Con OpenBLAS, impostare `$env:OPENBLAS_NUM_THREADS = '1'` nella shell prima
 del comando può ridurre il tempo di addestramento per queste dimensioni.
 [Misure sugli input reali](wiki/log.md#2026-11-24-ingest--accelerazione-della-qis-nella-fusione).
 
-I CSV riportano i risultati a 0,5 e 1 s. Per ciascun metodo e
-durata, `tmax_s` indica il centro, rispetto al cue, della finestra con
+I CSV della scansione a `tmax` riportano i risultati a 0,5 e 1 s. Per ciascun
+metodo e durata, `tmax_s` indica il centro, rispetto al cue, della finestra con
 accuracy media più alta sui cinque fold. Per ciascuna durata, la matrice
 di confusione somma i conteggi dei fold della migliore finestra di ogni
 soggetto elaborato. I file sono `fig_7_6_confusione_0p5s.png` per 0,5 s

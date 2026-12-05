@@ -102,6 +102,34 @@ class PairedClassificationTests(unittest.TestCase):
                 np.testing.assert_array_equal(train, expected_train)
                 np.testing.assert_array_equal(test, expected_test)
 
+    def test_all_windows_groups_trials_and_restores_prediction_order(self):
+        labels = np.tile(slda.CLASSES, 5)
+        trial_ids = np.arange(len(labels))
+        ends = np.arange(128, 131)
+        windows = [np.column_stack((trial_ids, np.full(len(labels), index))) for index in range(len(ends))]
+        folds = [(train[::-1], test[::-1]) for train, test in slda.make_folds(labels, 42)]
+        coverage = np.zeros((len(labels), len(ends)), dtype=int)
+
+        def predict_fold(train, train_labels, test):
+            train_trials = train[:, 0]
+            test_trials, test_windows = test.T
+            self.assertEqual(np.intersect1d(train_trials, test_trials).size, 0)
+            np.testing.assert_array_equal(train_labels, labels[train_trials])
+            np.add.at(coverage, (test_trials, test_windows), 1)
+            return (labels[test_trials] - 1 + test_windows) % len(slda.CLASSES) + 1
+
+        predictor = Mock(side_effect=predict_fold)
+        result = slda.evaluate_all_windows(windows, labels, folds, -2.0, 256, 128, ends, predict_fold=predictor)
+
+        self.assertEqual(predictor.call_count, len(folds))
+        np.testing.assert_array_equal(coverage, 1)
+        expected = (labels[:, None] - 1 + np.arange(len(ends))) % len(slda.CLASSES) + 1
+        np.testing.assert_array_equal(result.predicted, expected)
+        for fold, (_, test) in enumerate(folds, start=1):
+            np.testing.assert_array_equal(result.fold_by_trial[test], fold)
+        np.testing.assert_allclose(result.centers_s, -1.75 + np.arange(len(ends)) / 256)
+        self.assertAlmostEqual(result.accuracy, 1 / len(ends))
+
 
 class MatlabSldaTests(unittest.TestCase):
     @staticmethod

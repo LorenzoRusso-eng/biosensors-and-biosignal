@@ -21,6 +21,9 @@ Le [classificazioni solo EEG e solo fEMG](concepts/validazione.md#classificazion
 usano le stesse coppie, finestre e partizioni della fusione a parità di seme.
 Il [registro delle verifiche](log.md#2026-12-05-ingest--classificazione-eeg-e-femg-sui-trial-comuni)
 riporta la scansione fEMG completa e la prova EEG con finestre campionate.
+La [valutazione di tutte le finestre](concepts/validazione.md#valutazione-di-tutte-le-finestre)
+addestra una pipeline per fold sui trial di training e salva tutte le
+predizioni fuori campione raggruppate per trial.
 I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
 L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
 genera un MAT per soggetto. Python applica l'IQR dopo la lettura e

@@ -13,7 +13,9 @@ from mat_data import (
     FUSION_SUBJECTS, SubjectEpochs, align_fusion_epochs, load_subject,
 )
 from slda import (
+    AllWindowsResult,
     Peak,
+    evaluate_all_windows,
     make_folds,
     predict,
     predict_eeg_latent_fusion,
@@ -37,8 +39,8 @@ METHOD_NAMES = {**FUSION_METHODS, **MODALITIES}
 
 
 def analyze_paired_windows(
-    subject: SubjectEpochs, duration: float, seed: int, *, mode: str,
-) -> Peak:
+    subject: SubjectEpochs, duration: float, seed: int, *, mode: str, all_windows: bool = False,
+) -> Peak | AllWindowsResult:
     """Usa le coppie e la griglia temporale della fusione per ogni modalità."""
     eeg, emg = subject.eeg, subject.emg
     eeg_values, env, start = align_fusion_epochs(eeg, emg, subject.pairs)
@@ -69,7 +71,8 @@ def analyze_paired_windows(
     elif mode == "eeg-latent":
         predict_fold = partial(predict_eeg_latent_fusion, n_femg_features=n_femg_features)
 
-    return scan_windows(
+    evaluate = evaluate_all_windows if all_windows else scan_windows
+    return evaluate(
         windows, labels, make_folds(labels, seed), start, eeg.fs, eeg_win, eeg_ends,
         predict_fold=predict_fold,
     )
@@ -83,39 +86,79 @@ def analyze_fusion(
 
 
 def analyze_subject(
-    subject: SubjectEpochs, seed: int, *, fusion: str = "early", modality: str | None = None,
-) -> dict[tuple[str, float], Peak]:
+    subject: SubjectEpochs,
+    seed: int,
+    *,
+    fusion: str = "early",
+    modality: str | None = None,
+    all_windows: bool = False,
+) -> dict[tuple[str, float], Peak | AllWindowsResult]:
     """Classifica i trial comuni per le due durate di finestra."""
     mode = modality or fusion
     method = METHOD_NAMES[mode]
-    peaks: dict[tuple[str, float], Peak] = {}
+    results: dict[tuple[str, float], Peak | AllWindowsResult] = {}
 
     for duration in DURATIONS:
-        peak = analyze_paired_windows(subject, duration, seed, mode=mode)
-        peaks[method, duration] = peak
-        print(f"  {method} {duration:g} s · {peak.accuracy:.2%}", flush=True)
+        result = analyze_paired_windows(subject, duration, seed, mode=mode, all_windows=all_windows)
+        results[method, duration] = result
+        print(f"  {method} {duration:g} s · {result.accuracy:.2%}", flush=True)
 
-    return peaks
+    return results
 
 
-def write_tables(peaks_by_subject, output, *, method: str = FUSION_METHODS["early"]):
-    """Scrive i risultati per soggetto e le medie dei tempi rispetto al cue."""
+def write_tables(
+    peaks_by_subject, output, *, method: str = FUSION_METHODS["early"], all_windows: bool = False,
+) -> None:
+    """Scrive le accuracy per soggetto e gli aggregati per durata."""
+    result_column = "n_predictions" if all_windows else "tmax_s"
     with (output / "accuracies.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(("subject", "method", "window_s", "n_trials", "accuracy_percent", "tmax_s", "time_reference"))
-        for subject, peaks in peaks_by_subject.items():
-            for (peak_method, duration), peak in peaks.items():
-                writer.writerow((subject, peak_method, duration, len(peak.labels), 100 * peak.accuracy, peak.time_s, "cue"))
+        writer.writerow((
+            "subject", "method", "window_s", "n_trials", "accuracy_percent", result_column, "time_reference",
+        ))
+        for subject, results in peaks_by_subject.items():
+            for (result_method, duration), result in results.items():
+                value = result.predicted.size if all_windows else result.time_s
+                writer.writerow((
+                    subject, result_method, duration, len(result.labels), 100 * result.accuracy, value, "cue",
+                ))
 
+    summary_columns = ("n_trials", "n_predictions") if all_windows else ("mean_tmax_s",)
     with (output / "summary.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(("method", "window_s", "n_subjects", "mean_accuracy_percent", "sd_percent", "mean_tmax_s", "time_reference"))
+        writer.writerow((
+            "method", "window_s", "n_subjects", "mean_accuracy_percent", "sd_percent",
+            *summary_columns, "time_reference",
+        ))
         for duration in DURATIONS:
-            peaks = [subject_peaks[method, duration] for subject_peaks in peaks_by_subject.values()]
-            accuracies = np.array([100 * peak.accuracy for peak in peaks])
-            sd = accuracies.std(ddof=1) if len(peaks) > 1 else ""
-            mean_tmax = np.mean([peak.time_s for peak in peaks])
-            writer.writerow((method, duration, len(peaks), accuracies.mean(), sd, mean_tmax, "cue"))
+            results = [subject_results[method, duration] for subject_results in peaks_by_subject.values()]
+            accuracies = np.array([100 * result.accuracy for result in results])
+            sd = accuracies.std(ddof=1) if len(results) > 1 else ""
+            if all_windows:
+                summary_values = (
+                    sum(len(result.labels) for result in results),
+                    sum(result.predicted.size for result in results),
+                )
+            else:
+                summary_values = (np.mean([result.time_s for result in results]),)
+            writer.writerow((method, duration, len(results), accuracies.mean(), sd, *summary_values, "cue"))
+
+
+def write_window_predictions(results_by_subject, output: Path) -> None:
+    """Scrive una riga per finestra fuori campione."""
+    with (output / "window_predictions.csv").open("w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow((
+            "subject", "method", "window_s", "trial_index", "fold", "center_cue_s", "label", "predicted",
+        ))
+        for subject, results in results_by_subject.items():
+            for (method, duration), result in results.items():
+                trials = zip(result.labels, result.fold_by_trial, result.predicted, strict=True)
+                for trial_index, (label, fold, predictions) in enumerate(trials, start=1):
+                    writer.writerows(
+                        (subject, method, duration, trial_index, fold, center_s, label, predicted)
+                        for center_s, predicted in zip(result.centers_s, predictions, strict=True)
+                    )
 
 
 def main() -> None:
@@ -126,9 +169,10 @@ def main() -> None:
     methods.add_argument("--fusion", choices=FUSION_METHODS, default="early", help="tipo di fusione (default: early)")
     methods.add_argument("--modality", choices=MODALITIES, help="usa solo le feature EEG o fEMG dei trial comuni")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED, help="seme dei fold e del t-SNE")
+    parser.add_argument("--all-windows", action="store_true", help="addestra e valuta tutte le finestre nei fold per trial")
     args = parser.parse_args()
 
-    peaks_by_subject = {}
+    results_by_subject = {}
 
     for subject in dict.fromkeys(args.subjects):
         if subject == 2:
@@ -142,26 +186,38 @@ def main() -> None:
         if n_paired == 0:
             print(f"Sub{subject} escluso per assenza di coppie EEG–fEMG", flush=True)
             continue
-        peaks_by_subject[subject] = analyze_subject(epochs, args.seed, fusion=args.fusion, modality=args.modality)
+        results_by_subject[subject] = analyze_subject(
+            epochs, args.seed, fusion=args.fusion, modality=args.modality, all_windows=args.all_windows,
+        )
         del epochs
 
-    if not peaks_by_subject:
+    if not results_by_subject:
         parser.exit(1, "Nessuna coppia EEG–fEMG disponibile per i soggetti richiesti.\n")
 
-    folder = "all" if set(peaks_by_subject) == set(FUSION_SUBJECTS) else "-".join(f"Sub{s}" for s in peaks_by_subject)
+    folder = (
+        "all" if set(results_by_subject) == set(FUSION_SUBJECTS)
+        else "-".join(f"Sub{s}" for s in results_by_subject)
+    )
     mode = args.modality or args.fusion
     results_root = RESULTS if mode == "early" else RESULTS / mode
+    if args.all_windows:
+        results_root /= "all-windows"
     output = results_root / folder
     method = METHOD_NAMES[mode]
     output.mkdir(parents=True, exist_ok=True)
     print("Salvataggio delle tabelle e delle figure", flush=True)
-    write_tables(peaks_by_subject, output, method=method)
-    confusion_subjects = [s for s in FUSION_SUBJECTS if s in peaks_by_subject]
+    write_tables(results_by_subject, output, method=method, all_windows=args.all_windows)
+    if args.all_windows:
+        write_window_predictions(results_by_subject, output)
+    confusion_subjects = [s for s in FUSION_SUBJECTS if s in results_by_subject]
     if confusion_subjects:
         for duration in DURATIONS:
-            plots.plot_confusions(peaks_by_subject, confusion_subjects, output, duration=duration, method=method)
-    if 5 in peaks_by_subject:
-        plots.plot_tsne(peaks_by_subject[5], args.seed, output, method=method)
+            plots.plot_confusions(
+                results_by_subject, confusion_subjects, output,
+                duration=duration, method=method, all_windows=args.all_windows,
+            )
+    if 5 in results_by_subject and not args.all_windows:
+        plots.plot_tsne(results_by_subject[5], args.seed, output, method=method)
     print(output, flush=True)
 
 

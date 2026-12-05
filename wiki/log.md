@@ -1077,3 +1077,34 @@ Aggiornati [README](../README.md#classificare-solo-eeg-o-solo-femg),
 [scheda Python](sources/progetto-python.md), [manifesto](sources/manifest.json)
 e [indice](index.md). Il controllo della wiki segnala la difformità
 SHA-256 già registrata per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-05] ingest | Valutazione di tutte le finestre nei fold per trial
+
+`--all-windows` addestra la pipeline una volta per fold sulle finestre
+dei trial di training, per ciascuna durata di 0,5 e 1 s. La funzione
+`evaluate_all_windows` seleziona i gruppi per trial prima di disporre
+le finestre in righe. Le tabelle e le matrici di confusione misurano
+le predizioni fuori campione a livello di finestra. Il CSV delle
+predizioni riporta il fold, l'indice del trial tra le coppie e il
+centro della finestra in secondi dal cue.
+[Implementazione](../code/slda.py),
+[reporting](../code/main.py),
+[validazione](concepts/validazione.md#valutazione-di-tutte-le-finestre),
+[decisione D15](project/decisioni.md#d15---valutazione-di-tutte-le-finestre-con-fold-per-trial).
+
+Passano l'help e i 31 test automatici. Il nuovo test verifica lo split
+per trial, l'ordine delle etichette con indici invertiti e una
+predizione fuori campione per finestra. Su dati sintetici sono stati
+verificati i sei metodi e i CSV e PNG della CLI a `tmax`.
+La prova completa della early fusion sui MAT reali di Sub1 usa seme 42
+e 129 coppie. I tre CSV e le due matrici di confusione prodotti in
+una cartella temporanea concordano su 115.713 predizioni a 0,5 s e
+99.201 a 1 s. Tutte le finestre di ogni trial hanno lo stesso fold
+di test per entrambe le durate.
+[Test](../tests/test_mat_classification.py).
+
+Aggiornati [README](../README.md#valutare-tutte-le-finestre-per-fold),
+[scheda Python](sources/progetto-python.md), [manifesto](sources/manifest.json),
+[stato](project/stato-e-roadmap.md) e [indice](index.md).
+Il controllo della wiki segnala la difformità SHA-256 già registrata
+per [combine_data2.m](../matlab%20code/combine_data2.m).

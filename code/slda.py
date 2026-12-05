@@ -1,4 +1,4 @@
-"""sLDA, proiezioni discriminanti e ricerca di tmax con le partizioni del §7.6."""
+"""sLDA, proiezioni discriminanti e valutazione delle finestre con fold per trial."""
 
 from dataclasses import dataclass
 
@@ -22,6 +22,21 @@ class Peak:
     predicted: np.ndarray
 
 
+@dataclass
+class AllWindowsResult:
+    """Predizioni fuori campione con assi trial × finestra."""
+
+    labels: np.ndarray
+    predicted: np.ndarray
+    fold_by_trial: np.ndarray
+    centers_s: np.ndarray
+
+    @property
+    def accuracy(self) -> float:
+        """Frazione di finestre di test classificate correttamente."""
+        return float(np.mean(self.predicted == self.labels[:, None]))
+
+
 def make_folds(labels: np.ndarray, seed: int):
     """Genera cinque fold stratificati Python sui trial dello stesso soggetto."""
     return list(StratifiedKFold(n_splits=5, shuffle=True, random_state=seed).split(labels, labels))
@@ -34,7 +49,8 @@ def _reference_qis(values: np.ndarray) -> np.ndarray:
     if np.isfinite(covariance).all():
         return covariance
 
-    _, singular_values, directions = np.linalg.svd(values, full_matrices=True)
+    full_basis = values.shape[0] < values.shape[1]
+    _, singular_values, directions = np.linalg.svd(values, full_matrices=full_basis)
     spectral_values = np.zeros_like(values)
     np.fill_diagonal(spectral_values, singular_values)
     spectral_covariance = nonlinear_shrinkage(spectral_values, k=0)
@@ -42,7 +58,7 @@ def _reference_qis(values: np.ndarray) -> np.ndarray:
 
 
 def _qis_covariance(values: np.ndarray) -> np.ndarray:
-    """Calcola QIS(Y, 0) con SVD ridotta quando le feature superano i trial."""
+    """Calcola QIS(Y, 0) con SVD ridotta quando le feature superano le righe."""
     n_trials, n_features = values.shape
     if not 0 < n_trials < n_features:
         return _reference_qis(values)
@@ -178,3 +194,31 @@ def scan_windows(
             center_s = origin_s + (end - win / 2) / fs
             best = Peak(accuracy, center_s, features.copy(), labels, predicted)
     return best
+
+
+def evaluate_all_windows(
+    windows, labels, folds, origin_s, fs, win, end_samples, *, predict_fold=predict,
+) -> AllWindowsResult:
+    """Addestra per fold su tutte le finestre dei soli trial di training."""
+    windows = iter(windows)
+    first_window = next(windows)
+    n_trials, n_features = first_window.shape
+    n_windows = len(end_samples)
+    features = np.empty((n_trials, n_windows, n_features), dtype=first_window.dtype)
+    features[:, 0] = first_window
+    for index, window in zip(range(1, n_windows), windows, strict=True):
+        features[:, index] = window
+
+    predicted = np.empty((n_trials, n_windows), dtype=labels.dtype)
+    fold_by_trial = np.empty(n_trials, dtype=int)
+    for fold, (train, test) in enumerate(folds, start=1):
+        predictions = predict_fold(
+            features[train].reshape(-1, n_features),
+            np.repeat(labels[train], n_windows),
+            features[test].reshape(-1, n_features),
+        )
+        predicted[test] = predictions.reshape(len(test), n_windows)
+        fold_by_trial[test] = fold
+
+    centers_s = origin_s + (np.asarray(end_samples) - win / 2) / fs
+    return AllWindowsResult(labels, predicted, fold_by_trial, centers_s)

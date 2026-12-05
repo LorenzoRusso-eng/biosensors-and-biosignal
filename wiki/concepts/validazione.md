@@ -44,7 +44,7 @@ l'estremo fisso per EEG-BP.
 
 ## Mid fusion con latenti sLDA
 
-Per ogni finestra e fold, `slda_latents` usa `MatlabQIS` per stimare la
+Per ogni fit di mid fusion, `slda_latents` usa `MatlabQIS` per stimare la
 sLDA sulle feature di una modalità del training. La SVD dei contrasti
 fra `coef_` e la riga del primo fonema fornisce una base ortonormale.
 Conserva gli assi con valore singolare superiore a
@@ -77,7 +77,7 @@ gli aggregati in cartelle distinte per metodo.
 
 ## Late fusion con soft voting
 
-Per ogni finestra e fold, `predict_late_fusion` addestra una sLDA con QIS
+`predict_late_fusion` addestra una sLDA con QIS
 sulla bandpower EEG del training e una sulle statistiche dell'inviluppo
 fEMG del training. I modelli usano le stesse etichette, quindi le colonne
 di `predict_proba` hanno lo stesso ordine. Per il trial di test il punteggio
@@ -88,7 +88,7 @@ fonema con il punteggio più alto.
 
 ## Fusione con latenti EEG
 
-Per ogni finestra e fold, `predict_eeg_latent_fusion` chiama
+`predict_eeg_latent_fusion` chiama
 `slda_latents` con la sola bandpower EEG. La proiezione appresa sul
 training restituisce fino a quattro coordinate per trial ed è la stessa
 per training e test. Le coordinate EEG seguono le feature fEMG sulla
@@ -121,6 +121,29 @@ rispetto al cue e la relativa accuracy è un massimo esplorativo sulla
 scansione. Il t-SNE di Sub5 usa le feature in ingresso alla migliore
 finestra di 1 s.
 [Avvio](../../README.md#riprodurre-la-baseline-del-problema).
+
+## Valutazione di tutte le finestre
+
+`--all-windows` usa le finestre da 0,5 e 1 s sulla griglia EEG a 256 Hz,
+allineata al cue e condivisa con la scansione a `tmax`. Per ogni durata
+`make_folds` stratifica prima i trial per fonema, con seme configurabile
+(42 di default). `evaluate_all_windows` seleziona i trial di training e
+test lungo il primo asse della matrice trial × finestra × feature.
+Dispone poi le finestre di ciascun insieme in righe, ripetendo l'etichetta
+del trial per ogni sua finestra. Il predittore scelto viene addestrato
+una volta per fold. Tutte le finestre di ogni trial sono valutate fuori
+campione nello stesso fold.
+
+L'accuracy per soggetto è la frazione di finestre di test predette
+correttamente. Le matrici di confusione sommano i conteggi delle finestre
+e il riepilogo fa la media delle accuracy per soggetto. Le finestre
+sovrapposte di un trial restano correlate. Il trial è l'unità dello split
+e il CSV delle predizioni ne registra l'indice, il fold e il centro di ogni
+finestra in secondi dal cue.
+[Implementazione](../../code/slda.py),
+[salvataggio](../../code/main.py),
+[avvio](../../README.md#valutare-tutte-le-finestre-per-fold),
+[D15](../project/decisioni.md#d15---valutazione-di-tutte-le-finestre-con-fold-per-trial).
 
 ## Requisiti documentati
 
@@ -191,4 +214,4 @@ si confrontano valori. La scelta del disegno sperimentale resta tra le
 - [Consegna](../sources/consegna-esame.md): §§7.3-7.6, Tracks 2-4, appendici A-B.
 - [Audit](../sources/audit-dati.md): Struttura delle epoche MATLAB e Indicazioni per le prossime analisi.
 - [Codice MATLAB](../sources/codice-matlab.md): `lda_train`, normalizzazione e partizioni mancanti.
-- [sLDA Python](../../code/slda.py): formule, partizioni, predizioni out-of-fold e scelta di `tmax`.
+- [sLDA Python](../../code/slda.py): formule, partizioni, scansione a `tmax` e `evaluate_all_windows`.

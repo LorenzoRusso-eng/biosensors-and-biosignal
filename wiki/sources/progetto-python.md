@@ -27,7 +27,7 @@ classificazione al cue sulle coppie EEG–fEMG.
   usando blocco e ordine dei marker. Il classificatore ritaglia
   tutte le coppie all'intervallo condiviso da EEG e fEMG sul cue.
   [Allineamento](../concepts/allineamento-trial.md).
-- I CSV riportano la classificazione a 0,5 e 1 s, con tempi riferiti al cue.
+- I CSV della scansione a `tmax` riportano la classificazione a 0,5 e 1 s, con tempi riferiti al cue.
   Per entrambe le durate si salva una matrice aggregata delle predizioni
   dalla finestra migliore di ciascun soggetto. Il t-SNE di Sub5 usa 1 s.
   Gli artefatti della early fusion sono sotto
@@ -36,6 +36,12 @@ classificazione al cue sulle coppie EEG–fEMG.
   `--seed` ha valore
   predefinito 42 e controlla i fold e il t-SNE.
   [Classificazione](../../code/main.py).
+- `--all-windows` raccoglie tutte le finestre dei trial di training
+  per addestrare la pipeline una volta per fold. Conserva classe e fold
+  di ogni predizione fuori campione in `window_predictions.csv`. Le
+  tabelle e le matrici di confusione contano le finestre di test.
+  [Validazione](../concepts/validazione.md#valutazione-di-tutte-le-finestre),
+  [test dello split e dell'ordine](../../tests/test_mat_classification.py).
 - `--modality eeg` e `--modality emg` passano alla sLDA con QIS le feature
   di una sola modalità. `analyze_paired_windows` condivide con la
   fusione gli indici dei trial, il ritaglio al cue, gli estremi delle
@@ -58,13 +64,14 @@ classificazione al cue sulle coppie EEG–fEMG.
   [Validazione](../concepts/validazione.md#fusione-con-latenti-eeg).
 - Le feature riprendono i sorgenti MATLAB. Le verifiche coprono ordine delle
   colonne, statistiche fEMG, potenze di banda, finestre inclusive e pairing.
-  La sLDA riceve una riga per trial, usa la LDA di scikit-learn e replica
-  QIS per fonema tramite `MatlabQIS`. Per matrici con più feature che trial,
+  La sLDA usa la LDA di scikit-learn e replica QIS per fonema tramite
+  `MatlabQIS`. Per matrici con più feature che righe di training,
   l'adattatore calcola lo spettro con SVD ridotta e riusa `shrinkage` per
-  gli spettri quasi singolari e le matrici con almeno tanti trial quante feature.
+  gli spettri quasi singolari e le matrici con almeno tante righe quante feature.
   Se la stima sul prodotto Gram ha valori non finiti, la routine applica
   QIS nella base dei vettori singolari e riporta la stima nella base delle
-  feature.
+  feature. La SVD di recupero conserva la base delle feature usando la
+  decomposizione ridotta quando le righe sono almeno tante quante le feature.
   Le verifiche su dati sintetici confrontano stime QIS, coefficienti,
   punteggi e predizioni con le formule MATLAB. [Feature](../../code/features.py),
   [test](../../tests/test_mat_classification.py), [sLDA](../../code/slda.py),
@@ -109,5 +116,5 @@ fold e fonema, le predizioni out-of-fold e le matrici di confusione sono in
 - [Caricamento e fusione](../../code/mat_data.py), funzioni `load_subject`, `screen_eeg`, `_keep_emg_by_iqr` e `align_fusion_epochs`.
 - [Montaggio](../../matlab%20code/locs.ced): ordine, nome e coordinate polari dei canali letti da `load_montage`.
 - [Feature](../../code/features.py): formule, indici e locatori MATLAB nelle docstring.
-- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit`, `slda_latents`, `predict_mid_fusion`, `predict_late_fusion`, `predict_eeg_latent_fusion` e `scan_windows`.
+- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit`, `slda_latents`, `predict_mid_fusion`, `predict_late_fusion`, `predict_eeg_latent_fusion`, `scan_windows` e `evaluate_all_windows`.
 - [Test](../../tests/test_mat_classification.py): feature fEMG e bandpower EEG, stima QIS, discriminanti sLDA, caricamento dei MAT e abbinamento dei trial.

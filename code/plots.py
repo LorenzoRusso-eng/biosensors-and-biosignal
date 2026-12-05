@@ -1,4 +1,4 @@
-"""Figure 7.5–7.7 della baseline."""
+"""Figure della classificazione e della baseline."""
 
 import matplotlib
 import numpy as np
@@ -53,21 +53,36 @@ def plot_bp_topographies(averages, xy, output):
 
 
 def plot_confusions(
-    peaks_by_subject, subjects, output, *, duration: float = FUSION_WINDOW[1], method: str = FUSION_WINDOW[0],
+    peaks_by_subject,
+    subjects,
+    output,
+    *,
+    duration: float = FUSION_WINDOW[1],
+    method: str = FUSION_WINDOW[0],
+    all_windows: bool = False,
 ):
     """Somma i conteggi per la durata della finestra sui soggetti elaborati."""
     window = (method, duration)
     figure, axis = plt.subplots(figsize=(5.5, 5), layout="constrained")
-    figure.suptitle("Matrice di confusione · " + ", ".join(f"Sub{s}" for s in subjects))
+    title = "Matrice di confusione per finestra" if all_windows else "Matrice di confusione"
+    figure.suptitle(title + " · " + ", ".join(f"Sub{s}" for s in subjects))
     matrix = np.zeros((len(CLASSES), len(CLASSES)), dtype=int)
     for subject in subjects:
-        peak = peaks_by_subject[subject][window]
-        matrix += confusion_matrix(peak.labels, peak.predicted, labels=CLASSES)
+        result = peaks_by_subject[subject][window]
+        labels = result.labels
+        if all_windows:
+            labels = np.repeat(labels, result.predicted.shape[1])
+        matrix += confusion_matrix(labels, result.predicted.ravel(), labels=CLASSES)
     ConfusionMatrixDisplay(matrix, display_labels=PHONEMES).plot(ax=axis, colorbar=False, cmap="Blues")
     seconds = f"{duration:g}"
     axis.set(title=f"{method} · {seconds.replace('.', ',')} s", xlabel="Predetto", ylabel="Reale")
-    suffix = "" if duration == FUSION_WINDOW[1] else f"_{seconds.replace('.', 'p')}s"
-    save(figure, output / f"fig_7_6_confusione{suffix}.png")
+    duration_label = seconds.replace(".", "p")
+    if all_windows:
+        filename = f"confusione_finestre_{duration_label}s.png"
+    else:
+        suffix = "" if duration == FUSION_WINDOW[1] else f"_{duration_label}s"
+        filename = f"fig_7_6_confusione{suffix}.png"
+    save(figure, output / filename)
 
 
 def plot_tsne(peaks, seed, output, *, method: str = FUSION_WINDOW[0]):

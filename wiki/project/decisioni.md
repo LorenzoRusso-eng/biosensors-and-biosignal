@@ -178,6 +178,16 @@ della fusione a parità di seme.
 [Validazione](../concepts/validazione.md#classificazione-su-una-sola-modalità),
 [comandi](../../README.md#classificare-solo-eeg-o-solo-femg).
 
+## D15 - Valutazione di tutte le finestre con fold per trial
+
+Decisione adottata il 2026-12-05 su richiesta dell'utente. La CLI espone
+`--all-windows` per addestrare la pipeline una volta per fold su tutte le
+finestre dei trial di training. Ogni trial e tutte le sue finestre entrano
+insieme in un solo fold di test. Le metriche aggregano le predizioni
+fuori campione a livello di finestra, per durata e soggetto.
+[Validazione](../concepts/validazione.md#valutazione-di-tutte-le-finestre),
+[comandi](../../README.md#valutare-tutte-le-finestre-per-fold).
+
 ## P01 - Percorso d'esame
 
 **Data:** 2026-11-17. **Stato:** proposta ancora aperta.
