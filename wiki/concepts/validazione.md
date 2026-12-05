@@ -105,7 +105,7 @@ usa 1.586 coppie al cue su Sub1 e Sub3–Sub9 per ciascuna durata.
 Con `--modality eeg`, la sLDA con QIS riceve le log-potenze EEG. Con
 `--modality emg` riceve media, massimo, differenza tra ultimo e primo
 campione e varianza dell'inviluppo fEMG. In entrambi i casi, training e
-test usano solo i trial dell'intersezione dopo screening EEG e IQR fEMG.
+test usano le coppie della fusione a parità di impostazione dello scarto.
 Il ritaglio al cue e la griglia delle finestre sono quelli della fusione.
 [Implementazione](../../code/main.py),
 [allineamento](allineamento-trial.md#epoche-femg-con-pulizia-iqr),
@@ -113,9 +113,9 @@ Il ritaglio al cue e la griglia delle finestre sono quelli della fusione.
 
 ## Scansione delle finestre
 
-Con lo stesso seme, tutti i metodi usano le stesse coppie al
-cue, posizioni e partizioni. Per ogni metodo e durata, `scan_windows` sceglie
-la finestra con la media delle accuracy dei cinque fold più alta,
+A parità di seme e impostazione dello scarto, tutti i metodi usano le
+stesse coppie al cue, posizioni e partizioni. Per ogni metodo e durata,
+`scan_windows` sceglie la finestra con la media delle accuracy dei cinque fold più alta,
 prendendo la prima in caso di parità. `tmax_s` è il centro della finestra
 rispetto al cue e la relativa accuracy è un massimo esplorativo sulla
 scansione. Il t-SNE di Sub5 usa le feature in ingresso alla migliore

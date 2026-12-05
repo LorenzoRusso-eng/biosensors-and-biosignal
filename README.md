@@ -174,6 +174,20 @@ La baseline usa `--fusion early` per impostazione predefinita. Le tabelle
 `results/classification/mat-iqr/cue/<soggetti>/`, con cartella `all`
 per Sub1 e Sub3–Sub9. Il comando crea `results/` al primo salvataggio.
 
+### Controllare lo scarto dei trial
+
+`--exclude-trials` è attivo di default. Applica la soglia EEG di ±100 µV
+sull'intera epoca e la soglia IQR fEMG prima di abbinare i trial.
+
+```powershell
+uv run code/main.py 5 --no-exclude-trials
+```
+
+Con `--no-exclude-trials` si applicano il CAR e il taglio temporale di Sub3
+e si usano tutte le coppie disponibili. L'opzione vale per fusione e singole
+modalità, anche con `--all-windows`. I risultati sono in
+`results/classification/mat-no-exclusion/cue/`.
+
 ### Classificare solo EEG o solo fEMG
 
 ```powershell
@@ -182,8 +196,8 @@ uv run code/main.py 5 --modality emg
 ```
 
 La sLDA con QIS usa la bandpower per EEG e le statistiche dell'inviluppo
-per fEMG. Entrambe le modalità partono dall'intersezione dei trial che
-superano lo screening EEG e l'IQR fEMG. Usano le stesse finestre al cue
+per fEMG. Entrambe le modalità partono dalle stesse coppie della fusione
+a parità di impostazione dello scarto. Usano le stesse finestre al cue
 da 0,5 e 1 s della fusione e gli stessi cinque fold a parità di `--seed`.
 [Metodo e validazione](wiki/concepts/validazione.md#classificazione-su-una-sola-modalità).
 
@@ -266,7 +280,8 @@ metodi, `all-windows/` è nella sottocartella del metodo.
 
 ### Classificazione con fEMG ripulito via IQR
 
-Python applica a `MATclass_env` la regola IQR di `combine_data2.m`.
+Con `--exclude-trials`, Python applica a `MATclass_env` la regola IQR
+di `combine_data2.m`.
 Dopo il taglio temporale di Sub3, calcola mediana +
 9 × IQR sui picchi già normalizzati dei blocchi disponibili per ogni
 soggetto, fonema e canale. Esclude un trial fEMG se almeno un canale

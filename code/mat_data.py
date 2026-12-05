@@ -72,17 +72,20 @@ def _labels(values: np.ndarray) -> np.ndarray:
     return labels.astype(np.int64)
 
 
-def screen_eeg(eeg: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Applica `combine_data2.m` righe 103–119 alle epoche EEG in µV.
+def screen_eeg(eeg: np.ndarray, *, exclude_trials: bool = True) -> tuple[np.ndarray, np.ndarray]:
+    """Applica il CAR e, se richiesto, lo screening EEG di `combine_data2.m`.
 
-    Sottrae la media dei canali MATLAB [1:31 33:64] da tutti i canali,
-    esclude i trial se uno di quei canali supera ±100 µV e ripete il CAR
-    sui trial conservati. Restituisce anche gli indici originali dei trial
-    per conservare le etichette corrispondenti.
+    Sottrae la media dei canali MATLAB [1:31 33:64] da tutti i canali.
+    Con lo screening attivo esclude i trial se uno di quei canali supera
+    ±100 µV. Ripete il CAR sui trial conservati e restituisce anche i loro
+    indici originali.
     """
     referenced = eeg - eeg[SCALP_CHANNELS].mean(axis=0, keepdims=True)
-    keep = np.flatnonzero(np.all(np.abs(referenced[SCALP_CHANNELS]) <= 100, axis=(0, 1)))
-    referenced = referenced[:, :, keep]
+    if exclude_trials:
+        keep = np.flatnonzero(np.all(np.abs(referenced[SCALP_CHANNELS]) <= 100, axis=(0, 1)))
+        referenced = referenced[:, :, keep]
+    else:
+        keep = np.arange(eeg.shape[2])
     referenced -= referenced[SCALP_CHANNELS].mean(axis=0, keepdims=True)
     return referenced, keep
 
@@ -126,7 +129,11 @@ def _keep_emg_by_iqr(env: np.ndarray, labels: np.ndarray) -> np.ndarray:
 
 
 def load_subject(
-    subject: int, recordings: Path = RECORDINGS, *, emg_preproc_dir: Path | None = None,
+    subject: int,
+    recordings: Path = RECORDINGS,
+    *,
+    emg_preproc_dir: Path | None = None,
+    exclude_trials: bool = True,
 ) -> SubjectEpochs:
     """Carica le epoche al cue dalla cartella del soggetto e abbina EEG e fEMG."""
     if subject == 2:
@@ -150,10 +157,11 @@ def load_subject(
         keep_emg = np.isin(emg_rows, eeg_rows)
         env, emg_rows = env[:, :, keep_emg], emg_rows[keep_emg]
 
-    keep_emg = _keep_emg_by_iqr(env, labels[emg_rows])
-    env, emg_rows = env[:, :, keep_emg], emg_rows[keep_emg]
+    if exclude_trials:
+        keep_emg = _keep_emg_by_iqr(env, labels[emg_rows])
+        env, emg_rows = env[:, :, keep_emg], emg_rows[keep_emg]
 
-    eeg_car, screened = screen_eeg(eeg)
+    eeg_car, screened = screen_eeg(eeg, exclude_trials=exclude_trials)
     eeg_rows = eeg_rows[screened]
     eeg_epochs = Epochs(eeg_car, labels[eeg_rows], EEG_FS, EEG_START_S)
     emg_epochs = Epochs(env, labels[emg_rows], emg_fs, EMG_START_S) if emg_rows.size else None

@@ -21,18 +21,20 @@ classificazione al cue sulle coppie EEG–fEMG.
   MATLAB canali × campioni × trial.
   [Comandi](../../README.md#riprodurre-la-baseline-del-problema),
   [caricatore](../../code/mat_data.py).
-- Il caricatore applica l'IQR agli inviluppi fEMG normalizzati. Per Sub3
-  legge anche i cue di `block1.xdf` e applica il taglio di 900 s
-  prima dell'IQR e dello screening EEG. Accoppia le righe conservate
-  usando blocco e ordine dei marker. Il classificatore ritaglia
-  tutte le coppie all'intervallo condiviso da EEG e fEMG sul cue.
+- Il caricatore applica di default lo screening EEG e l'IQR agli inviluppi
+  fEMG normalizzati. Per Sub3 legge i cue di `block1.xdf` e applica il taglio
+  di 900 s. Con `--no-exclude-trials` usa il CAR EEG e abbina tutte le righe
+  disponibili dopo il taglio. Il classificatore ritaglia le coppie
+  all'intervallo condiviso da EEG e fEMG sul cue.
+  [Opzione CLI](../../README.md#controllare-lo-scarto-dei-trial),
   [Allineamento](../concepts/allineamento-trial.md).
 - I CSV della scansione a `tmax` riportano la classificazione a 0,5 e 1 s, con tempi riferiti al cue.
   Per entrambe le durate si salva una matrice aggregata delle predizioni
   dalla finestra migliore di ciascun soggetto. Il t-SNE di Sub5 usa 1 s.
-  Gli artefatti della early fusion sono sotto
-  `results/classification/mat-iqr/cue/`. Le altre varianti usano le
-  sottocartelle `mid`, `late`, `eeg-latent`, `eeg` ed `emg`.
+  I risultati sono in `results/classification/mat-iqr/cue/` con lo scarto
+  attivo e in `results/classification/mat-no-exclusion/cue/` con lo scarto
+  disattivato. Mid fusion, late fusion, fusione con latenti EEG e modalità
+  singole usano le sottocartelle `mid`, `late`, `eeg-latent`, `eeg` ed `emg`.
   `--seed` ha valore
   predefinito 42 e controlla i fold e il t-SNE.
   [Classificazione](../../code/main.py).

@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-11-27
+updated: 2026-12-05
 status: active
 ---
 
@@ -65,6 +65,12 @@ tabella, ma distingue parametro del progetto del filtro e risposta applicata.
 La riproduzione dello screening EEG dell'audit usa CAR sui canali diversi da
 GND e la soglia ±100 nelle unità memorizzate, interpretate dal codice come µV.
 È un controllo descrittivo: nessun trial è stato rimosso dai sorgenti.
+
+Una verifica esplorativa su Sub1 e Sub3–Sub9 ha applicato lo stesso screening
+al solo intervallo classificato da −2 a +2 s dal cue. In 124 dei 198 trial
+EEG scartati, i superamenti cadono tutti fuori da quell'intervallo. Il numero
+di coppie che soddisfano entrambi i criteri di qualità sale da 1.586 a 1.704.
+[Conteggi e metodo](../log.md#2026-12-05-query--screening-eeg-nei-quattro-secondi-comuni-al-cue).
 
 ### Replica degli inviluppi fEMG dagli XDF
 
@@ -142,8 +148,8 @@ marker con il MAT EEG di ogni soggetto. [Registro dell'esecuzione](../log.md#202
 
 ### Pulizia IQR dopo il preprocessing
 
-Python applica il passaggio di `combine_data2.m` ai picchi
-di `MATclass_env` già normalizzati, dopo il taglio temporale di Sub3.
+Con `--exclude-trials`, Python applica il passaggio di `combine_data2.m` ai
+picchi di `MATclass_env` già normalizzati, dopo il taglio temporale di Sub3.
 La soglia mediana + 9 × IQR usa insieme i blocchi disponibili del soggetto
 e si calcola per fonema e canale. Il rifiuto è unilaterale. Basta che il
 picco di un canale superi la soglia per scartare il trial fEMG.

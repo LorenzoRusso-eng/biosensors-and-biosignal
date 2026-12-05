@@ -365,6 +365,9 @@ class MatLoaderTests(unittest.TestCase):
                 "trial_blocks": np.full(150, 2), "Fs": 2400,
             })
             loaded = mat_data.load_subject(4, recordings=recordings, emg_preproc_dir=emg_preproc_dir)
+            without_exclusion = mat_data.load_subject(
+                4, recordings=recordings, emg_preproc_dir=emg_preproc_dir, exclude_trials=False,
+            )
 
         eeg_rows = np.delete(np.arange(300), 160)
         emg_rows = np.delete(np.arange(150, 300), 5)
@@ -373,6 +376,10 @@ class MatLoaderTests(unittest.TestCase):
         np.testing.assert_array_equal(loaded.emg.labels, labels[emg_rows])
         np.testing.assert_array_equal(eeg_rows[loaded.pairs.eeg], paired_rows)
         np.testing.assert_array_equal(emg_rows[loaded.pairs.emg], paired_rows)
+        np.testing.assert_array_equal(without_exclusion.pairs.eeg, np.arange(150, 300))
+        np.testing.assert_array_equal(without_exclusion.pairs.emg, np.arange(150))
+        np.testing.assert_array_equal(without_exclusion.emg.values, env)
+        self.assertAlmostEqual(without_exclusion.eeg.values[0, 0, 160], 200 - 200 / 63)
 
     def test_iqr_pools_sub3_blocks_after_temporal_cutoff(self):
         labels = np.tile(np.arange(1, 6), 60)
@@ -404,6 +411,9 @@ class MatLoaderTests(unittest.TestCase):
                 "MATclass_env": env, "markers": labels, "trial_blocks": np.repeat([1, 2], 150), "Fs": 2400,
             })
             loaded = mat_data.load_subject(3, recordings=recordings, emg_preproc_dir=emg_preproc_dir)
+            without_exclusion = mat_data.load_subject(
+                3, recordings=recordings, emg_preproc_dir=emg_preproc_dir, exclude_trials=False,
+            )
             self.assertEqual(load.call_args.args[0], folder / "block1.xdf")
 
         emg_rows = np.delete(np.arange(83, 300), 150 - 83)
@@ -411,6 +421,9 @@ class MatLoaderTests(unittest.TestCase):
         np.testing.assert_array_equal(loaded.emg.values, env[:, :, emg_rows])
         np.testing.assert_array_equal(loaded.pairs.eeg, emg_rows - 83)
         np.testing.assert_array_equal(loaded.pairs.emg, np.arange(emg_rows.size))
+        np.testing.assert_array_equal(without_exclusion.emg.values, env[:, :, 83:])
+        np.testing.assert_array_equal(without_exclusion.pairs.eeg, np.arange(217))
+        np.testing.assert_array_equal(without_exclusion.pairs.emg, np.arange(217))
 
     def test_iqr_uses_matlab_midpoint_quartiles_and_a_strict_threshold(self):
         env = np.zeros((2, 2, 16))

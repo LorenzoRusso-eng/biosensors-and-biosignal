@@ -25,7 +25,7 @@ from slda import (
 )
 
 
-RESULTS = Path(__file__).resolve().parents[1] / "results" / "classification" / "mat-iqr" / "cue"
+RESULTS = Path(__file__).resolve().parents[1] / "results" / "classification"
 DURATIONS = (0.5, 1.0)
 DEFAULT_SEED = 42
 FUSION_METHODS = {
@@ -169,6 +169,12 @@ def main() -> None:
     methods.add_argument("--fusion", choices=FUSION_METHODS, default="early", help="tipo di fusione (default: early)")
     methods.add_argument("--modality", choices=MODALITIES, help="usa solo le feature EEG o fEMG dei trial comuni")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED, help="seme dei fold e del t-SNE")
+    parser.add_argument(
+        "--exclude-trials",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="applica lo scarto EEG per ampiezza e fEMG per IQR (attivo di default)",
+    )
     parser.add_argument("--all-windows", action="store_true", help="addestra e valuta tutte le finestre nei fold per trial")
     args = parser.parse_args()
 
@@ -179,7 +185,7 @@ def main() -> None:
             print("Sub2 escluso per assenza di XDF con fEMG disponibile", flush=True)
             continue
 
-        epochs = load_subject(subject)
+        epochs = load_subject(subject, exclude_trials=args.exclude_trials)
         n_emg = len(epochs.emg.labels) if epochs.emg is not None else 0
         n_paired = len(epochs.pairs.eeg) if epochs.pairs is not None else 0
         print(f"Sub{subject} (cue), EEG {len(epochs.eeg.labels)}, fEMG {n_emg}, coppie {n_paired}", flush=True)
@@ -199,7 +205,9 @@ def main() -> None:
         else "-".join(f"Sub{s}" for s in results_by_subject)
     )
     mode = args.modality or args.fusion
-    results_root = RESULTS if mode == "early" else RESULTS / mode
+    results_root = RESULTS / ("mat-iqr" if args.exclude_trials else "mat-no-exclusion") / "cue"
+    if mode != "early":
+        results_root /= mode
     if args.all_windows:
         results_root /= "all-windows"
     output = results_root / folder

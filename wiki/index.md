@@ -18,17 +18,20 @@ fa la media delle probabilità prodotte dalle sLDA delle due modalità.
 La [fusione con latenti EEG](concepts/validazione.md#fusione-con-latenti-eeg)
 classifica le coordinate EEG insieme alle feature fEMG originali.
 Le [classificazioni solo EEG e solo fEMG](concepts/validazione.md#classificazione-su-una-sola-modalità)
-usano le stesse coppie, finestre e partizioni della fusione a parità di seme.
+usano le stesse coppie, finestre e partizioni della fusione a parità di seme
+e impostazione dello scarto.
 Il [registro delle verifiche](log.md#2026-12-05-ingest--classificazione-eeg-e-femg-sui-trial-comuni)
 riporta la scansione fEMG completa e la prova EEG con finestre campionate.
 La [valutazione di tutte le finestre](concepts/validazione.md#valutazione-di-tutte-le-finestre)
 addestra una pipeline per fold sui trial di training e salva tutte le
 predizioni fuori campione raggruppate per trial.
+Una [verifica dello screening EEG](log.md#2026-12-05-query--screening-eeg-nei-quattro-secondi-comuni-al-cue)
+quantifica le coppie recuperabili applicando la soglia al solo intervallo
+classificato da −2 a +2 s dal cue.
 I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
 L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
-genera un MAT per soggetto. Python applica l'IQR dopo la lettura e
-[abbina i trial](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr)
-per la fusione.
+genera un MAT per soggetto. Python [abbina i trial](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr)
+per la fusione e permette di [disattivare lo scarto EEG e fEMG](../README.md#controllare-lo-scarto-dei-trial).
 Il [registro](log.md) documenta l'esecuzione storica dagli `.npz` e il primo
 run della early fusion su 1.586 coppie al cue in `results/run-early-fusion/`.
 Documenta anche il preprocessing nativo in MATLAB, con otto MAT fEMG al cue

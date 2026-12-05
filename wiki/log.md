@@ -1108,3 +1108,55 @@ Aggiornati [README](../README.md#valutare-tutte-le-finestre-per-fold),
 [stato](project/stato-e-roadmap.md) e [indice](index.md).
 Il controllo della wiki segnala la difformità SHA-256 già registrata
 per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-05] query | Screening EEG nei quattro secondi comuni al cue
+
+Sui MAT di Sub1 e Sub3–Sub9, `screen_eeg` è stato eseguito sia sull'epoca
+EEG da −3 a +4 s sia sui campioni da −2 a +2 s (estremi inclusi). In entrambi
+i casi si applicano CAR e soglia di ±100 µV sui 63 canali dello scalpo.
+Il conteggio applica il taglio di Sub3 prima dei due screening e incrocia
+gli indici EEG accettati con quelli accettati dall'IQR fEMG corrente.
+[Funzioni di screening e allineamento](../code/mat_data.py),
+[provenienza delle epoche](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr).
+
+| Soggetto | Epoche EEG | Scarti EEG su epoca intera | Superamenti solo fuori da ±2 s | Coppie con epoca intera | Coppie con ±2 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sub1 | 150 | 7 | 1 | 129 | 130 |
+| Sub3 | 217 | 36 | 22 | 178 | 200 |
+| Sub4 | 300 | 8 | 3 | 125 | 127 |
+| Sub5 | 300 | 8 | 6 | 224 | 228 |
+| Sub6 | 300 | 12 | 0 | 230 | 230 |
+| Sub7 | 300 | 31 | 12 | 225 | 236 |
+| Sub8 | 300 | 84 | 80 | 207 | 285 |
+| Sub9 | 300 | 12 | 0 | 268 | 268 |
+| Totale | 2.167 | 198 | 124 | 1.586 | 1.704 |
+
+La prova riproduce le 1.586 coppie della baseline sull'epoca intera e
+individua 118 coppie in più per una futura valutazione di classificazione.
+Aggiornati [preprocessing](concepts/preprocessing-e-feature.md)
+e [indice](index.md). Il controllo della wiki segnala la difformità SHA-256
+già registrata per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-05] ingest | Opzione CLI per lo scarto dei trial
+
+`--exclude-trials` resta il valore predefinito e applica lo screening EEG
+a ±100 µV sull'intera epoca e l'IQR fEMG. `--no-exclude-trials` applica
+il CAR EEG e il taglio temporale di Sub3, poi abbina tutte le epoche
+disponibili. I salvataggi usano `mat-iqr/cue/` con scarto attivo e
+`mat-no-exclusion/cue/` con scarto disattivato.
+[Comandi](../README.md#controllare-lo-scarto-dei-trial),
+[caricatore](../code/mat_data.py), [classificazione](../code/main.py).
+
+Verificati l'help della CLI e i 31 test automatici, compreso l'abbinamento
+del blocco 2 di Sub4 e il taglio di Sub3 con lo scarto disattivato.
+Una prova della CLI sui MAT di Sub1 usa una finestra per durata. Produce
+129 coppie con il default o `--exclude-trials` e 150 con
+`--no-exclude-trials`, anche in modalità EEG con `--all-windows`.
+[Test del caricatore](../tests/test_mat_classification.py).
+
+Aggiornati [allineamento](concepts/allineamento-trial.md),
+[preprocessing](concepts/preprocessing-e-feature.md),
+[validazione](concepts/validazione.md), [stato](project/stato-e-roadmap.md),
+[scheda Python](sources/progetto-python.md), [manifesto](sources/manifest.json)
+e [indice](index.md). Il controllo della wiki segnala la difformità SHA-256
+già registrata per [combine_data2.m](../matlab%20code/combine_data2.m).

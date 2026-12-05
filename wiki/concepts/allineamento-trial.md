@@ -222,9 +222,11 @@ Sub4 il blocco 2 corrisponde così alle righe EEG 151–300. Il caricatore
 verifica le etichette sulle righe ricostruite.
 
 EEG e fEMG sono centrati sul cue. Il taglio di Sub3 usa le righe originali.
-La fusione interseca i trial EEG che passano lo screening e i trial fEMG
-che passano l'IQR. Ritaglia le coppie da −2 a +2 s dal cue alle frequenze
-native, così ogni finestra completa è disponibile per tutte le coppie.
+Con `--exclude-trials`, la fusione interseca i trial EEG che passano lo
+screening e i trial fEMG che passano l'IQR. Con `--no-exclude-trials`,
+abbina tutte le epoche disponibili dopo il taglio di Sub3. In entrambi i
+casi si applica il CAR e si ritagliano le coppie da −2 a +2 s dal cue alle
+frequenze native, così ogni finestra completa è disponibile per tutte le coppie.
 [Caricatore](../../code/mat_data.py), [provenienza dei blocchi](../../code/EMG_preproc.m).
 
 Le classificazioni solo EEG e solo fEMG usano gli stessi indici delle
