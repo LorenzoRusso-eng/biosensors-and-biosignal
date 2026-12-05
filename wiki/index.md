@@ -18,16 +18,19 @@ fa la media delle probabilità prodotte dalle sLDA delle due modalità.
 La [fusione con latenti EEG](concepts/validazione.md#fusione-con-latenti-eeg)
 classifica le coordinate EEG insieme alle feature fEMG originali.
 Le [classificazioni solo EEG e solo fEMG](concepts/validazione.md#classificazione-su-una-sola-modalità)
-usano le stesse coppie, finestre e partizioni della fusione a parità di seme
-e impostazione dello scarto.
+usano le stesse coppie e partizioni della fusione a parità di seme e
+impostazione dello scarto. Il solo EEG usa l'intera epoca da −3 a +4 s dal cue.
 Il [registro delle verifiche](log.md#2026-12-05-ingest--classificazione-eeg-e-femg-sui-trial-comuni)
-riporta la scansione fEMG completa e la prova EEG con finestre campionate.
+riporta la scansione fEMG completa e la prova EEG con finestre campionate
+sull'intervallo comune della prima versione.
+La [verifica sull'intera epoca EEG](log.md#2026-12-05-ingest--solo-eeg-sullintera-epoca)
+documenta la prova su Sub1.
 La [valutazione di tutte le finestre](concepts/validazione.md#valutazione-di-tutte-le-finestre)
 addestra una pipeline per fold sui trial di training e salva tutte le
 predizioni fuori campione raggruppate per trial.
 Una [verifica dello screening EEG](log.md#2026-12-05-query--screening-eeg-nei-quattro-secondi-comuni-al-cue)
-quantifica le coppie recuperabili applicando la soglia al solo intervallo
-classificato da −2 a +2 s dal cue.
+quantifica le coppie recuperabili applicando la soglia all'intervallo
+comune della fusione da −2 a +2 s dal cue.
 I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
 L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
 genera un MAT per soggetto. Python [abbina i trial](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr)

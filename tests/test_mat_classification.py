@@ -70,13 +70,13 @@ class MatlabFeatureTests(unittest.TestCase):
 
 
 class PairedClassificationTests(unittest.TestCase):
-    def test_single_modalities_use_fusion_trials_window_grid_and_folds(self):
+    def test_single_modalities_use_paired_trials_and_mode_specific_windows(self):
         rng = np.random.default_rng(42)
         labels = np.tile(slda.CLASSES, 5)
         eeg_labels = np.r_[3, labels, 4]
         emg_labels = np.r_[1, 2, labels[::-1]]
-        eeg = mat_data.Epochs(rng.normal(size=(2, 516, len(eeg_labels))), eeg_labels, 256, -3.0)
-        emg = mat_data.Epochs(rng.random(size=(1, 2430, len(emg_labels))), emg_labels, 2400, -2.0)
+        eeg = mat_data.Epochs(rng.normal(size=(2, 1793, len(eeg_labels))), eeg_labels, 256, -3.0)
+        emg = mat_data.Epochs(rng.random(size=(1, 9601, len(emg_labels))), emg_labels, 2400, -2.0)
         pairs = mat_data.TrialPairs(np.arange(1, 26), np.arange(26, 1, -1))
         subject = mat_data.SubjectEpochs(eeg, emg, pairs)
 
@@ -85,18 +85,24 @@ class PairedClassificationTests(unittest.TestCase):
             eeg_only = classification.analyze_paired_windows(subject, 1.0, 42, mode="eeg")
             emg_only = classification.analyze_paired_windows(subject, 1.0, 42, mode="emg")
 
-        np.testing.assert_array_equal(np.concatenate((emg_only, eeg_only), axis=2), fused)
-        expected_eeg = features.bandpower_features(eeg.values[:, 256:, pairs.eeg], 256, 256, 256)
+        # La prima finestra della fusione inizia a −2 s, 256 campioni dopo l'inizio EEG.
+        eeg_overlap = eeg_only[256:1025]
+        np.testing.assert_array_equal(np.concatenate((emg_only, eeg_overlap), axis=2), fused)
+        expected_eeg = features.bandpower_features(eeg.values[:, :, pairs.eeg], 256, 256, 256)
         expected_emg = next(features.femg_windows(emg.values[:, :, pairs.emg], [2400], 2400))
         np.testing.assert_array_equal(eeg_only[0], expected_eeg)
         np.testing.assert_array_equal(emg_only[0], expected_emg)
 
         expected_folds = slda.make_folds(labels, 42)
-        for call in scan.call_args_list:
+        common_grid = (-2.0, np.arange(256, 1025))
+        full_eeg_grid = (-3.0, np.arange(256, 1793))
+        for call, (expected_start, expected_ends) in zip(
+            scan.call_args_list, (common_grid, full_eeg_grid, common_grid), strict=True,
+        ):
             _, actual_labels, folds, start, fs, win, ends = call.args
             np.testing.assert_array_equal(actual_labels, labels)
-            np.testing.assert_array_equal(ends, [256, 257, 258, 259])
-            self.assertEqual((start, fs, win), (-2.0, 256, 256))
+            np.testing.assert_array_equal(ends, expected_ends)
+            self.assertEqual((start, fs, win), (expected_start, 256, 256))
             self.assertIs(call.kwargs["predict_fold"], slda.predict)
             for (train, test), (expected_train, expected_test) in zip(folds, expected_folds, strict=True):
                 np.testing.assert_array_equal(train, expected_train)

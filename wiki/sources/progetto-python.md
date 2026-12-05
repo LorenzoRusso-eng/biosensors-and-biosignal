@@ -24,8 +24,8 @@ classificazione al cue sulle coppie EEG–fEMG.
 - Il caricatore applica di default lo screening EEG e l'IQR agli inviluppi
   fEMG normalizzati. Per Sub3 legge i cue di `block1.xdf` e applica il taglio
   di 900 s. Con `--no-exclude-trials` usa il CAR EEG e abbina tutte le righe
-  disponibili dopo il taglio. Il classificatore ritaglia le coppie
-  all'intervallo condiviso da EEG e fEMG sul cue.
+  disponibili dopo il taglio. La fusione ritaglia le coppie all'intervallo
+  condiviso da EEG e fEMG sul cue.
   [Opzione CLI](../../README.md#controllare-lo-scarto-dei-trial),
   [Allineamento](../concepts/allineamento-trial.md).
 - I CSV della scansione a `tmax` riportano la classificazione a 0,5 e 1 s, con tempi riferiti al cue.
@@ -46,8 +46,9 @@ classificazione al cue sulle coppie EEG–fEMG.
   [test dello split e dell'ordine](../../tests/test_mat_classification.py).
 - `--modality eeg` e `--modality emg` passano alla sLDA con QIS le feature
   di una sola modalità. `analyze_paired_windows` condivide con la
-  fusione gli indici dei trial, il ritaglio al cue, gli estremi delle
-  finestre e la costruzione dei fold.
+  fusione gli indici dei trial e la costruzione dei fold. Il solo EEG
+  calcola le finestre sull'intera epoca da −3 a +4 s. Il solo fEMG usa
+  gli estremi delle finestre della fusione da −2 a +2 s.
   [Validazione](../concepts/validazione.md#classificazione-su-una-sola-modalità).
 - Il comando accetta `--fusion mid`. `slda_latents` proietta le feature
   EEG e fEMG separatamente, con un fit per modalità sul training di ogni

@@ -1160,3 +1160,29 @@ Aggiornati [allineamento](concepts/allineamento-trial.md),
 [scheda Python](sources/progetto-python.md), [manifesto](sources/manifest.json)
 e [indice](index.md). Il controllo della wiki segnala la difformità SHA-256
 già registrata per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-05] ingest | Solo EEG sull'intera epoca
+
+`--modality eeg` usa tutti i campioni da −3 a +4 s dal cue per i trial
+dell'intersezione EEG–fEMG. Con 1.793 campioni a 256 Hz, le finestre da
+0,5 e 1 s corrispondono rispettivamente a 1.665 e 1.537 posizioni per
+trial. L'intervallo vale per la scansione a `tmax` e per `--all-windows`.
+[Classificazione](../code/main.py),
+[validazione](concepts/validazione.md#classificazione-su-una-sola-modalità),
+[decisione D16](project/decisioni.md#d16---solo-eeg-sullintera-epoca).
+
+Verificati l'help della CLI e i 31 test automatici, compreso il confronto
+di trial, fold e feature EEG nelle finestre sovrapposte alla fusione.
+Sui MAT di Sub1, la prova della CLI usa 129 coppie e quattro finestre per
+durata, inclusi i due estremi della scansione. Verificati CSV e PNG
+generati dalla scansione a `tmax` e da `--all-windows`, con i tempi al cue
+e le assegnazioni di fold nel CSV delle predizioni.
+[Test](../tests/test_mat_classification.py).
+
+Aggiornati [README](../README.md#classificare-solo-eeg-o-solo-femg),
+[allineamento](concepts/allineamento-trial.md),
+[preprocessing](concepts/preprocessing-e-feature.md),
+[stato](project/stato-e-roadmap.md), [scheda Python](sources/progetto-python.md),
+[manifesto](sources/manifest.json) e [indice](index.md). Il controllo della
+wiki segnala la difformità SHA-256 già registrata per
+[combine_data2.m](../matlab%20code/combine_data2.m).

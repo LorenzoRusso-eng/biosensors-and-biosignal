@@ -106,15 +106,17 @@ Con `--modality eeg`, la sLDA con QIS riceve le log-potenze EEG. Con
 `--modality emg` riceve media, massimo, differenza tra ultimo e primo
 campione e varianza dell'inviluppo fEMG. In entrambi i casi, training e
 test usano le coppie della fusione a parità di impostazione dello scarto.
-Il ritaglio al cue e la griglia delle finestre sono quelli della fusione.
+Le finestre solo EEG coprono l'intera epoca da −3 a +4 s dal cue. Le
+finestre solo fEMG seguono la scansione della fusione da −2 a +2 s.
+Entrambi gli intervalli si applicano alla scansione a `tmax` e a `--all-windows`.
 [Implementazione](../../code/main.py),
 [allineamento](allineamento-trial.md#epoche-femg-con-pulizia-iqr),
-[decisione D14](../project/decisioni.md#d14---classificazione-delle-singole-modalità-sulle-coppie).
+[decisione D16](../project/decisioni.md#d16---solo-eeg-sullintera-epoca).
 
 ## Scansione delle finestre
 
 A parità di seme e impostazione dello scarto, tutti i metodi usano le
-stesse coppie al cue, posizioni e partizioni. Per ogni metodo e durata,
+stesse coppie al cue e partizioni. Per ogni metodo e durata,
 `scan_windows` sceglie la finestra con la media delle accuracy dei cinque fold più alta,
 prendendo la prima in caso di parità. `tmax_s` è il centro della finestra
 rispetto al cue e la relativa accuracy è un massimo esplorativo sulla
@@ -124,8 +126,8 @@ finestra di 1 s.
 
 ## Valutazione di tutte le finestre
 
-`--all-windows` usa le finestre da 0,5 e 1 s sulla griglia EEG a 256 Hz,
-allineata al cue e condivisa con la scansione a `tmax`. Per ogni durata
+`--all-windows` usa le finestre da 0,5 e 1 s sulla griglia EEG a 256 Hz
+della scansione a `tmax` dello stesso metodo. Per ogni durata
 `make_folds` stratifica prima i trial per fonema, con seme configurabile
 (42 di default). `evaluate_all_windows` seleziona i trial di training e
 test lungo il primo asse della matrice trial × finestra × feature.

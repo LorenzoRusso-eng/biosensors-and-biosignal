@@ -197,8 +197,10 @@ uv run code/main.py 5 --modality emg
 
 La sLDA con QIS usa la bandpower per EEG e le statistiche dell'inviluppo
 per fEMG. Entrambe le modalità partono dalle stesse coppie della fusione
-a parità di impostazione dello scarto. Usano le stesse finestre al cue
-da 0,5 e 1 s della fusione e gli stessi cinque fold a parità di `--seed`.
+a parità di impostazione dello scarto e usano gli stessi cinque fold a
+parità di `--seed`. Le finestre da 0,5 e 1 s scorrono sull'intera epoca EEG
+da −3 a +4 s dal cue per `--modality eeg` e sull'intervallo comune da −2
+a +2 s per `--modality emg`. L'intervallo vale anche con `--all-windows`.
 [Metodo e validazione](wiki/concepts/validazione.md#classificazione-su-una-sola-modalità).
 
 I CSV e le figure sono salvati in `results/classification/mat-iqr/cue/eeg/<soggetti>/`
@@ -346,9 +348,8 @@ e finestra in ingresso.
 | `bandpower_features` | `log10` delle potenze assolute per canale nelle bande 0,5–4, 4–8, 8–13, 13–30 e 30–70 Hz. Periodogramma monolatero di Hamming con DFT lunga quanto la finestra e somma dei bin più vicini ai limiti, estremi inclusi. | [classifydata_emg_eeg.m](matlab%20code/classifydata_emg_eeg.m) e [MathWorks, `bandpower`](https://www.mathworks.com/help/signal/ref/bandpower.html) |
 | `fusion_ends`, `fuse_features` | Conversione degli estremi tra frequenze e concatenazione delle quattro statistiche fEMG con le cinque log-potenze EEG. Python arrotonda il tempo trascorso dall'origine comune usando indici da zero. | [classifydata_emg_eeg.m](matlab%20code/classifydata_emg_eeg.m), righe 28–84 |
 
-La classificazione ritaglia le epoche EEG e fEMG accoppiate all'intervallo comune
+La fusione ritaglia le epoche EEG e fEMG accoppiate all'intervallo comune
 da −2 a +2 s rispetto al cue, alle rispettive frequenze di campionamento.
-Le finestre complete usano gli stessi trial e gli stessi fold.
 [Verifica delle coppie](wiki/concepts/allineamento-trial.md).
 
 Per Sub3 il caricatore legge i cue di `block1.xdf` e calcola il taglio a

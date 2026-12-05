@@ -41,12 +41,22 @@ METHOD_NAMES = {**FUSION_METHODS, **MODALITIES}
 def analyze_paired_windows(
     subject: SubjectEpochs, duration: float, seed: int, *, mode: str, all_windows: bool = False,
 ) -> Peak | AllWindowsResult:
-    """Usa le coppie e la griglia temporale della fusione per ogni modalità."""
+    """Classifica i trial comuni sulla griglia temporale del metodo."""
     eeg, emg = subject.eeg, subject.emg
-    eeg_values, env, start = align_fusion_epochs(eeg, emg, subject.pairs)
     labels = eeg.labels[subject.pairs.eeg]
-    eeg_win, emg_win = round(duration * eeg.fs), round(duration * emg.fs)
-    eeg_ends, emg_ends = features.fusion_ends(eeg_values.shape[1], env.shape[1], eeg.fs, emg.fs, eeg_win, emg_win)
+    eeg_win = round(duration * eeg.fs)
+
+    if mode == "eeg":
+        eeg_values = eeg.values[:, :, subject.pairs.eeg]
+        start = eeg.start_s
+        eeg_ends = np.arange(eeg_win, eeg_values.shape[1])
+    else:
+        eeg_values, env, start = align_fusion_epochs(eeg, emg, subject.pairs)
+        emg_win = round(duration * emg.fs)
+        eeg_ends, emg_ends = features.fusion_ends(
+            eeg_values.shape[1], env.shape[1], eeg.fs, emg.fs, eeg_win, emg_win,
+        )
+        n_femg_features = 4 * env.shape[0]
 
     if mode == "emg":
         windows = features.femg_windows(env, emg_ends, emg_win)
@@ -62,7 +72,6 @@ def analyze_paired_windows(
                 for emg_window, eeg_window in zip(emg_windows, eeg_windows, strict=True)
             )
 
-    n_femg_features = 4 * env.shape[0]
     predict_fold = predict
     if mode == "mid":
         predict_fold = partial(predict_mid_fusion, n_femg_features=n_femg_features)

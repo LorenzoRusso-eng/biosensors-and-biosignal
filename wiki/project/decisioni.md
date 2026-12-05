@@ -172,9 +172,10 @@ scala di estrazione. La CLI espone la variante con `--fusion eeg-latent`.
 
 Decisione adottata il 2026-12-05 su richiesta dell'utente. Solo EEG e
 solo fEMG usano le coppie della fusione ottenute dopo screening EEG e
-IQR fEMG. La sLDA riceve le feature della modalità selezionata. Le
-finestre, l'ordine dei trial e le partizioni coincidono con quelli
-della fusione a parità di seme.
+IQR fEMG con lo scarto attivo. La sLDA riceve le feature della modalità
+selezionata. L'ordine dei trial e le partizioni coincidono con quelli
+della fusione a parità di seme e impostazione dello scarto. La griglia
+solo EEG è stata estesa con la [decisione D16](#d16---solo-eeg-sullintera-epoca).
 [Validazione](../concepts/validazione.md#classificazione-su-una-sola-modalità),
 [comandi](../../README.md#classificare-solo-eeg-o-solo-femg).
 
@@ -187,6 +188,15 @@ insieme in un solo fold di test. Le metriche aggregano le predizioni
 fuori campione a livello di finestra, per durata e soggetto.
 [Validazione](../concepts/validazione.md#valutazione-di-tutte-le-finestre),
 [comandi](../../README.md#valutare-tutte-le-finestre-per-fold).
+
+## D16 - Solo EEG sull'intera epoca
+
+Decisione adottata il 2026-12-05 su richiesta dell'utente. Il solo EEG
+usa finestre da 0,5 e 1 s sull'epoca intera da −3 a +4 s dal cue, nella
+scansione a `tmax` e con `--all-windows`. Gli indici EEG sono quelli
+delle coppie della fusione per la configurazione di scarto scelta.
+[Validazione](../concepts/validazione.md#classificazione-su-una-sola-modalità),
+[comando](../../README.md#classificare-solo-eeg-o-solo-femg).
 
 ## P01 - Percorso d'esame
 

@@ -67,7 +67,7 @@ GND e la soglia ±100 nelle unità memorizzate, interpretate dal codice come µV
 È un controllo descrittivo: nessun trial è stato rimosso dai sorgenti.
 
 Una verifica esplorativa su Sub1 e Sub3–Sub9 ha applicato lo stesso screening
-al solo intervallo classificato da −2 a +2 s dal cue. In 124 dei 198 trial
+all'intervallo comune della fusione da −2 a +2 s dal cue. In 124 dei 198 trial
 EEG scartati, i superamenti cadono tutti fuori da quell'intervallo. Il numero
 di coppie che soddisfano entrambi i criteri di qualità sale da 1.586 a 1.704.
 [Conteggi e metodo](../log.md#2026-12-05-query--screening-eeg-nei-quattro-secondi-comuni-al-cue).

@@ -225,12 +225,13 @@ EEG e fEMG sono centrati sul cue. Il taglio di Sub3 usa le righe originali.
 Con `--exclude-trials`, la fusione interseca i trial EEG che passano lo
 screening e i trial fEMG che passano l'IQR. Con `--no-exclude-trials`,
 abbina tutte le epoche disponibili dopo il taglio di Sub3. In entrambi i
-casi si applica il CAR e si ritagliano le coppie da −2 a +2 s dal cue alle
-frequenze native, così ogni finestra completa è disponibile per tutte le coppie.
+casi si applica il CAR. La fusione ritaglia le coppie da −2 a +2 s dal cue
+alle frequenze native.
 [Caricatore](../../code/mat_data.py), [provenienza dei blocchi](../../code/EMG_preproc.m).
 
 Le classificazioni solo EEG e solo fEMG usano gli stessi indici delle
-coppie, nello stesso ordine, e lo stesso intervallo al cue.
+coppie, nello stesso ordine. Il solo EEG usa tutti i campioni dell'epoca
+da −3 a +4 s. Il solo fEMG usa l'intervallo comune da −2 a +2 s.
 [Classificazione delle singole modalità](validazione.md#classificazione-su-una-sola-modalità).
 
 ### Maschere nei MAT distribuiti
