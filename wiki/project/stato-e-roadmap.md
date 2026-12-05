@@ -1,12 +1,12 @@
 ---
 type: project
-updated: 2026-12-02
+updated: 2026-12-05
 status: active
 ---
 
 # Stato e roadmap
 
-## Stato al 29 novembre 2026
+## Stato al 5 dicembre 2026
 
 | Componente | Stato |
 | --- | --- |
@@ -16,7 +16,7 @@ status: active
 | Audit | Script e snapshot del 12 novembre disponibili; non rieseguiti per creare la wiki. |
 | Conoscenza | Wiki inizializzata con schede fonte, concetti, lacune e decisioni; manutenzione descritta nello schema. |
 | Preprocessing fEMG MATLAB | Eseguito con MATLAB R2026a. Otto MAT al cue con 2.100 epoche da Sub1 e Sub3–Sub9 nelle rispettive cartelle in `data/`. [Script e formato](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab). |
-| Classificazione Python | Early, mid, late fusion e fusione con latenti EEG al cue per Sub1 e Sub3–Sub9, con IQR sul fEMG, taglio di Sub3/block1 e sLDA con QIS. [Metodo](../concepts/validazione.md). |
+| Classificazione Python | Solo EEG, solo fEMG ed early, mid, late fusion e fusione con latenti EEG sulle stesse coppie al cue di Sub1 e Sub3–Sub9. Usa IQR sul fEMG, taglio di Sub3/block1 e sLDA con QIS. [Metodo](../concepts/validazione.md). |
 | Risultati | Scansioni complete di early fusion, fusione con latenti EEG e solo fEMG su 8 soggetti e 1.586 coppie al cue. La CLI solo EEG è verificata sulla stessa coorte con finestre campionate. [Early fusion](../log.md#2026-11-24-ingest--primo-run-della-fusione-al-cue), [fusione con latenti EEG](../log.md#2026-12-02-query--scansione-completa-della-fusione-con-latenti-eeg), [modalità singole](../log.md#2026-12-05-ingest--classificazione-eeg-e-femg-sui-trial-comuni). |
 
 Questa tabella sintetizza [README](../../README.md),
@@ -61,7 +61,7 @@ Per il quadro generale vedi la [sintesi](../overview.md).
 
 - [README](../../README.md): Stato del progetto, Ambiente e avvio.
 - [Progetto Python](../sources/progetto-python.md): file e configurazione dello snapshot.
-- [Classificazione](../../code/main.py): avvio della fusione e salvataggio dei risultati.
+- [Classificazione](../../code/main.py) per l'avvio dei metodi e il salvataggio dei risultati.
 - [pyproject.toml](../../pyproject.toml): versione Python e dipendenze.
 - [Consegna](../sources/consegna-esame.md): percorsi d'esame e valutazione.
 - [Audit](../sources/audit-dati.md): Indicazioni per le prossime analisi.

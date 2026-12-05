@@ -136,7 +136,7 @@ campionamento in Hz, 512 per Sub1 e 2.400 per gli altri soggetti.
 
 ## Riprodurre la baseline del problema
 
-`code/main.py` classifica le coppie EEG–fEMG al cue di un soggetto per volta.
+`code/main.py` classifica i trial comuni a EEG e fEMG al cue di un soggetto per volta.
 Dopo avere generato i MAT fEMG con `EMG_preproc.m`, avvia la classificazione
 dalla radice del progetto. Senza argomenti usa Sub5.
 [Descrizione del problema](docs/Exam_B&B_2026.pdf#page=4).
@@ -145,7 +145,7 @@ dalla radice del progetto. Senza argomenti usa Sub5.
 uv run code/main.py
 ```
 
-Per elaborare la coorte completa della fusione, passa i numeri dei soggetti.
+Per elaborare la coorte completa, passa i numeri dei soggetti.
 
 ```powershell
 uv run code/main.py 1 3 4 5 6 7 8 9
@@ -173,6 +173,22 @@ La baseline usa `--fusion early` per impostazione predefinita. Le tabelle
 `accuracies.csv`, `summary.csv` e i PNG della early fusion sono scritti in
 `results/classification/mat-iqr/cue/<soggetti>/`, con cartella `all`
 per Sub1 e Sub3–Sub9. Il comando crea `results/` al primo salvataggio.
+
+### Classificare solo EEG o solo fEMG
+
+```powershell
+uv run code/main.py 5 --modality eeg
+uv run code/main.py 5 --modality emg
+```
+
+La sLDA con QIS usa la bandpower per EEG e le statistiche dell'inviluppo
+per fEMG. Entrambe le modalità partono dall'intersezione dei trial che
+superano lo screening EEG e l'IQR fEMG. Usano le stesse finestre al cue
+da 0,5 e 1 s della fusione e gli stessi cinque fold a parità di `--seed`.
+[Metodo e validazione](wiki/concepts/validazione.md#classificazione-su-una-sola-modalità).
+
+I CSV e le figure sono salvati in `results/classification/mat-iqr/cue/eeg/<soggetti>/`
+e `results/classification/mat-iqr/cue/emg/<soggetti>/`.
 
 ### Eseguire la mid fusion
 
@@ -230,8 +246,9 @@ Dopo il taglio temporale di Sub3, calcola mediana +
 soggetto, fonema e canale. Esclude un trial fEMG se almeno un canale
 supera la soglia.
 
-Per la fusione, il caricatore abbina i trial fEMG conservati alle epoche EEG
-che passano lo screening, usando il blocco e l'ordine dei marker.
+Il caricatore abbina i trial fEMG conservati alle epoche EEG che passano
+lo screening, usando il blocco e l'ordine dei marker. La classificazione
+usa queste coppie in tutte le modalità.
 
 ### Provenienza delle epoche Python
 
@@ -288,7 +305,7 @@ e finestra in ingresso.
 | `bandpower_features` | `log10` delle potenze assolute per canale nelle bande 0,5–4, 4–8, 8–13, 13–30 e 30–70 Hz. Periodogramma monolatero di Hamming con DFT lunga quanto la finestra e somma dei bin più vicini ai limiti, estremi inclusi. | [classifydata_emg_eeg.m](matlab%20code/classifydata_emg_eeg.m) e [MathWorks, `bandpower`](https://www.mathworks.com/help/signal/ref/bandpower.html) |
 | `fusion_ends`, `fuse_features` | Conversione degli estremi tra frequenze e concatenazione delle quattro statistiche fEMG con le cinque log-potenze EEG. Python arrotonda il tempo trascorso dall'origine comune usando indici da zero. | [classifydata_emg_eeg.m](matlab%20code/classifydata_emg_eeg.m), righe 28–84 |
 
-La fusione ritaglia le epoche EEG e fEMG accoppiate all'intervallo comune
+La classificazione ritaglia le epoche EEG e fEMG accoppiate all'intervallo comune
 da −2 a +2 s rispetto al cue, alle rispettive frequenze di campionamento.
 Le finestre complete usano gli stessi trial e gli stessi fold.
 [Verifica delle coppie](wiki/concepts/allineamento-trial.md).
@@ -320,7 +337,7 @@ Con OpenBLAS, impostare `$env:OPENBLAS_NUM_THREADS = '1'` nella shell prima
 del comando può ridurre il tempo di addestramento per queste dimensioni.
 [Misure sugli input reali](wiki/log.md#2026-11-24-ingest--accelerazione-della-qis-nella-fusione).
 
-I CSV riportano i risultati di fusione a 0,5 e 1 s. Per ciascun metodo e
+I CSV riportano i risultati a 0,5 e 1 s. Per ciascun metodo e
 durata, `tmax_s` indica il centro, rispetto al cue, della finestra con
 accuracy media più alta sui cinque fold. Per ciascuna durata, la matrice
 di confusione somma i conteggi dei fold della migliore finestra di ogni

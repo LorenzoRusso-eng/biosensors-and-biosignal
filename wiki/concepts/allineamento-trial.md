@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-11-24
+updated: 2026-12-05
 status: active
 ---
 
@@ -226,6 +226,10 @@ La fusione interseca i trial EEG che passano lo screening e i trial fEMG
 che passano l'IQR. Ritaglia le coppie da −2 a +2 s dal cue alle frequenze
 native, così ogni finestra completa è disponibile per tutte le coppie.
 [Caricatore](../../code/mat_data.py), [provenienza dei blocchi](../../code/EMG_preproc.m).
+
+Le classificazioni solo EEG e solo fEMG usano gli stessi indici delle
+coppie, nello stesso ordine, e lo stesso intervallo al cue.
+[Classificazione delle singole modalità](validazione.md#classificazione-su-una-sola-modalità).
 
 ### Maschere nei MAT distribuiti
 

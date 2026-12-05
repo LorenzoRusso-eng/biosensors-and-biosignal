@@ -1,13 +1,13 @@
 ---
 type: source
-updated: 2026-12-02
+updated: 2026-12-05
 status: active
 ---
 
 # Fonte: stato del progetto Python
 
-Snapshot del 2 dicembre 2026 per la baseline Python del §7 e i metodi di
-fusione al cue.
+Snapshot del 5 dicembre 2026 per la baseline Python del §7 e la
+classificazione al cue sulle coppie EEG–fEMG.
 
 ## Stato letto nei file
 
@@ -15,7 +15,7 @@ fusione al cue.
   conservavano epoche con assi trial × canale × tempo, frequenze, origini
   temporali, etichette e indici dei marker condivisi.
   [Provenienza delle epoche](../../README.md#provenienza-delle-epoche-python).
-- Il comando esegue la fusione EEG–fEMG al cue per Sub1 e Sub3–Sub9. Legge
+- Il comando classifica i trial comuni al cue di Sub1 e Sub3–Sub9. Legge
   l'EEG e gli inviluppi prodotti da `EMG_preproc.m` dalle cartelle
   `data/SubN/`. Le epoche conservano gli assi
   MATLAB canali × campioni × trial.
@@ -27,15 +27,20 @@ fusione al cue.
   usando blocco e ordine dei marker. Il classificatore ritaglia
   tutte le coppie all'intervallo condiviso da EEG e fEMG sul cue.
   [Allineamento](../concepts/allineamento-trial.md).
-- I CSV riportano la fusione a 0,5 e 1 s, con tempi riferiti al cue.
+- I CSV riportano la classificazione a 0,5 e 1 s, con tempi riferiti al cue.
   Per entrambe le durate si salva una matrice aggregata delle predizioni
   dalla finestra migliore di ciascun soggetto. Il t-SNE di Sub5 usa 1 s.
   Gli artefatti della early fusion sono sotto
   `results/classification/mat-iqr/cue/`. Le altre varianti usano le
-  sottocartelle `mid`, `late` ed `eeg-latent`.
+  sottocartelle `mid`, `late`, `eeg-latent`, `eeg` ed `emg`.
   `--seed` ha valore
   predefinito 42 e controlla i fold e il t-SNE.
   [Classificazione](../../code/main.py).
+- `--modality eeg` e `--modality emg` passano alla sLDA con QIS le feature
+  di una sola modalità. `analyze_paired_windows` condivide con la
+  fusione gli indici dei trial, il ritaglio al cue, gli estremi delle
+  finestre e la costruzione dei fold.
+  [Validazione](../concepts/validazione.md#classificazione-su-una-sola-modalità).
 - Il comando accetta `--fusion mid`. `slda_latents` proietta le feature
   EEG e fEMG separatamente, con un fit per modalità sul training di ogni
   fold e finestra. `predict_mid_fusion` classifica i latenti concatenati.
@@ -100,7 +105,7 @@ fold e fonema, le predizioni out-of-fold e le matrici di confusione sono in
 - [Configurazione](../../pyproject.toml): `[project]`, `[dependency-groups]`.
 - [Versione Python](../../.python-version) e [lockfile](../../uv.lock).
 - [README](../../README.md): Stato del progetto, Ambiente e avvio, Wiki del progetto.
-- [Classificazione](../../code/main.py): `analyze_fusion`, `write_tables`, scelta del metodo e coorte.
+- [Classificazione](../../code/main.py) per `analyze_paired_windows`, `write_tables`, scelta del metodo e coorte.
 - [Caricamento e fusione](../../code/mat_data.py), funzioni `load_subject`, `screen_eeg`, `_keep_emg_by_iqr` e `align_fusion_epochs`.
 - [Montaggio](../../matlab%20code/locs.ced): ordine, nome e coordinate polari dei canali letti da `load_montage`.
 - [Feature](../../code/features.py): formule, indici e locatori MATLAB nelle docstring.

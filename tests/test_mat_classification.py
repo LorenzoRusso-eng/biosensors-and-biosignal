@@ -9,6 +9,7 @@ from scipy.io import savemat
 
 # Usa gli stessi import locali del comando `uv run code/main.py`.
 with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "code"), *sys.path]):
+    import main as classification
     import features
     import mat_data
     import slda
@@ -66,6 +67,40 @@ class MatlabFeatureTests(unittest.TestCase):
             features.fuse_features(np.array([[3, 2], [1, 6]]), np.array([[7, 9], [8, 0]])),
             [[3, 2, 7, 9], [1, 6, 8, 0]],
         )
+
+
+class PairedClassificationTests(unittest.TestCase):
+    def test_single_modalities_use_fusion_trials_window_grid_and_folds(self):
+        rng = np.random.default_rng(42)
+        labels = np.tile(slda.CLASSES, 5)
+        eeg_labels = np.r_[3, labels, 4]
+        emg_labels = np.r_[1, 2, labels[::-1]]
+        eeg = mat_data.Epochs(rng.normal(size=(2, 516, len(eeg_labels))), eeg_labels, 256, -3.0)
+        emg = mat_data.Epochs(rng.random(size=(1, 2430, len(emg_labels))), emg_labels, 2400, -2.0)
+        pairs = mat_data.TrialPairs(np.arange(1, 26), np.arange(26, 1, -1))
+        subject = mat_data.SubjectEpochs(eeg, emg, pairs)
+
+        with patch.object(classification, "scan_windows", side_effect=lambda windows, *args, **kwargs: list(windows)) as scan:
+            fused = classification.analyze_fusion(subject, 1.0, 42)
+            eeg_only = classification.analyze_paired_windows(subject, 1.0, 42, mode="eeg")
+            emg_only = classification.analyze_paired_windows(subject, 1.0, 42, mode="emg")
+
+        np.testing.assert_array_equal(np.concatenate((emg_only, eeg_only), axis=2), fused)
+        expected_eeg = features.bandpower_features(eeg.values[:, 256:, pairs.eeg], 256, 256, 256)
+        expected_emg = next(features.femg_windows(emg.values[:, :, pairs.emg], [2400], 2400))
+        np.testing.assert_array_equal(eeg_only[0], expected_eeg)
+        np.testing.assert_array_equal(emg_only[0], expected_emg)
+
+        expected_folds = slda.make_folds(labels, 42)
+        for call in scan.call_args_list:
+            _, actual_labels, folds, start, fs, win, ends = call.args
+            np.testing.assert_array_equal(actual_labels, labels)
+            np.testing.assert_array_equal(ends, [256, 257, 258, 259])
+            self.assertEqual((start, fs, win), (-2.0, 256, 256))
+            self.assertIs(call.kwargs["predict_fold"], slda.predict)
+            for (train, test), (expected_train, expected_test) in zip(folds, expected_folds, strict=True):
+                np.testing.assert_array_equal(train, expected_train)
+                np.testing.assert_array_equal(test, expected_test)
 
 
 class MatlabSldaTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-02
+updated: 2026-12-05
 status: active
 ---
 
@@ -17,6 +17,10 @@ La [late fusion](concepts/validazione.md#late-fusion-con-soft-voting)
 fa la media delle probabilità prodotte dalle sLDA delle due modalità.
 La [fusione con latenti EEG](concepts/validazione.md#fusione-con-latenti-eeg)
 classifica le coordinate EEG insieme alle feature fEMG originali.
+Le [classificazioni solo EEG e solo fEMG](concepts/validazione.md#classificazione-su-una-sola-modalità)
+usano le stesse coppie, finestre e partizioni della fusione a parità di seme.
+Il [registro delle verifiche](log.md#2026-12-05-ingest--classificazione-eeg-e-femg-sui-trial-comuni)
+riporta la scansione fEMG completa e la prova EEG con finestre campionate.
 I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
 L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
 genera un MAT per soggetto. Python applica l'IQR dopo la lettura e
@@ -76,7 +80,7 @@ delle fonti, con l'esito di ciascun controllo e i riferimenti al codice.
 | [Protocollo e segnali](concepts/protocollo-e-segnali.md) | Classi, stream, canali, frequenze e dizionario delle variabili MAT. |
 | [Preprocessing e feature](concepts/preprocessing-e-feature.md) | Pipeline descritta, verifica della replica fEMG dagli XDF e vincoli dei dati già elaborati. |
 | [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, intervallo comune al cue, selezione di Sub3 e verifiche storiche sui MAT. |
-| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, metodi di fusione e selezione di `tmax`. |
+| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, modalità singole e fusione, selezione di `tmax`. |
 
 ## Gestione del progetto
 

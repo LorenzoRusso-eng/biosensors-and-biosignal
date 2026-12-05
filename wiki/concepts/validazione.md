@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-02
+updated: 2026-12-05
 status: active
 ---
 
@@ -100,9 +100,20 @@ matrice congiunta del training e predice le classi del test.
 La [scansione completa](../log.md#2026-12-02-query--scansione-completa-della-fusione-con-latenti-eeg)
 usa 1.586 coppie al cue su Sub1 e Sub3–Sub9 per ciascuna durata.
 
+## Classificazione su una sola modalità
+
+Con `--modality eeg`, la sLDA con QIS riceve le log-potenze EEG. Con
+`--modality emg` riceve media, massimo, differenza tra ultimo e primo
+campione e varianza dell'inviluppo fEMG. In entrambi i casi, training e
+test usano solo i trial dell'intersezione dopo screening EEG e IQR fEMG.
+Il ritaglio al cue e la griglia delle finestre sono quelli della fusione.
+[Implementazione](../../code/main.py),
+[allineamento](allineamento-trial.md#epoche-femg-con-pulizia-iqr),
+[decisione D14](../project/decisioni.md#d14---classificazione-delle-singole-modalità-sulle-coppie).
+
 ## Scansione delle finestre
 
-Con lo stesso seme, i quattro metodi di fusione usano le stesse coppie al
+Con lo stesso seme, tutti i metodi usano le stesse coppie al
 cue, posizioni e partizioni. Per ogni metodo e durata, `scan_windows` sceglie
 la finestra con la media delle accuracy dei cinque fold più alta,
 prendendo la prima in caso di parità. `tmax_s` è il centro della finestra
@@ -128,9 +139,8 @@ finestra di 1 s.
 
 ## Proposte operative da fissare prima del training
 
-Negli esperimenti successivi, gli stessi trial e split per EEG, EMG e fusione consentono un confronto
-controllato; questo richiede prima l'[allineamento](allineamento-trial.md).
-Salvare gli split con ID dei trial, versione dei dati e seme configurabile.
+Per rendere tracciabili le partizioni nelle analisi successive, si propone
+di salvare gli split con ID dei trial, versione dei dati e seme configurabile.
 
 La scelta di feature, iperparametri o finestra `tmax` richiede una fase di
 selezione separata dalla stima finale, per esempio dentro il training dei fold

@@ -1,6 +1,6 @@
 ---
 type: project
-updated: 2026-12-02
+updated: 2026-12-05
 status: active
 ---
 
@@ -167,6 +167,16 @@ Una seconda sLDA riceve i latenti EEG e le feature fEMG sulla loro
 scala di estrazione. La CLI espone la variante con `--fusion eeg-latent`.
 [Validazione](../concepts/validazione.md#fusione-con-latenti-eeg),
 [comando](../../README.md#eseguire-la-fusione-con-latenti-eeg).
+
+## D14 - Classificazione delle singole modalità sulle coppie
+
+Decisione adottata il 2026-12-05 su richiesta dell'utente. Solo EEG e
+solo fEMG usano le coppie della fusione ottenute dopo screening EEG e
+IQR fEMG. La sLDA riceve le feature della modalità selezionata. Le
+finestre, l'ordine dei trial e le partizioni coincidono con quelli
+della fusione a parità di seme.
+[Validazione](../concepts/validazione.md#classificazione-su-una-sola-modalità),
+[comandi](../../README.md#classificare-solo-eeg-o-solo-femg).
 
 ## P01 - Percorso d'esame
 

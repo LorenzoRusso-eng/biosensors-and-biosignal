@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-12-02
+updated: 2026-12-05
 status: active
 ---
 
@@ -1037,3 +1037,43 @@ Verificati 16 record in `accuracies.csv`, i corrispondenti aggregati in
 Sub5. I file sono in `results/classification/mat-iqr/cue/eeg-latent/all/`.
 Il controllo della wiki segnala la difformità SHA-256 già registrata
 per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-05] ingest | Classificazione EEG e fEMG sui trial comuni
+
+`--modality eeg` e `--modality emg` classificano solo i trial appaiati
+dopo screening EEG e IQR fEMG. La sLDA con QIS usa la bandpower EEG o le
+statistiche dell'inviluppo fEMG della modalità selezionata. La scansione
+condivide con la fusione l'intervallo al cue, la griglia delle finestre
+di 0,5 e 1 s e i cinque fold stratificati a parità di seme.
+[Classificazione](../code/main.py),
+[validazione](concepts/validazione.md#classificazione-su-una-sola-modalità),
+[decisione D14](project/decisioni.md#d14---classificazione-delle-singole-modalità-sulle-coppie).
+
+Passano l'help della CLI e i 30 test. Il nuovo test verifica gli indici
+nelle due modalità, le feature in ingresso, gli estremi delle finestre
+e le partizioni. La CLI esclude Sub2 in entrambe le modalità. La early
+fusion su Sub1 riproduce le due righe del CSV della scansione precedente.
+[Test](../tests/test_mat_classification.py).
+
+La scansione solo fEMG è completa su Sub1 e Sub3–Sub9 con seme 42.
+I CSV confermano 1.586 coppie al cue per durata, con gli stessi conteggi
+della fusione per soggetto. Le tabelle e i tre PNG sono in
+`results/classification/mat-iqr/cue/emg/all/`.
+
+| Finestra | Accuracy media a `tmax` | Deviazione standard | `tmax` medio dal cue |
+| ---: | ---: | ---: | ---: |
+| 0,5 s | 46,77% | 11,46 punti percentuali | 0,511 s |
+| 1 s | 46,92% | 12,69 punti percentuali | 0,317 s |
+
+La scansione EEG ha completato le due durate su Sub1 con 129 coppie. La
+prova della CLI solo EEG su tutti gli otto soggetti usa sei finestre
+distribuite nella scansione per durata, sempre con seme 42. Verificati
+le stesse 1.586 coppie per durata, i due CSV e i tre PNG generati in una
+cartella temporanea. L'EEG è a 256 Hz e il fEMG è a 512 Hz per Sub1 e
+2.400 Hz negli altri soggetti. [Comandi e dati](../README.md#riprodurre-la-baseline-del-problema).
+
+Aggiornati [README](../README.md#classificare-solo-eeg-o-solo-femg),
+[allineamento](concepts/allineamento-trial.md), [stato](project/stato-e-roadmap.md),
+[scheda Python](sources/progetto-python.md), [manifesto](sources/manifest.json)
+e [indice](index.md). Il controllo della wiki segnala la difformità
+SHA-256 già registrata per [combine_data2.m](../matlab%20code/combine_data2.m).

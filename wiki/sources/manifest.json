@@ -253,7 +253,7 @@
     },
     {
       "page": "sources/progetto-python.md",
-      "ingested": "2026-12-02",
+      "ingested": "2026-12-05",
       "files": [
         {
           "path": "pyproject.toml",
@@ -269,11 +269,11 @@
         },
         {
           "path": "README.md",
-          "sha256": "99c2abb0518d4df2f4f2c4f56081ad2af0d1a26b1c79393748ec128ed3229cfe"
+          "sha256": "cc3acbac0d96812816d5e467b8fb5041a359483befaa4647dda944e1c7c3e433"
         },
         {
           "path": "code/main.py",
-          "sha256": "02a29e603bb9402e68382cec7a6af8cbb370ff811cb9129cae324c5be58fc7c0"
+          "sha256": "758dc1d208d59d09d617fff23b0c5a29324db0e99ba23e79673f3b5db87437a4"
         },
         {
           "path": "code/features.py",
@@ -293,7 +293,7 @@
         },
         {
           "path": "tests/test_mat_classification.py",
-          "sha256": "ddd045f70612908f648563769e60b4268544ce317d78091961faee4ad214c494"
+          "sha256": "8cb9ef922a951a67b0827ba09cd78e41c79d74aa45a2528dc7c83276aba33d84"
         },
         {
           "path": "matlab code/locs.ced",

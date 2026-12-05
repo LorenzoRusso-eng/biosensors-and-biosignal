@@ -1,4 +1,4 @@
-"""Fusione EEG–fEMG al cue con pulizia IQR del fEMG."""
+"""Classificazione al cue sui trial comuni a EEG e fEMG."""
 
 import argparse
 import csv
@@ -32,28 +32,41 @@ FUSION_METHODS = {
     "late": "Late fusion",
     "eeg-latent": "Fusione con latenti EEG",
 }
+MODALITIES = {"eeg": "Solo EEG", "emg": "Solo fEMG"}
+METHOD_NAMES = {**FUSION_METHODS, **MODALITIES}
 
 
-def analyze_fusion(
-    subject: SubjectEpochs, duration: float, seed: int, *, fusion: str = "early",
+def analyze_paired_windows(
+    subject: SubjectEpochs, duration: float, seed: int, *, mode: str,
 ) -> Peak:
-    """Valuta la fusione nelle finestre complete dell'intervallo comune al cue."""
+    """Usa le coppie e la griglia temporale della fusione per ogni modalità."""
     eeg, emg = subject.eeg, subject.emg
     eeg_values, env, start = align_fusion_epochs(eeg, emg, subject.pairs)
     labels = eeg.labels[subject.pairs.eeg]
     eeg_win, emg_win = round(duration * eeg.fs), round(duration * emg.fs)
     eeg_ends, emg_ends = features.fusion_ends(eeg_values.shape[1], env.shape[1], eeg.fs, emg.fs, eeg_win, emg_win)
-    windows = (
-        features.fuse_features(emg_window, features.bandpower_features(eeg_values, eeg.fs, end, eeg_win))
-        for end, emg_window in zip(eeg_ends, features.femg_windows(env, emg_ends, emg_win), strict=True)
-    )
+
+    if mode == "emg":
+        windows = features.femg_windows(env, emg_ends, emg_win)
+    else:
+        eeg_windows = (
+            features.bandpower_features(eeg_values, eeg.fs, end, eeg_win) for end in eeg_ends
+        )
+        windows = eeg_windows
+        if mode != "eeg":
+            emg_windows = features.femg_windows(env, emg_ends, emg_win)
+            windows = (
+                features.fuse_features(emg_window, eeg_window)
+                for emg_window, eeg_window in zip(emg_windows, eeg_windows, strict=True)
+            )
+
     n_femg_features = 4 * env.shape[0]
     predict_fold = predict
-    if fusion == "mid":
+    if mode == "mid":
         predict_fold = partial(predict_mid_fusion, n_femg_features=n_femg_features)
-    elif fusion == "late":
+    elif mode == "late":
         predict_fold = partial(predict_late_fusion, n_femg_features=n_femg_features)
-    elif fusion == "eeg-latent":
+    elif mode == "eeg-latent":
         predict_fold = partial(predict_eeg_latent_fusion, n_femg_features=n_femg_features)
 
     return scan_windows(
@@ -62,15 +75,23 @@ def analyze_fusion(
     )
 
 
+def analyze_fusion(
+    subject: SubjectEpochs, duration: float, seed: int, *, fusion: str = "early",
+) -> Peak:
+    """Valuta la fusione nelle finestre complete dell'intervallo comune al cue."""
+    return analyze_paired_windows(subject, duration, seed, mode=fusion)
+
+
 def analyze_subject(
-    subject: SubjectEpochs, seed: int, *, fusion: str = "early",
+    subject: SubjectEpochs, seed: int, *, fusion: str = "early", modality: str | None = None,
 ) -> dict[tuple[str, float], Peak]:
-    """Classifica le coppie EEG–fEMG per le due durate di finestra."""
-    method = FUSION_METHODS[fusion]
+    """Classifica i trial comuni per le due durate di finestra."""
+    mode = modality or fusion
+    method = METHOD_NAMES[mode]
     peaks: dict[tuple[str, float], Peak] = {}
 
     for duration in DURATIONS:
-        peak = analyze_fusion(subject, duration, seed, fusion=fusion)
+        peak = analyze_paired_windows(subject, duration, seed, mode=mode)
         peaks[method, duration] = peak
         print(f"  {method} {duration:g} s · {peak.accuracy:.2%}", flush=True)
 
@@ -101,7 +122,9 @@ def main() -> None:
     """Carica un soggetto per volta dai MAT e salva le tabelle e le figure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("subjects", type=int, nargs="*", default=[5], help="numeri dei soggetti (default: 5)")
-    parser.add_argument("--fusion", choices=FUSION_METHODS, default="early", help="tipo di fusione (default: early)")
+    methods = parser.add_mutually_exclusive_group()
+    methods.add_argument("--fusion", choices=FUSION_METHODS, default="early", help="tipo di fusione (default: early)")
+    methods.add_argument("--modality", choices=MODALITIES, help="usa solo le feature EEG o fEMG dei trial comuni")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED, help="seme dei fold e del t-SNE")
     args = parser.parse_args()
 
@@ -119,16 +142,17 @@ def main() -> None:
         if n_paired == 0:
             print(f"Sub{subject} escluso per assenza di coppie EEG–fEMG", flush=True)
             continue
-        peaks_by_subject[subject] = analyze_subject(epochs, args.seed, fusion=args.fusion)
+        peaks_by_subject[subject] = analyze_subject(epochs, args.seed, fusion=args.fusion, modality=args.modality)
         del epochs
 
     if not peaks_by_subject:
         parser.exit(1, "Nessuna coppia EEG–fEMG disponibile per i soggetti richiesti.\n")
 
     folder = "all" if set(peaks_by_subject) == set(FUSION_SUBJECTS) else "-".join(f"Sub{s}" for s in peaks_by_subject)
-    results_root = RESULTS if args.fusion == "early" else RESULTS / args.fusion
+    mode = args.modality or args.fusion
+    results_root = RESULTS if mode == "early" else RESULTS / mode
     output = results_root / folder
-    method = FUSION_METHODS[args.fusion]
+    method = METHOD_NAMES[mode]
     output.mkdir(parents=True, exist_ok=True)
     print("Salvataggio delle tabelle e delle figure", flush=True)
     write_tables(peaks_by_subject, output, method=method)
