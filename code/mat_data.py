@@ -130,22 +130,21 @@ def _keep_emg_by_iqr(env: np.ndarray, labels: np.ndarray) -> np.ndarray:
 
 def load_subject(
     subject: int,
-    recordings: Path = RECORDINGS,
-    *,
-    emg_preproc_dir: Path | None = None,
     exclude_trials: bool = True,
 ) -> SubjectEpochs:
     """Carica le epoche al cue dalla cartella del soggetto e abbina EEG e fEMG."""
     if subject == 2:
         raise ValueError("Sub2 escluso per assenza di XDF con fEMG disponibile")
 
+    recordings = Path(RECORDINGS)
     folder = recordings / f"Sub{subject}"
+    
     variables = loadmat(_eeg_mat_path(folder), variable_names=["MATclasseeg", "markers"])
     eeg = _epochs(variables, "MATclasseeg")
     labels = _labels(variables["markers"])
     eeg_rows = np.arange(eeg.shape[2])
     del variables
-    emg_folder = folder if emg_preproc_dir is None else emg_preproc_dir / folder.name
+    emg_folder = folder
     env, emg_rows, emg_fs = _load_preprocessed_emg(emg_folder, labels)
 
     if subject == 3:
@@ -187,17 +186,3 @@ def align_fusion_epochs(
     eeg_values = eeg.values[:, eeg_first:eeg_stop, pairs.eeg]
     emg_values = emg.values[:, emg_first:emg_stop, pairs.emg]
     return eeg_values, emg_values, start
-
-
-def load_montage(path: Path = MONTAGE_PATH) -> tuple[list[str], np.ndarray]:
-    """Legge nomi e posizioni da `locs.ced`, l'input di `readlocs` in MATLAB.
-
-    Le coordinate polari di EEGLAB diventano x/y con il naso verso +y.
-    GND non ha coordinate. Gli indici restanti mantengono l'ordine dei MAT.
-    """
-    with path.open(encoding="utf-8", newline="") as source:
-        rows = [row for row in csv.DictReader(source, delimiter="\t") if row["labels"] != "GND"]
-    angle = np.deg2rad([float(row["theta"]) for row in rows])
-    radius = np.array([float(row["radius"]) for row in rows])
-    xy = np.column_stack((radius * np.sin(angle), radius * np.cos(angle)))
-    return [row["labels"] for row in rows], xy

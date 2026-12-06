@@ -87,13 +87,6 @@ def analyze_paired_windows(
     )
 
 
-def analyze_fusion(
-    subject: SubjectEpochs, duration: float, seed: int, *, fusion: str = "early",
-) -> Peak:
-    """Valuta la fusione nelle finestre complete dell'intervallo comune al cue."""
-    return analyze_paired_windows(subject, duration, seed, mode=fusion)
-
-
 def analyze_subject(
     subject: SubjectEpochs,
     seed: int,
@@ -194,7 +187,7 @@ def main() -> None:
             print("Sub2 escluso per assenza di XDF con fEMG disponibile", flush=True)
             continue
 
-        epochs = load_subject(subject, exclude_trials=args.exclude_trials)
+        epochs = load_subject(subject=subject, exclude_trials=args.exclude_trials)
         n_emg = len(epochs.emg.labels) if epochs.emg is not None else 0
         n_paired = len(epochs.pairs.eeg) if epochs.pairs is not None else 0
         print(f"Sub{subject} (cue), EEG {len(epochs.eeg.labels)}, fEMG {n_emg}, coppie {n_paired}", flush=True)

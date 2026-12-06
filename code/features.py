@@ -18,15 +18,6 @@ BANDS = {
 }
 
 
-def sliding_ends(n_samples: int, win: int) -> range:
-    """Traduce `n=win+1:size(data,2)-1` di `classifydata_emg.m` in indici da zero.
-
-    `win` è la distanza in campioni fra gli estremi. La scansione esclude
-    l'ultimo campione dell'epoca.
-    """
-    return range(win, n_samples - 1)
-
-
 def _window(epochs: np.ndarray, end: int, win: int) -> np.ndarray:
     """Replica `data(:,n-win:n,:)` con entrambi gli estremi inclusi."""
     if win < 0 or not win <= end < epochs.shape[1]:
@@ -61,11 +52,6 @@ def femg_windows(epochs: np.ndarray, ends: Iterable[int], win: int) -> Iterator[
         sum_squared = squared[:, end + 1, :] - squared[:, start, :]
         variance = np.maximum(sum_squared - window_sum * mean, 0) / win
         yield np.concatenate((mean, maximum, slope, variance), axis=0).T
-
-
-def fixed_bandpower_end(fs: int) -> int:
-    """Restituisce `n=round(3.74*Fs)` di `classifydata_bp2.m`, con indice da zero."""
-    return floor(3.74 * fs + 0.5) - 1
 
 
 def bandpower_features(epochs: np.ndarray, fs: int, end: int, win: int) -> np.ndarray:
