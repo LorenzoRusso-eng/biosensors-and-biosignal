@@ -1,12 +1,12 @@
 ---
 type: source
-updated: 2026-12-05
+updated: 2026-12-07
 status: active
 ---
 
 # Fonte: stato del progetto Python
 
-Snapshot del 5 dicembre 2026 per la baseline Python del §7 e la
+Snapshot del 7 dicembre 2026 per la baseline Python del §7 e la
 classificazione al cue sulle coppie EEG–fEMG.
 
 ## Stato letto nei file
@@ -25,7 +25,8 @@ classificazione al cue sulle coppie EEG–fEMG.
   fEMG normalizzati. Per Sub3 legge i cue di `block1.xdf` e applica il taglio
   di 900 s. Con `--no-exclude-trials` usa il CAR EEG e abbina tutte le righe
   disponibili dopo il taglio. La fusione ritaglia le coppie all'intervallo
-  condiviso da EEG e fEMG sul cue.
+  condiviso da EEG e fEMG sul cue. `fusion_ends` include gli estremi delle
+  finestre complete e sceglie il campione fEMG più vicino al tempo EEG.
   [Opzione CLI](../../README.md#controllare-lo-scarto-dei-trial),
   [Allineamento](../concepts/allineamento-trial.md).
 - I CSV della scansione a `tmax` riportano la classificazione a 0,5 e 1 s, con tempi riferiti al cue.
@@ -44,11 +45,18 @@ classificazione al cue sulle coppie EEG–fEMG.
   tabelle e le matrici di confusione contano le finestre di test.
   [Validazione](../concepts/validazione.md#valutazione-di-tutte-le-finestre),
   [test dello split e dell'ordine](../../tests/test_mat_classification.py).
+- `--nested-tmax` usa cinque fold esterni e quattro interni. Cerca il
+  centro della finestra sui trial di training esterno e salva una
+  predizione per trial di test esterno. I CSV riportano i centri scelti
+  per fold e l'accuracy aggregata sui test esterni.
+  [Validazione](../concepts/validazione.md#validazione-annidata-del-tmax),
+  [test](../../tests/test_nested_tmax.py).
 - `--modality eeg` e `--modality emg` passano alla sLDA con QIS le feature
   di una sola modalità. `analyze_paired_windows` condivide con la
   fusione gli indici dei trial e la costruzione dei fold. Il solo EEG
-  calcola le finestre sull'intera epoca da −3 a +4 s. Il solo fEMG usa
-  gli estremi delle finestre della fusione da −2 a +2 s.
+  usa l'intera epoca da −3 a +4 s nella scansione esplorativa e con
+  `--all-windows`. Con `--nested-tmax` usa la griglia da −2 a +2 s della
+  fusione, già usata dal solo fEMG.
   [Validazione](../concepts/validazione.md#classificazione-su-una-sola-modalità).
 - Il comando accetta `--fusion mid`. `slda_latents` proietta le feature
   EEG e fEMG separatamente, con un fit per modalità sul training di ogni
@@ -117,7 +125,8 @@ fold e fonema, le predizioni out-of-fold e le matrici di confusione sono in
 - [README](../../README.md): Stato del progetto, Ambiente e avvio, Wiki del progetto.
 - [Classificazione](../../code/main.py) per `analyze_paired_windows`, `write_tables`, scelta del metodo e coorte.
 - [Caricamento e fusione](../../code/mat_data.py), funzioni `load_subject`, `screen_eeg`, `_keep_emg_by_iqr` e `align_fusion_epochs`.
-- [Montaggio](../../matlab%20code/locs.ced): ordine, nome e coordinate polari dei canali letti da `load_montage`.
+- [Montaggio](../../matlab%20code/locs.ced) con ordine, nome e coordinate polari dei canali.
 - [Feature](../../code/features.py): formule, indici e locatori MATLAB nelle docstring.
-- [sLDA](../../code/slda.py): `MatlabQIS.fit`, `_fit`, `slda_latents`, `predict_mid_fusion`, `predict_late_fusion`, `predict_eeg_latent_fusion`, `scan_windows` e `evaluate_all_windows`.
+- [sLDA](../../code/slda.py) per `MatlabQIS.fit`, `_fit`, `slda_latents`, i predittori di fusione, `scan_windows`, `evaluate_nested_tmax` e `evaluate_all_windows`.
 - [Test](../../tests/test_mat_classification.py): feature fEMG e bandpower EEG, stima QIS, discriminanti sLDA, caricamento dei MAT e abbinamento dei trial.
+- [Test della validazione annidata](../../tests/test_nested_tmax.py) per fold, scelta della finestra, predizioni e griglia comune.

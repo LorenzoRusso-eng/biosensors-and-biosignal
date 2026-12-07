@@ -37,9 +37,28 @@ class AllWindowsResult:
         return float(np.mean(self.predicted == self.labels[:, None]))
 
 
-def make_folds(labels: np.ndarray, seed: int):
-    """Genera cinque fold stratificati Python sui trial dello stesso soggetto."""
-    return list(StratifiedKFold(n_splits=5, shuffle=True, random_state=seed).split(labels, labels))
+@dataclass
+class NestedTmaxResult:
+    """Una predizione per trial e una finestra selezionata per fold esterno."""
+
+    labels: np.ndarray
+    predicted: np.ndarray
+    fold_by_trial: np.ndarray
+    tmax_s: np.ndarray
+    inner_accuracies: np.ndarray
+    test_accuracies: np.ndarray
+
+    @property
+    def accuracy(self) -> float:
+        """Media delle accuracy dei fold esterni."""
+        return float(np.mean(self.test_accuracies))
+
+
+def make_folds(labels: np.ndarray, seed: int, *, n_splits: int = 5):
+    """Genera fold stratificati sui trial dello stesso soggetto."""
+    return list(
+        StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed).split(labels, labels)
+    )
 
 
 def _reference_qis(values: np.ndarray) -> np.ndarray:
@@ -173,6 +192,18 @@ def predict_late_fusion(
     return femg.classes_[mean_proba.argmax(axis=1)]
 
 
+def _cross_validate_window(
+    features: np.ndarray, labels: np.ndarray, folds, predict_fold,
+) -> tuple[float, np.ndarray]:
+    """Calcola le predizioni fuori campione e la media delle accuracy per fold."""
+    predicted = np.empty_like(labels)
+    fold_accuracies = []
+    for train, test in folds:
+        predicted[test] = predict_fold(features[train], labels[train], features[test])
+        fold_accuracies.append(np.mean(predicted[test] == labels[test]))
+    return float(np.mean(fold_accuracies)), predicted
+
+
 def scan_windows(
     windows, labels, folds, origin_s, fs, win, end_samples, *, predict_fold=predict,
 ) -> Peak:
@@ -184,16 +215,44 @@ def scan_windows(
     best = None
     for end, window in zip(end_samples, windows, strict=True):
         features = window.reshape(len(labels), -1)
-        predicted = np.empty_like(labels)
-        fold_accuracy = []
-        for train, test in folds:
-            predicted[test] = predict_fold(features[train], labels[train], features[test])
-            fold_accuracy.append(np.mean(predicted[test] == labels[test]))
-        accuracy = float(np.mean(fold_accuracy))
+        accuracy, predicted = _cross_validate_window(features, labels, folds, predict_fold)
         if best is None or accuracy > best.accuracy:
             center_s = origin_s + (end - win / 2) / fs
             best = Peak(accuracy, center_s, features.copy(), labels, predicted)
     return best
+
+
+def evaluate_nested_tmax(
+    windows, labels, folds, origin_s, fs, win, end_samples, *, seed: int, predict_fold=predict,
+) -> NestedTmaxResult:
+    """Seleziona il centro sui fold interni e valuta sui trial esterni."""
+    train_labels = [labels[train] for train, _ in folds]
+    inner_folds = [make_folds(y, seed, n_splits=4) for y in train_labels]
+    best_features = [None] * len(folds)
+    inner_accuracies = np.full(len(folds), -np.inf)
+    tmax_s = np.empty(len(folds))
+
+    for end, window in zip(end_samples, windows, strict=True):
+        features = window.reshape(len(labels), -1)
+        for fold_index, (train, _) in enumerate(folds):
+            accuracy, _ = _cross_validate_window(
+                features[train], train_labels[fold_index], inner_folds[fold_index], predict_fold,
+            )
+            if accuracy > inner_accuracies[fold_index]:
+                inner_accuracies[fold_index] = accuracy
+                tmax_s[fold_index] = origin_s + (end - win / 2) / fs
+                best_features[fold_index] = features.copy()
+
+    predicted = np.empty_like(labels)
+    fold_by_trial = np.empty(len(labels), dtype=int)
+    test_accuracies = np.empty(len(folds))
+    for fold_index, (train, test) in enumerate(folds):
+        features = best_features[fold_index]
+        predicted[test] = predict_fold(features[train], train_labels[fold_index], features[test])
+        fold_by_trial[test] = fold_index + 1
+        test_accuracies[fold_index] = np.mean(predicted[test] == labels[test])
+
+    return NestedTmaxResult(labels, predicted, fold_by_trial, tmax_s, inner_accuracies, test_accuracies)
 
 
 def evaluate_all_windows(

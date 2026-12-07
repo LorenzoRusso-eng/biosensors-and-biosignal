@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-05
+updated: 2026-12-07
 status: active
 ---
 
@@ -230,9 +230,12 @@ alle frequenze native.
 [Caricatore](../../code/mat_data.py), [provenienza dei blocchi](../../code/EMG_preproc.m).
 
 Le classificazioni solo EEG e solo fEMG usano gli stessi indici delle
-coppie, nello stesso ordine. Il solo EEG usa tutti i campioni dell'epoca
-da −3 a +4 s. Il solo fEMG usa l'intervallo comune da −2 a +2 s.
-[Classificazione delle singole modalità](validazione.md#classificazione-su-una-sola-modalità).
+coppie, nello stesso ordine. Nella scansione a `tmax` e con `--all-windows`,
+il solo EEG usa tutti i campioni dell'epoca da −3 a +4 s. Il solo fEMG
+usa l'intervallo comune da −2 a +2 s. In validazione annidata anche il
+solo EEG usa l'intervallo comune.
+[Classificazione delle singole modalità](validazione.md#classificazione-su-una-sola-modalità),
+[validazione annidata](validazione.md#validazione-annidata-del-tmax).
 
 ### Maschere nei MAT distribuiti
 

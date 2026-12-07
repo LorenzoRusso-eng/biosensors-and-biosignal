@@ -1,6 +1,6 @@
 ---
 type: project
-updated: 2026-12-05
+updated: 2026-12-07
 status: active
 ---
 
@@ -193,10 +193,21 @@ fuori campione a livello di finestra, per durata e soggetto.
 
 Decisione adottata il 2026-12-05 su richiesta dell'utente. Il solo EEG
 usa finestre da 0,5 e 1 s sull'epoca intera da −3 a +4 s dal cue, nella
-scansione a `tmax` e con `--all-windows`. Gli indici EEG sono quelli
+scansione esplorativa a `tmax` e con `--all-windows`. Gli indici EEG sono quelli
 delle coppie della fusione per la configurazione di scarto scelta.
 [Validazione](../concepts/validazione.md#classificazione-su-una-sola-modalità),
 [comando](../../README.md#classificare-solo-eeg-o-solo-femg).
+
+## D17 - Validazione annidata del tmax
+
+Decisione adottata il 2026-12-07 su richiesta dell'utente. `--nested-tmax`
+uniforma la griglia delle finestre dei sei metodi da −2 a +2 s dal cue.
+Per soggetto e durata usa cinque fold esterni e seleziona il centro della
+finestra in quattro fold interni stratificati sul training esterno. Il
+fit alla finestra selezionata produce una predizione per trial di test
+esterno. L'accuracy riportata è la media dei cinque fold esterni.
+[Validazione](../concepts/validazione.md#validazione-annidata-del-tmax),
+[comando](../../README.md#valutare-il-tmax-con-validazione-annidata).
 
 ## P01 - Percorso d'esame
 

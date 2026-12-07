@@ -18,14 +18,16 @@ with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1] / "code"
 class MatlabFeatureTests(unittest.TestCase):
     """Confronti con le formule MATLAB espresse direttamente su piccoli input."""
 
-    def test_femg_sliding_ends_exclude_final_sample(self):
-        self.assertEqual(list(features.sliding_ends(6, 3)), [3, 4])
+    def test_fusion_ends_include_final_sample_on_matching_grids(self):
+        eeg_ends, emg_ends = features.fusion_ends(6, 6, 256, 256, 3, 3)
+        np.testing.assert_array_equal(eeg_ends, [3, 4, 5])
+        np.testing.assert_array_equal(emg_ends, eeg_ends)
 
     def test_femg_matches_mean_max_difference_and_sample_variance(self):
         rng = np.random.default_rng(42)
         epochs = rng.uniform(size=(3, 17, 4))
         for win in (2, 3):
-            ends = features.sliding_ends(epochs.shape[1], win)
+            ends = range(win, epochs.shape[1])
             for end, actual in zip(ends, features.femg_windows(epochs, ends, win), strict=True):
                 segment = epochs[:, end - win : end + 1, :]
                 expected = np.column_stack((
@@ -38,7 +40,6 @@ class MatlabFeatureTests(unittest.TestCase):
         rng = np.random.default_rng(42)
         fs = 256
         epochs = rng.normal(size=(2, 300, 3)) + 1.0
-        self.assertEqual(features.fixed_bandpower_end(fs), 956)
         for win in (128, 256):
             size = win + 1
             end = 275
@@ -81,7 +82,7 @@ class PairedClassificationTests(unittest.TestCase):
         subject = mat_data.SubjectEpochs(eeg, emg, pairs)
 
         with patch.object(classification, "scan_windows", side_effect=lambda windows, *args, **kwargs: list(windows)) as scan:
-            fused = classification.analyze_fusion(subject, 1.0, 42)
+            fused = classification.analyze_paired_windows(subject, 1.0, 42, mode="early")
             eeg_only = classification.analyze_paired_windows(subject, 1.0, 42, mode="eeg")
             emg_only = classification.analyze_paired_windows(subject, 1.0, 42, mode="emg")
 
@@ -339,7 +340,8 @@ class MatLoaderTests(unittest.TestCase):
                 "MATclass_env": np.zeros((8, 2049, 3)), "markers": [1, 2, 3],
                 "trial_blocks": [1, 1, 1], "Fs": 512,
             })
-            loaded = mat_data.load_subject(1, recordings=recordings)
+            with patch.object(mat_data, "RECORDINGS", recordings):
+                loaded = mat_data.load_subject(1)
 
         np.testing.assert_array_equal(loaded.eeg.labels, [1, 3])
         self.assertEqual(loaded.eeg.values.shape, (64, 1793, 2))
@@ -358,22 +360,18 @@ class MatLoaderTests(unittest.TestCase):
         env[0, 1, 5] = 1
         with TemporaryDirectory() as temp:
             recordings = Path(temp) / "data"
-            emg_preproc_dir = Path(temp) / "emg_preproc"
             folder = recordings / "Sub4"
-            emg_folder = emg_preproc_dir / folder.name
             folder.mkdir(parents=True)
-            emg_folder.mkdir(parents=True)
             savemat(folder / "EEGextracted2.mat", {
                 "MATclasseeg": eeg, "markers": labels,
             })
-            savemat(emg_folder / "EMG_preproc.mat", {
+            savemat(folder / "EMG_preproc.mat", {
                 "MATclass_env": env, "markers": labels[150:],
                 "trial_blocks": np.full(150, 2), "Fs": 2400,
             })
-            loaded = mat_data.load_subject(4, recordings=recordings, emg_preproc_dir=emg_preproc_dir)
-            without_exclusion = mat_data.load_subject(
-                4, recordings=recordings, emg_preproc_dir=emg_preproc_dir, exclude_trials=False,
-            )
+            with patch.object(mat_data, "RECORDINGS", recordings):
+                loaded = mat_data.load_subject(4)
+                without_exclusion = mat_data.load_subject(4, exclude_trials=False)
 
         eeg_rows = np.delete(np.arange(300), 160)
         emg_rows = np.delete(np.arange(150, 300), 5)
@@ -405,21 +403,17 @@ class MatLoaderTests(unittest.TestCase):
         ]
         with TemporaryDirectory() as temp, patch.object(mat_data, "load_xdf", return_value=(xdf, {})) as load:
             recordings = Path(temp) / "data"
-            emg_preproc_dir = Path(temp) / "emg_preproc"
             folder = recordings / "Sub3"
-            emg_folder = emg_preproc_dir / folder.name
             folder.mkdir(parents=True)
-            emg_folder.mkdir(parents=True)
             savemat(folder / "EEGextracted2.mat", {
                 "MATclasseeg": eeg, "markers": labels,
             })
-            savemat(emg_folder / "EMG_preproc.mat", {
+            savemat(folder / "EMG_preproc.mat", {
                 "MATclass_env": env, "markers": labels, "trial_blocks": np.repeat([1, 2], 150), "Fs": 2400,
             })
-            loaded = mat_data.load_subject(3, recordings=recordings, emg_preproc_dir=emg_preproc_dir)
-            without_exclusion = mat_data.load_subject(
-                3, recordings=recordings, emg_preproc_dir=emg_preproc_dir, exclude_trials=False,
-            )
+            with patch.object(mat_data, "RECORDINGS", recordings):
+                loaded = mat_data.load_subject(3)
+                without_exclusion = mat_data.load_subject(3, exclude_trials=False)
             self.assertEqual(load.call_args.args[0], folder / "block1.xdf")
 
         emg_rows = np.delete(np.arange(83, 300), 150 - 83)

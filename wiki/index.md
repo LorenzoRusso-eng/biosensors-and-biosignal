@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-05
+updated: 2026-12-07
 status: active
 ---
 
@@ -19,7 +19,11 @@ La [fusione con latenti EEG](concepts/validazione.md#fusione-con-latenti-eeg)
 classifica le coordinate EEG insieme alle feature fEMG originali.
 Le [classificazioni solo EEG e solo fEMG](concepts/validazione.md#classificazione-su-una-sola-modalità)
 usano le stesse coppie e partizioni della fusione a parità di seme e
-impostazione dello scarto. Il solo EEG usa l'intera epoca da −3 a +4 s dal cue.
+impostazione dello scarto. Il solo EEG usa l'intera epoca da −3 a +4 s
+dal cue nella scansione esplorativa a `tmax` e con `--all-windows`.
+La [validazione annidata del tmax](concepts/validazione.md#validazione-annidata-del-tmax)
+cerca la finestra fra −2 e +2 s anche per il solo EEG e valuta una
+predizione per trial dei fold esterni.
 Il [registro delle verifiche](log.md#2026-12-05-ingest--classificazione-eeg-e-femg-sui-trial-comuni)
 riporta la scansione fEMG completa e la prova EEG con finestre campionate
 sull'intervallo comune della prima versione.
@@ -89,7 +93,7 @@ delle fonti, con l'esito di ciascun controllo e i riferimenti al codice.
 | [Protocollo e segnali](concepts/protocollo-e-segnali.md) | Classi, stream, canali, frequenze e dizionario delle variabili MAT. |
 | [Preprocessing e feature](concepts/preprocessing-e-feature.md) | Pipeline descritta, verifica della replica fEMG dagli XDF e vincoli dei dati già elaborati. |
 | [Allineamento dei trial](concepts/allineamento-trial.md) | Identità dei trial, intervallo comune al cue, selezione di Sub3 e verifiche storiche sui MAT. |
-| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, modalità singole e fusione, selezione di `tmax`. |
+| [Validazione e reporting](concepts/validazione.md) | sLDA con QIS, confronto nativo con MATLAB su Sub5, modalità singole e fusione, selezione annidata di `tmax`. |
 
 ## Gestione del progetto
 

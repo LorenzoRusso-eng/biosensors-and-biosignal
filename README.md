@@ -280,6 +280,33 @@ I risultati della early fusion sono in
 metodi, `all-windows/` è nella sottocartella del metodo.
 [Validazione](wiki/concepts/validazione.md#valutazione-di-tutte-le-finestre).
 
+### Valutare il tmax con validazione annidata
+
+```powershell
+uv run code/main.py 5 --modality eeg --nested-tmax
+uv run code/main.py 5 --fusion early --nested-tmax
+```
+
+Per ogni soggetto, metodo e durata (0,5 e 1 s), `--nested-tmax` usa le
+finestre complete tra −2 e +2 s dal cue sulla griglia a 256 Hz, anche per
+il solo EEG. Stratifica i trial accoppiati in cinque fold esterni e,
+dentro il training di ciascuno, in quattro fold interni. I due livelli
+usano il seme `--seed` (42 di default). La scansione interna sceglie la
+prima finestra con accuracy media massima. La pipeline si riaddestra
+alla finestra selezionata e predice i trial del fold esterno.
+
+`tmax_by_fold.csv` registra il centro dal cue e le accuracy interna ed
+esterna. `trial_predictions.csv` conserva una predizione per trial con
+indice tra le coppie, fold e centro della finestra. `accuracies.csv` riporta
+la media delle cinque accuracy esterne per soggetto. Le matrici di
+confusione contano le predizioni esterne di tutti i trial.
+
+L'opzione è alternativa a `--all-windows`. I risultati sono nella
+sottocartella `nested-tmax/<soggetti>/` del metodo, dopo la scelta dello
+scarto dei trial. La normalizzazione fEMG dei MAT e la selezione delle
+coppie precedono la costruzione dei fold.
+[Validazione](wiki/concepts/validazione.md#validazione-annidata-del-tmax).
+
 ### Classificazione con fEMG ripulito via IQR
 
 Con `--exclude-trials`, Python applica a `MATclass_env` la regola IQR

@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-12-05
+updated: 2026-12-07
 status: active
 ---
 
@@ -1186,3 +1186,39 @@ Aggiornati [README](../README.md#classificare-solo-eeg-o-solo-femg),
 [manifesto](sources/manifest.json) e [indice](index.md). Il controllo della
 wiki segnala la difformità SHA-256 già registrata per
 [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-07] ingest | Implementazione della validazione annidata del tmax
+
+La CLI espone `--nested-tmax` come da
+[decisione D17](project/decisioni.md#d17---validazione-annidata-del-tmax).
+I sei metodi condividono la griglia delle finestre complete fra −2 e
++2 s dal cue. La scansione sequenziale valuta ciascuna finestra in
+quattro fold interni per ognuno dei cinque fold esterni. Dopo il nuovo
+fit alla finestra scelta, salva il `tmax` per fold e una predizione per
+trial esterno e durata.
+[Comandi](../README.md#valutare-il-tmax-con-validazione-annidata),
+[implementazione](../code/slda.py),
+[validazione](concepts/validazione.md#validazione-annidata-del-tmax).
+
+Verificati l'help della CLI, l'esclusione reciproca con `--all-windows` e
+i 35 test automatici. I test esistenti usano la griglia inclusiva e
+l'interfaccia corrente dei MAT e della classificazione. I nuovi test
+controllano la scelta separata del tempo, la griglia comune e l'ordine
+delle predizioni. [Suite](../tests/test_mat_classification.py),
+[test annidati](../tests/test_nested_tmax.py).
+
+La prova CLI su Sub5 con scarto attivo ha verificato i CSV e le figure
+per 224 coppie e per entrambe le durate. Solo EEG e le quattro fusioni
+hanno usato tre finestre campionate per durata. Il solo fEMG ha usato
+la griglia completa con 897 finestre da 0,5 s e 769 da 1 s. Verificati
+la corrispondenza dei fold, una predizione per trial, i centri scelti
+e la ricostruzione delle accuracy dalle predizioni. I file della prova
+erano in una cartella temporanea.
+
+Aggiornati [indice](index.md), [stato](project/stato-e-roadmap.md),
+[allineamento](concepts/allineamento-trial.md),
+[scheda Python](sources/progetto-python.md) e
+[manifesto](sources/manifest.json).
+
+Il controllo della wiki segnala la sola difformità SHA-256 già
+documentata per [combine_data2.m](../matlab%20code/combine_data2.m).

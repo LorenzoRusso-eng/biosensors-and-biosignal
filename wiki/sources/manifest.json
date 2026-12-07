@@ -253,7 +253,7 @@
     },
     {
       "page": "sources/progetto-python.md",
-      "ingested": "2026-12-05",
+      "ingested": "2026-12-07",
       "files": [
         {
           "path": "pyproject.toml",
@@ -269,19 +269,19 @@
         },
         {
           "path": "README.md",
-          "sha256": "b6d46b820dbbc3717cd7050eefe3beb3cefc262eee82094e0aa5b209bf8793f1"
+          "sha256": "49e0f2f2cecd06e4d1473a17b5b7d1816ad6b7d3a379ed8b10d67cba0498f85a"
         },
         {
           "path": "code/main.py",
-          "sha256": "8bfc3b5c9a5125602a3459692055c86536941e6b748243369ec81def89b9a042"
+          "sha256": "b132a484748b01b5fed45316387bd77108828f628bd574a1d0cbedcc428c3588"
         },
         {
           "path": "code/features.py",
-          "sha256": "8976fe96c631986c344c42e5f494ec51b90ea61a43a2daa6c70b90c9c41d818c"
+          "sha256": "1e858b80471eb04cff9f9e8cd552120b2206134fbc08e02c3fe4238f5e6043b1"
         },
         {
           "path": "code/slda.py",
-          "sha256": "0e35d62ac865b61be4fc90c4ae8202d5f65197ee04f733aa412296e4ddfc06c8"
+          "sha256": "5e6424f2e0910e9da0a69cf206256bb26895e98c3ce343247ea6558d673cbed9"
         },
         {
           "path": "code/plots.py",
@@ -289,11 +289,15 @@
         },
         {
           "path": "code/mat_data.py",
-          "sha256": "f6daa49627506638444ee43e0b7d3a0a484a99862ab4805cbaecb2432937d1af"
+          "sha256": "88099020b14ade2bd82e076bb92e0f69914de806823413960c4c5c6979fbc39d"
         },
         {
           "path": "tests/test_mat_classification.py",
-          "sha256": "3d7782df23fb94a99b5e2200590618ab38701e6010c4aebb34bc5e7d7589019a"
+          "sha256": "0a5590824d067126289e8f5eb6e655e886acd86a9228b9e5c278a60effacff1d"
+        },
+        {
+          "path": "tests/test_nested_tmax.py",
+          "sha256": "427ecaa42cf1d4849a3b84cf3f42b14430c9178d1fa63540b1db3c68debd7275"
         },
         {
           "path": "matlab code/locs.ced",

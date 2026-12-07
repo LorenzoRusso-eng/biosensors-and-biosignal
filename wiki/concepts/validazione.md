@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-05
+updated: 2026-12-07
 status: active
 ---
 
@@ -109,6 +109,7 @@ test usano le coppie della fusione a parità di impostazione dello scarto.
 Le finestre solo EEG coprono l'intera epoca da −3 a +4 s dal cue. Le
 finestre solo fEMG seguono la scansione della fusione da −2 a +2 s.
 Entrambi gli intervalli si applicano alla scansione a `tmax` e a `--all-windows`.
+Con `--nested-tmax` anche il solo EEG usa l'intervallo comune al cue.
 [Implementazione](../../code/main.py),
 [allineamento](allineamento-trial.md#epoche-femg-con-pulizia-iqr),
 [decisione D16](../project/decisioni.md#d16---solo-eeg-sullintera-epoca).
@@ -123,6 +124,27 @@ rispetto al cue e la relativa accuracy è un massimo esplorativo sulla
 scansione. Il t-SNE di Sub5 usa le feature in ingresso alla migliore
 finestra di 1 s.
 [Avvio](../../README.md#riprodurre-la-baseline-del-problema).
+
+## Validazione annidata del tmax
+
+Con `--nested-tmax`, tutti i metodi usano finestre da 0,5 e 1 s interamente
+comprese fra −2 e +2 s dal cue, sulla griglia a 256 Hz. A parità di soggetto,
+seme e impostazione dello scarto, partono dalle stesse coppie e partizioni
+stratificate per fonema. Il seme predefinito è 42 per entrambi i livelli.
+
+`evaluate_nested_tmax` valuta le finestre in sequenza. Per ognuno dei cinque
+fold esterni cerca la finestra con accuracy media più alta sui quattro
+fold interni ricavati dal suo training. In caso di parità conserva la prima
+finestra. Con il centro così scelto riaddestra l'intera pipeline sui trial
+di training esterno e predice i trial del test esterno.
+
+`tmax_by_fold.csv` riporta il centro dal cue e le accuracy interna ed
+esterna per fold e durata. `trial_predictions.csv` salva una predizione
+esterna per trial. L'accuracy per soggetto è la media delle cinque accuracy
+esterne e la matrice di confusione conta le predizioni dei trial. La coorte
+e la normalizzazione fEMG dei MAT precedono la costruzione dei fold.
+[Implementazione](../../code/slda.py), [comandi](../../README.md#valutare-il-tmax-con-validazione-annidata),
+[test](../../tests/test_nested_tmax.py), [decisione D17](../project/decisioni.md#d17---validazione-annidata-del-tmax).
 
 ## Valutazione di tutte le finestre
 
@@ -168,8 +190,9 @@ Per rendere tracciabili le partizioni nelle analisi successive, si propone
 di salvare gli split con ID dei trial, versione dei dati e seme configurabile.
 
 La scelta di feature, iperparametri o finestra `tmax` richiede una fase di
-selezione separata dalla stima finale, per esempio dentro il training dei fold
-esterni. Il report segnala il rischio di ottimismo se si riporta semplicemente
+selezione separata dalla stima finale. La [validazione annidata](#validazione-annidata-del-tmax)
+applica questa separazione alla scelta del tempo dentro i fold esterni.
+Il report segnala il rischio di ottimismo se si riporta semplicemente
 il massimo sulle stesse curve usate per valutare. Un esperimento tra soggetti
 richiede una strategia di split diversa, da dichiarare esplicitamente; non è
 implicito in cinque fold specifici per soggetto.
@@ -216,4 +239,4 @@ si confrontano valori. La scelta del disegno sperimentale resta tra le
 - [Consegna](../sources/consegna-esame.md): §§7.3-7.6, Tracks 2-4, appendici A-B.
 - [Audit](../sources/audit-dati.md): Struttura delle epoche MATLAB e Indicazioni per le prossime analisi.
 - [Codice MATLAB](../sources/codice-matlab.md): `lda_train`, normalizzazione e partizioni mancanti.
-- [sLDA Python](../../code/slda.py): formule, partizioni, scansione a `tmax` e `evaluate_all_windows`.
+- [sLDA Python](../../code/slda.py) per formule, partizioni, `scan_windows`, `evaluate_nested_tmax` e `evaluate_all_windows`.
