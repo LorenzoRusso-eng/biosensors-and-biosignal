@@ -1,6 +1,6 @@
 ---
 type: synthesis
-updated: 2026-11-24
+updated: 2026-12-11
 status: active
 ---
 
@@ -45,6 +45,8 @@ il taglio dei primi 15 minuti. [Comandi e scelte](../README.md#riprodurre-la-bas
 [allineamento](concepts/allineamento-trial.md), [stato](project/stato-e-roadmap.md).
 
 ## Come usare questa wiki
+
+Per scegliere un percorso di lettura, consulta la [guida alla wiki](readme.md).
 
 Partire dall'[indice](index.md), seguire le schede fonte per i dettagli e
 conservare le nuove sintesi utili nelle pagine pertinenti. La

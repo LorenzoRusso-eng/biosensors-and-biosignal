@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-09
+updated: 2026-12-11
 status: active
 ---
 
@@ -106,6 +106,7 @@ delle fonti, con l'esito di ciascun controllo e i riferimenti al codice.
 
 | Pagina | Contenuto |
 | --- | --- |
+| [Guida alla wiki](readme.md) | Percorsi di lettura, consultazione locale e comando di verifica. |
 | [Quadro del progetto](overview.md) | Obiettivo, dati disponibili, limiti e percorso di lettura. |
 
 ## Fonti integrate

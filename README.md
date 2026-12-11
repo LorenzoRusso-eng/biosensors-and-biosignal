@@ -2,8 +2,8 @@
 
 Progetto del corso Biosensors and Biosignal sulla classificazione di cinque
 fonemi mediante EEG e EMG facciale (fEMG), singolarmente e in combinazione.
-L'ambiente Python è gestito con `uv`. Le registrazioni e le epoche fornite si
-trovano in `data/` e gli script MATLAB in `matlab code/`.
+L'ambiente Python è gestito con `uv`. Per orientarti tra protocollo, metodi
+e risultati, apri la [guida alla wiki](wiki/readme.md).
 
 La [consegna d'esame](docs/Exam_B&B_2026.pdf) descrive protocollo, preprocessing,
 baseline e possibili sviluppi. Il [report sui dati](reports/data_report.md)
@@ -18,8 +18,7 @@ registra file, righe e hash dello snapshot analizzato il 17 novembre 2026.
 ## Stato del progetto
 
 - Ambiente Python 3.12 inizializzato con `.venv`, `pyproject.toml` e `uv.lock`.
-- Documentazione d'esame, registrazioni XDF, epoche MATLAB e strumenti MATLAB
-  di riferimento presenti.
+- Documentazione d'esame e strumenti MATLAB di riferimento versionati.
 - Audit Python dei file disponibile in `scripts/audit_data.py`, con risultati
   in `reports/data_inventory.json`.
 - Wiki locale in `wiki/`, già popolata con fonti, sintesi, questioni aperte e
@@ -46,7 +45,7 @@ registra file, righe e hash dello snapshot analizzato il 17 novembre 2026.
 │   └── plots.py              # Figure 7.2–7.7 della baseline
 ├── docs/
 │   └── Exam_B&B_2026.pdf      # Consegna e descrizione dello studio (21 pagine)
-├── data/
+├── data/                     # Note del dataset e posizione degli input locali
 │   ├── readme.md
 │   ├── Sub0/                 # Registrazioni di prova
 │   └── Sub1/ ... Sub10/       # Registrazioni ed epoche estratte disponibili
@@ -64,6 +63,7 @@ registra file, righe e hash dello snapshot analizzato il 17 novembre 2026.
 │   └── matlab_code_inventory.json  # Snapshot del codice MATLAB analizzato
 ├── wiki/
 │   ├── AGENTS.md             # Schema e workflow della base di conoscenza
+│   ├── readme.md             # Guida alla consultazione
 │   ├── index.md              # Catalogo e punto di ingresso
 │   ├── overview.md           # Sintesi del progetto
 │   ├── log.md                # Registro cronologico append-only
@@ -77,10 +77,14 @@ registra file, righe e hash dello snapshot analizzato il 17 novembre 2026.
 
 ## Dati disponibili
 
-`data/` contiene 21 registrazioni XDF e 18 MAT di epoche EEG/EMG distribuite
-per Sub1–Sub9. Il preprocessing salva `EMG_preproc.mat` nella cartella di
-ciascun soggetto elaborato. La colormap del toolbox ERDS si trova in
-`matlab code/`.
+Il repository include le note del dataset. Per eseguire le analisi, colloca
+le registrazioni XDF e le epoche MAT fornite per il corso in `data/SubN/`.
+I comandi di classificazione generano i risultati nella cartella locale
+`results/`. [Note del dataset](data/readme.md).
+
+L'audit locale ha rilevato 21 registrazioni XDF e 18 file MAT di epoche
+EEG/EMG. Il preprocessing salva `EMG_preproc.mat` nella cartella di ciascun
+soggetto elaborato. La colormap del toolbox ERDS si trova in `matlab code/`.
 Sub10 dispone dei due XDF ma non delle epoche estratte; Sub0 è indicato come
 misura di prova.
 
@@ -451,8 +455,11 @@ subito dopo `uv`.
 
 ## Wiki del progetto
 
-Apri l'[indice](wiki/index.md) o la [sintesi](wiki/overview.md). La wiki integra
-consegna, note del dataset, codice MATLAB, audit e stato del codice Python.
+La wiki è versionata in `wiki/` insieme al codice. Integra consegna, note del
+dataset, codice MATLAB, audit e stato del codice Python. Il README della wiki
+propone percorsi per consultare i metodi, le fonti e il registro delle analisi.
+[Guida alla wiki](wiki/readme.md) · [Indice](wiki/index.md) · [Sintesi](wiki/overview.md).
+
 Le [questioni aperte](wiki/project/questioni-aperte.md) conservano contraddizioni
 e lacune; le [decisioni](wiki/project/decisioni.md) distinguono scelte adottate
 e proposte. La prima compilazione usa lo snapshot dell'audit del 12 novembre

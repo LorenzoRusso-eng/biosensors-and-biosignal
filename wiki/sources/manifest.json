@@ -253,7 +253,7 @@
     },
     {
       "page": "sources/progetto-python.md",
-      "ingested": "2026-12-07",
+      "ingested": "2026-12-11",
       "files": [
         {
           "path": "pyproject.toml",
@@ -269,7 +269,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "49e0f2f2cecd06e4d1473a17b5b7d1816ad6b7d3a379ed8b10d67cba0498f85a"
+          "sha256": "7838bf879ff0e7a1963262687e45da0553c6efce86c226f28bd6ee12e90e6584"
         },
         {
           "path": "code/main.py",

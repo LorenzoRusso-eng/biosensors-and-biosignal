@@ -1,13 +1,14 @@
 ---
 type: source
-updated: 2026-12-07
+updated: 2026-12-11
 status: active
 ---
 
 # Fonte: stato del progetto Python
 
 Snapshot del 7 dicembre 2026 per la baseline Python del §7 e la
-classificazione al cue sulle coppie EEG–fEMG.
+classificazione al cue sulle coppie EEG–fEMG, con il README aggiornato
+l'11 dicembre 2026.
 
 ## Stato letto nei file
 
@@ -96,8 +97,11 @@ classificazione al cue sulle coppie EEG–fEMG.
   scikit-learn. Il t-SNE usa `n_jobs=1` nella ricerca dei vicini.
   [Classificazione](../../code/main.py),
   [lockfile](../../uv.lock), [figure](../../code/plots.py).
-- Il README riporta il comando di classificazione e i parametri della baseline.
-  [Riproduzione della baseline](../../README.md#riprodurre-la-baseline-del-problema).
+- Il README riporta i dati necessari per riprodurre le analisi, il comando di
+  classificazione e i parametri della baseline. Rimanda anche alla guida alla
+  wiki. [Dati disponibili](../../README.md#dati-disponibili) ·
+  [Riproduzione della baseline](../../README.md#riprodurre-la-baseline-del-problema) ·
+  [Guida alla wiki](../readme.md).
 
 Il comando `uv run code/main.py --help` verifica l'avvio della CLI. Per
 documentare un risultato scientifico servono codice, configurazione e

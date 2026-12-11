@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-12-09
+updated: 2026-12-11
 status: active
 ---
 
@@ -1650,3 +1650,16 @@ Sulle coorti originali, per i rispettivi test i p nominali sono 0,094 e
 confronto fEMG nested a 0,5 s, il Δ è −4,55 punti (p nominale 0,047,
 p Holm 0,188 sui quattro confronti unimodali nested per durata).
 [Validazione](concepts/validazione.md#f1-con-e-senza-scarto-dei-trial).
+
+## [2026-12-11] lint | Guida alla consultazione della wiki
+
+Aggiunta una guida per trovare fonti, metodi e risultati nel repository.
+Il README principale indica dove collocare i file del corso per riprodurre
+le analisi. Aggiornati indice, sintesi e snapshot del README nella scheda
+del progetto Python. [Guida alla wiki](readme.md) ·
+[Dati richiesti](../README.md#dati-disponibili) · [Scheda Python](sources/progetto-python.md).
+
+Il controllo di link, metadati e hash segnala la sola discrepanza SHA-256
+già registrata per [combine_data2.m](../matlab%20code/combine_data2.m).
+Sullo snapshot dei soli file versionati, i collegamenti a registrazioni XDF
+ed epoche MAT richiedono la copia locale dei dati del corso.
