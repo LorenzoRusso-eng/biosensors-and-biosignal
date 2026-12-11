@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-07
+updated: 2026-12-09
 status: active
 ---
 
@@ -32,9 +32,36 @@ documenta la prova su Sub1.
 La [valutazione di tutte le finestre](concepts/validazione.md#valutazione-di-tutte-le-finestre)
 addestra una pipeline per fold sui trial di training e salva tutte le
 predizioni fuori campione raggruppate per trial.
+Il [confronto delle dodici run](concepts/validazione.md#confronto-delle-dodici-run-con-e-senza-scarto)
+riporta le accuracy dei sei metodi con 1.586 coppie dopo lo scarto e
+2.017 coppie senza scarto, con verifiche a parità di trial e intervallo.
+Il [confronto tra all-windows e nested-tmax](concepts/validazione.md#confronto-tra-all-windows-e-nested-tmax)
+include le dodici run annidate del 7 dicembre e l'accuracy dei due modelli
+sugli stessi trial, fold e centri di test. La panoramica locale in
+`results/panoramica-all-windows-nested-tmax.html` affianca anche i risultati
+con e senza scarto sulle coorti originali o sulle coppie di test comuni.
+L'[F1 individuale e generale](concepts/validazione.md#f1-individuale-e-generale)
+è riportato nelle viste del report. Sono disponibili sia la media a pari
+peso sia l'aggregazione pesata per numerosità di test.
+Il [confronto F1 con e senza scarto](concepts/validazione.md#f1-con-e-senza-scarto-dei-trial)
+quantifica risultati e incertezza sulle coorti originali e sulle coppie di test comuni.
+La [griglia per fonema e modello](concepts/validazione.md#metriche-per-fonema-e-modello)
+confronta recall, precisione e F1 dei sei metodi, anche sulle sole coppie
+scartate.
+Le [matrici di confusione per metodo](concepts/validazione.md#matrici-di-confusione-per-metodo-e-soggetto)
+si possono filtrare per soggetto, durata, protocollo, scarto e
+normalizzazione. La vista di gruppo include la media a pari peso per soggetto.
+Le [schede sugli scarti e sui t-SNE](concepts/validazione.md#trial-scartati-per-fonema-e-t-sne)
+mostrano i motivi di scarto per fonema e le feature dei trial conservati e
+scartati nella stessa proiezione.
+Il [confronto della fusione per fonema](concepts/validazione.md#confronto-della-fusione-per-fonema)
+riporta gli scambi /ee/–/ar/, il F1 pesato e il guadagno di recall per ogni
+fusione. Il report locale include i t-SNE di un fold di test di Sub5.
 Una [verifica dello screening EEG](log.md#2026-12-05-query--screening-eeg-nei-quattro-secondi-comuni-al-cue)
 quantifica le coppie recuperabili applicando la soglia all'intervallo
 comune della fusione da −2 a +2 s dal cue.
+La [verifica della normalizzazione per trial](concepts/preprocessing-e-feature.md#scarto-dei-trial-dopo-normalizzazione-e-signed-log)
+riporta gli scarti EEG, fEMG e delle coppie dopo z-score e signed log.
 I dati dei soggetti sono in `data/` e i sorgenti MATLAB in `matlab code/`.
 L'[estrazione fEMG in MATLAB](concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab)
 genera un MAT per soggetto. Python [abbina i trial](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr)
@@ -50,6 +77,12 @@ confronta mid ed early fusion sulle 268 coppie utilizzabili del soggetto.
 Le due scansioni sono state [ripetute con l'alimentatore collegato](log.md#2026-11-29-query--ripetizione-su-sub9-con-alimentatore).
 Un [confronto dei thread numerici](log.md#2026-11-29-query--effetto-dei-thread-numerici-su-sub9)
 misura l'effetto dei limiti da 1 a 16 su un campione di finestre di Sub9.
+Una [prova sui fold esterni](log.md#2026-12-07-query--prova-di-parallelismo-dei-fold-esterni)
+misura la classificazione annidata campionata su Sub5 con uno, due e quattro worker.
+Il [confronto fra finestre singole e blocchi](log.md#2026-12-07-query--raggruppamento-delle-finestre-nella-validazione-annidata)
+misura l'effetto del raggruppamento dei lavori inviati ai due worker.
+Il [confronto tra fold interni ed esterni](log.md#2026-12-07-query--confronto-tra-fold-interni-ed-esterni-in-parallelo)
+misura la classificazione in sequenza e con due worker per early fusion e solo fEMG.
 Una [misura della RAM](log.md#2026-11-29-query--picco-di-ram-su-sub9)
 riporta i picchi residenti dei due metodi su Sub9.
 Una [prova con due processi](log.md#2026-11-29-query--due-processi-in-parallelo-per-la-fusione)

@@ -1,12 +1,12 @@
 ---
 type: project
-updated: 2026-12-07
+updated: 2026-12-08
 status: active
 ---
 
 # Stato e roadmap
 
-## Stato al 7 dicembre 2026
+## Stato all'8 dicembre 2026
 
 | Componente | Stato |
 | --- | --- |
@@ -17,7 +17,7 @@ status: active
 | Conoscenza | Wiki inizializzata con schede fonte, concetti, lacune e decisioni; manutenzione descritta nello schema. |
 | Preprocessing fEMG MATLAB | Eseguito con MATLAB R2026a. Otto MAT al cue con 2.100 epoche da Sub1 e Sub3–Sub9 nelle rispettive cartelle in `data/`. [Script e formato](../concepts/preprocessing-e-feature.md#estrazione-femg-in-matlab). |
 | Classificazione Python | Solo EEG, solo fEMG ed early, mid, late fusion e fusione con latenti EEG sulle stesse coppie al cue di Sub1 e Sub3–Sub9. La CLI offre la scansione esplorativa a `tmax`, `--all-windows` con fold per trial e `--nested-tmax` con griglia comune da −2 a +2 s, anche per il solo EEG. `--no-exclude-trials` disattiva lo scarto EEG e fEMG. [Metodo](../concepts/validazione.md), [opzioni CLI](../../README.md#riprodurre-la-baseline-del-problema). |
-| Risultati | Scansioni complete di early fusion, fusione con latenti EEG e solo fEMG su 8 soggetti e 1.586 coppie al cue. La prima versione solo EEG è stata verificata sulla stessa coorte con finestre campionate nell'intervallo comune. [Early fusion](../log.md#2026-11-24-ingest--primo-run-della-fusione-al-cue), [fusione con latenti EEG](../log.md#2026-12-02-query--scansione-completa-della-fusione-con-latenti-eeg), [modalità singole](../log.md#2026-12-05-ingest--classificazione-eeg-e-femg-sui-trial-comuni). |
+| Risultati | Dodici run `--all-windows` e dodici `--nested-tmax` complete sugli otto soggetti. Ciascuno dei sei metodi è stato valutato su 1.586 coppie con scarto e 2.017 senza scarto. A 1 s senza scarto, i massimi sono 36,29% per la early fusion all-windows e 63,16% per la mid fusion annidata. Il [confronto](../concepts/validazione.md#confronto-tra-all-windows-e-nested-tmax) include le metriche sugli stessi trial e centri di test. |
 
 Questa tabella sintetizza [README](../../README.md),
 [configurazione](../../pyproject.toml), [comando di classificazione](../../code/main.py) e

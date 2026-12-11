@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-05
+updated: 2026-12-08
 status: active
 ---
 
@@ -158,6 +158,18 @@ picco di un canale superi la soglia per scartare il trial fEMG.
 
 La soglia usa le etichette prima dei fold. Le accuracy descrivono le epoche
 selezionate con le classi note. [Abbinamento dopo il filtro](allineamento-trial.md#epoche-femg-con-pulizia-iqr).
+
+### Scarto dei trial dopo normalizzazione e signed log
+
+Su Sub1 e Sub3–Sub9, lo z-score temporale per canale e trial ha ridotto gli
+scarti IQR fEMG da 257 a 0 su 2.017 epoche. Il signed log da solo li ha
+portati a 220. Aggiunto dopo lo z-score, ha prodotto la stessa maschera dello
+z-score da solo. Riportando i limiti fisici di ±100 µV nella scala
+trasformata per ciascun trial EEG, si ritrovano gli stessi 198 scarti EEG
+su 2.167 epoche. Le coppie scartate passano da 431 a 195, con 236 coppie
+recuperate. Il picco fEMG dopo lo z-score è misurato in unità di deviazione
+standard del proprio trial.
+[Metodo e conteggi per soggetto](../log.md#2026-12-08-query--scarto-dei-trial-dopo-normalizzazione-e-signed-log).
 
 ## Feature baseline
 

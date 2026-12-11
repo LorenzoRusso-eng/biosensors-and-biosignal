@@ -1,6 +1,6 @@
 ---
 type: log
-updated: 2026-12-07
+updated: 2026-12-09
 status: active
 ---
 
@@ -1187,6 +1187,100 @@ Aggiornati [README](../README.md#classificare-solo-eeg-o-solo-femg),
 wiki segnala la difformità SHA-256 già registrata per
 [combine_data2.m](../matlab%20code/combine_data2.m).
 
+## [2026-12-06] query | Dodici run con e senza scarto dei trial
+
+Verificati i risultati del 5 dicembre 2026 in
+`results/classification/{mat-iqr,mat-no-exclusion}/cue/`. I file della
+early fusion si trovano in `all-windows/all/`. Per gli altri metodi il
+percorso include prima `mid`, `late`, `eeg-latent`, `eeg` o `emg`.
+Le 41.549.796 righe dei dodici `window_predictions.csv` riproducono le
+192 accuracy per soggetto e le 24 medie e deviazioni standard nei
+rispettivi `accuracies.csv` e `summary.csv`. Verificata anche l'integrità
+dei 24 PNG. Le etichette coincidono con quelle del caricatore e ogni trial
+ha un unico fold di test. Le assegnazioni combaciano con il seme 42 per
+entrambi gli insiemi di trial in tutti gli otto soggetti.
+[Salvataggio](../code/main.py), [fold e accuracy](../code/slda.py).
+
+Per il confronto sulle coppie comuni, `trial_index` è stato ricondotto
+alle righe EEG pre-screening dopo il taglio di Sub3, preservando l'ordine
+dell'abbinamento. Le metriche sulle 1.586 coppie condivise sono state
+ricalcolate dalle predizioni di ciascuna run. Per il confronto temporale
+EEG sono state selezionate le finestre complete fra −2 e +2 s usando
+`center_cue_s` e `window_s`. Il weighted F1 è stato calcolato per soggetto
+su tutte le finestre e mediato tra soggetti.
+[Caricatore](../code/mat_data.py),
+[confronto e limiti](concepts/validazione.md#confronto-delle-dodici-run-con-e-senza-scarto).
+
+Aggiornati [validazione](concepts/validazione.md),
+[stato](project/stato-e-roadmap.md) e [indice](index.md). Il controllo della
+wiki segnala le quattro difformità SHA-256 già rilevate prima di questa
+voce, in `code/features.py`, `code/main.py`, `code/mat_data.py` e
+`matlab code/combine_data2.m`.
+
+## [2026-12-07] query | Prova di parallelismo dei fold esterni
+
+Prova con 224 coppie EEG–fEMG di Sub5 dopo lo scarto, early fusion e
+quattro finestre da 1 s con centri −1,5, −0,5, +0,5 e +1,5 s dal cue.
+I cinque fold esterni e i quattro fold interni sono stratificati con
+seme 42. Con due o quattro worker, l'esecuzione riusa un
+`ThreadPoolExecutor` per distribuire i punteggi CV sui cinque training
+esterni di ogni finestra. Ogni worker valuta i quattro fold interni del
+gruppo assegnato.
+`threadpoolctl` ha rilevato un thread ciascuno nei due pool OpenBLAS e
+nel pool OpenMP. [Predittore](../code/slda.py),
+[validazione](concepts/validazione.md#proposte-operative-da-fissare-prima-del-training).
+
+| Worker | Tempi dei tre passaggi | Mediana |
+| ---: | --- | ---: |
+| 1 | 1,419 s, 1,290 s, 1,293 s | 1,293 s |
+| 2 | 1,299 s, 1,219 s, 1,218 s | 1,219 s |
+| 4 | 1,279 s, 1,233 s, 1,209 s | 1,233 s |
+
+Gli ordini erano 1–2–4, 4–1–2 e 2–4–1. I tempi includono la scansione,
+la gestione del pool e i fit finali eseguiti in sequenza. Il caricamento
+delle epoche e l'estrazione delle feature sono stati eseguiti prima di
+avviare il cronometro. I punteggi interni, i centri scelti e le predizioni
+esterne coincidono nelle nove esecuzioni. Il confronto riguarda quattro
+posizioni, una durata e un metodo.
+
+Il [controllo della wiki](AGENTS.md#controllare-la-wiki-lint) segnala le
+quattro difformità SHA-256 già registrate nella voce precedente.
+
+## [2026-12-07] query | Raggruppamento delle finestre nella validazione annidata
+
+Follow-up della [prova sui fold esterni](#2026-12-07-query--prova-di-parallelismo-dei-fold-esterni)
+sulle 224 coppie di Sub5 con scarto, early fusion, seme 42, cinque fold
+esterni e quattro interni. Precalcolate le feature di 16 finestre da
+1 s distribuite fra le 769 posizioni disponibili con
+`np.linspace(0, len(eeg_ends) - 1, 16, dtype=int)`. Un
+`ThreadPoolExecutor` con due worker e un thread per pool numerico riceve
+un lavoro per ogni fold esterno in ciascun blocco. Ogni lavoro usa i
+propri quattro fold interni su tutte le finestre del blocco.
+[Predittore](../code/slda.py),
+[validazione](concepts/validazione.md#proposte-operative-da-fissare-prima-del-training).
+
+| Finestre per lavoro | Lavori inviati | Tempi dei tre passaggi | Mediana |
+| ---: | ---: | --- | ---: |
+| 1 | 80 | 4,673 s, 4,629 s, 4,434 s | 4,629 s |
+| 4 | 20 | 4,614 s, 4,570 s, 4,495 s | 4,570 s |
+| 16 | 5 | 4,464 s, 4,485 s, 4,428 s | 4,464 s |
+
+La prova include la gestione del pool, le valutazioni interne e i
+cinque fit finali sequenziali su feature già estratte. Gli ordini erano
+1–4–16, 16–1–4 e 4–16–1. I punteggi, le finestre scelte e le
+predizioni esterne coincidono. Le durate delle singole repliche si
+sovrappongono.
+
+Ogni finestra contiene una matrice 224 × 352 in `float64`. Per
+l'intera griglia da 1 s conservare tutte le feature richiederebbe circa
+463 MiB. Conservare alla volta un blocco di 16 finestre richiederebbe al
+massimo 9,625 MiB per le feature del blocco e 245 lavori complessivi per
+la scansione, rispetto ai 3.845 lavori a finestre singole. I valori sono
+calcoli sulle dimensioni delle matrici e sui cinque fold esterni.
+
+Il controllo della wiki segnala le quattro difformità SHA-256 già
+registrate nella voce precedente.
+
 ## [2026-12-07] ingest | Implementazione della validazione annidata del tmax
 
 La CLI espone `--nested-tmax` come da
@@ -1222,3 +1316,337 @@ Aggiornati [indice](index.md), [stato](project/stato-e-roadmap.md),
 
 Il controllo della wiki segnala la sola difformità SHA-256 già
 documentata per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-07] query | Confronto tra fold interni ed esterni in parallelo
+
+Confronto su 224 coppie di Sub5 con scarto, 16 finestre da 1 s
+distribuite in modo uniforme sulla griglia, seme 42 e feature già
+calcolate. Due worker Python e un thread per i pool OpenBLAS e OpenMP.
+Nella variante con il pool in `_cross_validate_window`, ogni chiamata
+invia un lavoro per fold e raccoglie le predizioni in ordine. Nella
+variante sui training esterni, il pool invia un lavoro per fold esterno
+su un blocco di 16 finestre. Ogni lavoro valuta in sequenza i quattro
+fold interni per finestra. I fit finali sono sequenziali.
+
+| Metodo e protocollo | Sequenziale | Pool nella funzione per finestra | Pool sui fold esterni |
+| --- | ---: | ---: | ---: |
+| Early fusion, nested | 4,812 s | 4,573 s | 4,430 s |
+| Solo fEMG, nested | 0,749 s | 0,829 s | 0,780 s |
+| Early fusion, tmax esplorativo | 1,314 s | 1,217 s | — |
+| Solo fEMG, tmax esplorativo | 0,150 s | 0,193 s | — |
+
+Mediane di tre repliche con l'ordine delle configurazioni variato. I
+tempi includono la creazione del pool quando presente e i fit finali
+nella nested. L'estrazione delle feature ha richiesto circa 3,183 s
+per early fusion e 0,672 s per solo fEMG prima del cronometro.
+Coincidono i centri scelti, le predizioni e le accuracy riportate per
+ogni metodo e protocollo. Il test è campionato su un soggetto e una
+durata. [Predittore](../code/slda.py),
+[validazione](concepts/validazione.md#validazione-annidata-del-tmax).
+
+Il controllo della wiki segnala la difformità SHA-256 già documentata
+per [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-08] query | Scarto dei trial dopo normalizzazione e signed log
+
+Conteggio delle maschere di scarto sulle epoche al cue di Sub1 e Sub3–Sub9,
+leggendo `MATclasseeg` e `MATclass_env` e applicando il taglio dei primi
+83 trial di Sub3. L'EEG usa l'intera epoca da −3 a +4 s a 256 Hz, con
+CAR sui 63 canali dello scalpo. Gli inviluppi fEMG coprono da −2 a +2 s
+a 512 Hz per Sub1 e a 2.400 Hz per gli altri soggetti. Sono già scalati
+per canale e blocco nel MAT di input. I marker fEMG corrispondono alle
+righe EEG abbinate. Il conteggio si ferma alle maschere di scarto.
+[Caricatore](../code/mat_data.py),
+[estrazione fEMG](../code/EMG_preproc.m),
+[allineamento](concepts/allineamento-trial.md#epoche-femg-con-pulizia-iqr).
+
+Lo z-score sottrae la media temporale e divide per la deviazione standard
+con divisore N, usando solo i campioni dello stesso canale e trial.
+Il signed log è `sign(x) × log1p(abs(x))` e nella combinazione segue lo
+z-score. Per l'EEG i limiti fisici di ±100 µV subiscono la stessa
+trasformazione dei campioni, con la stessa media e deviazione standard
+quando si usa lo z-score. Gli indici EEG scartati coincidono in tutte
+le condizioni. Per il fEMG, `_keep_emg_by_iqr` ricalcola la soglia
+mediana + 9 × IQR dei picchi per soggetto, fonema e canale in ogni
+condizione. Le trasformazioni sono crescenti, quindi il massimo
+trasformato si ottiene applicando la trasformazione al massimo originale.
+[Funzioni di screening](../code/mat_data.py),
+[riepilogo del preprocessing](concepts/preprocessing-e-feature.md#scarto-dei-trial-dopo-normalizzazione-e-signed-log).
+
+| Trasformazione | Scarti EEG su 2.167 epoche | Scarti fEMG su 2.017 epoche | Scarti su 2.017 coppie |
+| --- | ---: | ---: | ---: |
+| Screening corrente | 198 | 257 | 431 |
+| Solo signed log | 198 | 220 | 402 |
+| Solo z-score | 198 | 0 | 195 |
+| Z-score e signed log | 198 | 0 | 195 |
+
+| Soggetto | Coppie candidate | Scarti fEMG iniziali | Coppie scartate inizialmente | Coppie scartate con z-score e signed log | Coppie recuperate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sub1 | 150 | 15 | 21 | 7 | 14 |
+| Sub3 | 217 | 6 | 39 | 36 | 3 |
+| Sub4 | 150 | 20 | 25 | 5 | 20 |
+| Sub5 | 300 | 71 | 76 | 8 | 68 |
+| Sub6 | 300 | 62 | 70 | 12 | 58 |
+| Sub7 | 300 | 52 | 75 | 31 | 44 |
+| Sub8 | 300 | 11 | 93 | 84 | 9 |
+| Sub9 | 300 | 20 | 32 | 12 | 20 |
+| Totale | 2.017 | 257 | 431 | 195 | 236 |
+
+Lo screening corrente riproduce le 1.586 coppie accettate e le relative
+numerosità per soggetto della [verifica EEG precedente](#2026-12-05-query--screening-eeg-nei-quattro-secondi-comuni-al-cue).
+Con z-score e signed log, 1.822 coppie passano entrambi i filtri. Le 236
+coppie recuperate corrispondono al 54,8% degli scarti iniziali. Le
+maschere fra z-score da solo e seguito dal log coincidono. Lo z-score
+usa anche eventuali picchi artefattuali per stimare la deviazione
+standard del trial. Gli scarti misurano la risposta del filtro alla
+trasformazione dei dati.
+
+Aggiornati [preprocessing](concepts/preprocessing-e-feature.md) e
+[indice](index.md). Il controllo della wiki segnala la difformità
+SHA-256 già rilevata prima della verifica in
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-08] query | Confronto tra all-windows e nested-tmax
+
+Verificate le dodici run per protocollo in
+`results/classification/{mat-iqr,mat-no-exclusion}/cue/`. La early fusion
+scrive in `{all-windows,nested-tmax}/all/`. Per gli altri metodi il percorso
+include prima `mid`, `late`, `eeg-latent`, `eeg` o `emg`. Gli ultimi due
+`summary.csv` annidati sono stati scritti il 7 dicembre alle 22:16 per il
+solo EEG senza scarto e alle 22:25 per il solo fEMG senza scarto.
+[Salvataggio](../code/main.py).
+
+Rilette 41.549.796 predizioni per finestra e 43.236 predizioni per trial,
+congruenti con `accuracies.csv` e `summary.csv`. Verificati 960 record di
+`tmax_by_fold.csv` e l'integrità dei 48 PNG. I MAT e i filtri di
+[caricamento](../code/mat_data.py) riproducono le coppie, le etichette
+e le assegnazioni di test con seme 42. Per ogni durata, metodo, coorte e
+trial si recupera la predizione all-windows allo stesso centro di test del
+nested. Per il confronto con e senza scarto sulle coppie comuni, si usano
+gli indici EEG prima dello screening e si mantengono le partizioni delle
+singole run. Il ricalcolo usa i t-max interni salvati. [Algoritmi di validazione](../code/slda.py).
+
+Aggiornati [validazione](concepts/validazione.md), [indice](index.md) e
+[stato](project/stato-e-roadmap.md). Lo snapshot interattivo è in
+`results/panoramica-all-windows-nested-tmax.html`. Il controllo della wiki
+segnala la difformità SHA-256 preesistente in
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-08] query | Confronto interattivo con e senza scarto
+
+Aggiornato `results/panoramica-all-windows-nested-tmax.html` con i punteggi
+affiancati e il Δ senza scarto meno con scarto per tutti i metodi, con
+dettaglio per soggetto. Il filtro del protocollo include all-windows,
+all-windows alla finestra del nested e nested-tmax. Durata, metrica e metodo
+per il dettaglio sono sincronizzati con il resto del report.
+
+Ricalcolate accuracy, balanced accuracy e F1 pesato dalle predizioni delle
+24 run sia sulle rispettive coorti sia sulle 1.586 coppie comuni ricostruite
+dagli indici EEG precedenti allo screening. Sulla coorte con scarto le due
+basi di test riproducono gli stessi valori. Per la mid fusion nested da
+1 s, il confronto dà 62,40% con scarto e 63,16% senza scarto sulle coorti
+originali, 62,40% e 63,83% sulle coppie comuni. I modelli, gli split e i
+centri di test restano quelli delle run salvate. [Validazione](concepts/validazione.md#confronto-tra-all-windows-e-nested-tmax).
+
+Verificati in Chrome i due insiemi di test, la sincronizzazione dei filtri
+e il layout su desktop e telefono. Il controllo della wiki segnala la
+difformità SHA-256 già rilevata in [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-09] query | Scarti per fonema e rappresentazioni t-SNE
+
+Ricostruite le maschere EEG e fEMG sulle 2.017 coppie candidate di Sub1
+e Sub3–Sub9, dopo il taglio di Sub3. I conteggi per soggetto e fonema
+riproducono quelli delle due coorti del report. Tra le 431 coppie scartate,
+174 superano la sola soglia EEG, 236 la sola soglia fEMG e 21 entrambe.
+[Abbinamento e screening](../code/mat_data.py).
+
+| Fonema | Disponibili | Solo EEG | Solo fEMG | Entrambi | Scartate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| /sh/ | 403 | 36 | 51 | 3 | 90 |
+| /ee/ | 404 | 42 | 57 | 8 | 107 |
+| /oo/ | 402 | 36 | 33 | 3 | 72 |
+| /p/ | 404 | 38 | 46 | 5 | 89 |
+| /ar/ | 404 | 22 | 49 | 2 | 73 |
+
+Aggiunte al report locale 96 combinazioni di soggetto, metodo e durata
+per il t-SNE. Per ogni combinazione si estrae una finestra comune, centrata
+alla mediana dei cinque t-max in `tmax_by_fold.csv` del nested-tmax senza
+scarto già verificato. Le feature in ingresso sono standardizzate su tutte
+le coppie candidate. Il t-SNE usa inizializzazione PCA, perplexity 30 e
+seme 42. La vista mantiene le coordinate mentre filtra per fonema e stato
+di scarto. [Feature](../code/features.py), [impostazioni t-SNE](../code/plots.py),
+[validazione](concepts/validazione.md#trial-scartati-per-fonema-e-t-sne).
+
+Incorporate le cinque figure originali di Sub5 da `mat-iqr/cue/`, dalla
+scansione esplorativa con scarto a 1 s. La copia early fusion della cartella
+`Sub5` coincide per SHA-256 con quella in `all`. I centri sono quelli dei
+rispettivi `accuracies.csv`, colonna `tmax_s`.
+
+Verificati i conteggi, i centri e le coordinate finite delle 96
+combinazioni. In Chrome sono stati controllati i filtri, le coordinate
+degli stessi punti dopo il cambio di filtro e il layout su desktop e
+telefono. Il controllo della wiki segnala la difformità SHA-256 già
+rilevata in [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-09] query | Confronto della fusione per fonema
+
+Rilette le predizioni di test delle 24 run in
+`results/classification/{mat-iqr,mat-no-exclusion}/cue/`. Per nested-tmax
+coincidono soggetto, durata, indice del trial, fold ed etichetta fra i sei
+metodi di ciascuna coorte. Con all-windows coincidono anche i centri di
+test quando si selezionano le finestre complete fra −2 e +2 s dal cue.
+Conteggi e medie del F1 pesato sulle griglie originali riproducono lo
+snapshot della panoramica. I confronti per fonema usano le finestre comuni
+per all-windows e i centri del fold per nested-tmax.
+[Salvataggio](../code/main.py), [validazione](concepts/validazione.md#confronto-della-fusione-per-fonema).
+
+Scelta la coppia /ee/–/ar/ per la massima somma di scambi nel nested-tmax
+solo fEMG a 1 s senza scarto. Le quattro fusioni riducono i due scambi in
+ciascuna delle otto configurazioni. Nello stesso nested, la mid fusion a
+1 s riduce gli scambi da 196 a 91 su 808 trial pertinenti. Nel t-SNE di
+Sub5 a 1 s senza scarto la silhouette 2D della coppia passa da 0,014 a
+0,018. A 0,5 s senza scarto la early fusion aumenta la silhouette da
+−0,052 a 0,203. La figura mostra un fold e l'analisi delle confusioni
+copre tutti gli otto soggetti.
+
+Generato `results/confronto-fonemi.html` con otto figure sui trial del
+primo fold esterno di Sub5, usando EEG a 256 Hz e fEMG a 2400 Hz. I fit
+ricostruiti riproducono tutte le 2.520 predizioni visualizzate. Le feature
+EEG della proiezione riprendono l'integrazione a bande del periodogramma in
+µV² prima del log. Le statistiche fEMG provengono dall'inviluppo
+adimensionale. Gli script dell'analisi e le coordinate sono in
+`results/confronto-fonemi/`. Verificati i 240 stati dei selettori e
+ispezionate le figure. [Feature](../code/features.py), [fit](../code/slda.py).
+Il controllo della wiki segnala la difformità SHA-256 già rilevata in
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-09] query | Confronto per fonema e modello
+
+Estesa la scheda **Fonemi** in
+`results/panoramica-all-windows-nested-tmax.html` con una griglia dei sei
+modelli per cinque fonemi e un dettaglio di recall, precisione, F1, conteggi
+e scambi più frequenti. Il dettaglio apre il t-SNE del metodo e del fonema
+selezionati. [Validazione](concepts/validazione.md#metriche-per-fonema-e-modello).
+
+Ricalcolate le matrici dalle predizioni delle run con e senza scarto,
+conservando anche i conteggi sulle 1.586 coppie comuni. Per le 431 coppie
+scartate si sottraggono i conteggi sulle coppie comuni alla matrice della
+stessa run senza scarto. I conteggi per classe riproducono le numerosità
+dei due insiemi, con una predizione per trial al t-max e una per finestra
+in all-windows. Per `/ee/`, mid fusion nested da 1 s senza scarto
+riconosce 236 trial su 404 in totale (58,42%) e 64 su 107 fra gli scartati
+(59,81%). [Salvataggio delle predizioni](../code/main.py).
+
+Verificate 2.880 righe di matrice per soggetto, durata, metodo, coorte e
+protocollo. In Chrome sono stati controllati i valori della griglia, il
+dettaglio per fonema, il passaggio al t-SNE e il layout desktop e mobile.
+Il controllo della wiki segnala la difformità SHA-256 già rilevata in
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-09] query | Matrici di confusione filtrabili per metodo e soggetto
+
+Aggiornato `results/panoramica-all-windows-nested-tmax.html` con una
+sezione dedicata alle confusioni dei sei metodi. Per ogni configurazione
+si possono vedere le 48 matrici individuali, una singola matrice per
+soggetto e metodo, la somma o la media a pari peso dei soggetti. La
+normalizzazione per riga, colonna o totale precede la media tra soggetti.
+In modalità conteggi si mostrano le unità originali.
+
+Per il filtro temporale all-windows sono state rilette dai CSV anche le
+finestre complete nell'epoca comune da −2 a +2 s e la sola finestra
+centrata al cue. I conteggi per le coppie conservate o scartate si
+ricavano dalle predizioni delle rispettive run e dagli abbinamenti prima
+dello screening. Il Δ usa le predizioni delle due run sulle coppie
+comuni. Nel nested-tmax da 1 s senza scarto, il recall di `/ee/` per mid
+fusion è 56,16% con la media per soggetto e 58,42% con la somma dei conteggi
+normalizzata per riga. [Validazione](concepts/validazione.md#matrici-di-confusione-per-metodo-e-soggetto).
+
+Confrontate 96 matrici aggregate con `results/confronto-fonemi/metriche.json`
+per le due coorti, le due durate, i sei metodi e le quattro selezioni
+temporali disponibili in quello snapshot. Tutte le celle coincidono.
+Verificati in Chrome i filtri, le aggregazioni e il layout su desktop e
+telefono. Il controllo della wiki segnala la difformità SHA-256 già
+rilevata in [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-09] query | F1 per soggetto e generale pesato
+
+Aggiornato `results/panoramica-all-windows-nested-tmax.html` con l'F1
+pesato per occorrenze dei fonemi di ciascun soggetto, la media a pari peso
+tra soggetti e l'F1 generale pesato per numerosità di test. Le viste delle
+finestre e dei fold usano rispettivamente le predizioni all-windows a
+ogni centro e le predizioni esterne al t-max. Scarto, confusioni e t-SNE
+riportano il punteggio per il sottoinsieme di test pertinente.
+
+Nel nested-tmax a 1 s senza scarto, mid fusion ha F1 61,81% su Sub5,
+63,22% con media a pari peso e 65,70% con peso per numero di trial di
+test. [Definizione delle aggregazioni](concepts/validazione.md#f1-individuale-e-generale).
+
+Verificati con scikit-learn 1.152 F1 individuali e le relative
+aggregazioni, le curve al cue e 960 fold annidati dalle predizioni di test.
+Controllate in Chrome le viste filtrate su desktop e telefono. Il controllo
+della wiki segnala la difformità SHA-256 già rilevata in
+[combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-09] query | Lettura del F1 per scarto e protocollo
+
+Ricalcolate 144 coppie di aggregazioni di F1 dalle matrici individuali in
+`results/panoramica-all-windows-nested-tmax.html`, JSON `classification-data`,
+chiavi `stats` e `shared`, per all-windows, all-windows al t-max del nested
+e nested-tmax. Il ricalcolo riproduce sia la media a pari peso sia il F1
+generale pesato per numerosità di test. Sulle coorti originali il F1
+generale favorisce l'assenza di scarto in 14 confronti su 24, 6 annidati e
+8 all-windows. Sulle 1.586 coppie comuni i conteggi sono 10 e 8.
+
+A parità di trial e centro di test, il F1 generale annidato supera quello
+del modello all-windows in 24 configurazioni su 24. Per mid fusion da 1 s
+senza scarto il passaggio è dal 56,32% al 65,70%. I CSV delle run conservano
+classi, fold e centri. Per un t-SNE dei punteggi finali sui trial esterni
+si possono recuperare i t-max registrati e ricostruire i fit esterni dei
+modelli selezionati. [Salvataggio](../code/main.py),
+[validazione](concepts/validazione.md#f1-con-e-senza-scarto-dei-trial).
+
+## [2026-12-09] query | Incertezza del confronto con e senza scarto
+
+Ricalcolato il F1 pesato per fonema dalle matrici individuali in
+`results/panoramica-all-windows-nested-tmax.html`, JSON `classification-data`,
+chiavi `people` e `people.shared`, con verifica sulle aggregazioni `stats`
+e `shared`. L'unità dell'analisi è il soggetto. Il Δ è senza scarto meno
+con scarto. La media tra configurazioni assegna lo stesso peso ai metodi e
+alle durate inclusi. Per gli IC al 95% si riaggregano gli F1 con i pesi di
+test originali sui campioni bootstrap appaiati. I due punteggi di ciascun
+soggetto e tutte le sue configurazioni si ricampionano insieme. Enumerate
+le 6.435 composizioni di otto estrazioni, pesate con probabilità
+multinomiale, e usati i percentili 2,5 e 97,5.
+
+Per il test bilaterale si enumerano i 256 cambi di segno delle differenze
+per soggetto, assumendo indipendenza tra soggetti e simmetria sotto
+l'ipotesi nulla. Sulle coppie comuni le differenze individuali sono
+pesate per le stesse numerosità di test delle due run. Sulle coorti
+originali il test usa soggetti a pari peso per il confronto appaiato.
+La correzione di Holm riguarda 24 configurazioni per base di test. Il
+minimo p corretto è 0,375 sulle coorti originali e 0,563 sulle coppie comuni.
+
+I 12 nested-tmax danno −0,45 punti sulle coorti originali (IC 95%
+da −1,84 a +1,35) e +0,75 sulle coppie comuni (da −0,09 a +1,78,
+p = 0,141). Limitando a posteriori il confronto sulle coppie comuni alle
+quattro fusioni nested si ottiene +1,57 punti (da +0,71 a +2,77,
+p nominale = 0,016). Le stime usano una sola realizzazione delle
+partizioni e confrontano le predizioni di pipeline addestrate con coorti
+e fold propri. [Validazione](concepts/validazione.md#f1-con-e-senza-scarto-dei-trial).
+
+Verificati i p dei due confronti nested sulle coppie comuni con
+`scipy.stats.permutation_test`. Il controllo della wiki segnala la
+difformità SHA-256 già rilevata in [combine_data2.m](../matlab%20code/combine_data2.m).
+
+## [2026-12-09] query | Scarto nei metodi unimodali
+
+Applicato lo stesso test bilaterale appaiato sugli otto soggetti al solo
+fEMG e al solo EEG. Mediando le durate nested-tmax sulle coppie comuni,
+il Δ senza scarto meno con scarto è −3,13 punti per il fEMG (p nominale
+0,078, p Holm 0,156) e +1,31 per l'EEG (p nominale e corretto 0,211).
+Sulle coorti originali, per i rispettivi test i p nominali sono 0,094 e
+0,789. Sulle coppie comuni, includendo entrambi i protocolli, il Δ fEMG è
+−2,35 punti (p nominale 0,031, p Holm 0,063, due modalità). Nel singolo
+confronto fEMG nested a 0,5 s, il Δ è −4,55 punti (p nominale 0,047,
+p Holm 0,188 sui quattro confronti unimodali nested per durata).
+[Validazione](concepts/validazione.md#f1-con-e-senza-scarto-dei-trial).
